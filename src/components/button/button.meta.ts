@@ -51,7 +51,7 @@ export default defineMeta({
     'Keep the same verb through a flow: the button "Publish" leads to the toast "Published".',
     'Two to three words. Put the details in the surrounding text.',
   ],
-  related: ['link', 'segmented-control', 'dropdown-menu', 'confirm-dialog'],
+  related: ['link', 'segmented-control', 'menu', 'confirm-dialog'],
   since: '1.0.0',
   baseUi: 'button',
 });
