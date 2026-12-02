@@ -1,0 +1,187 @@
+---
+import '@repo/src/styles/fonts.css';
+import '@repo/src/styles/index.css';
+import '../styles/site.css';
+
+import { componentsByCategory } from '../lib/registry';
+import { SECTIONS, pagesIn } from '../lib/docs';
+import type { Heading } from '../lib/registry';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of the Markdown twin of this page, without leading slash. */
+  markdown?: string;
+  headings?: Heading[];
+  /** Hides the sidebar, for the home page. */
+  wide?: boolean;
+}
+const { title, description, markdown, headings = [], wide = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const groups = [
+  ...SECTIONS.map((section) => ({
+    title: section.title,
+    items: pagesIn(section.id).map((page) => ({ href: `/${page.path}`, label: page.title })),
+  })),
+  { title: 'Components', items: [{ href: '/components', label: 'Overview' }] },
+  ...componentsByCategory().map((group) => ({
+    title: group.title,
+    items: group.items.map((meta) => ({ href: `/components/${meta.slug}`, label: meta.name, status: meta.status })),
+  })),
+  { title: 'Reference', items: [{ href: '/tokens', label: 'Tokens' }, { href: '/llms.txt', label: 'llms.txt' }] },
+].filter((group) => group.items.length > 0);
+const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack Field`;
+---
+<!doctype html>
+<html lang="en" data-ns-theme="system" data-ns-contrast="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={`/${markdown}`} />}
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const theme = localStorage.getItem('ns-site-theme') || 'system';
+        const contrast = localStorage.getItem('ns-site-contrast') || 'standard';
+        const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.nsTheme = theme;
+        root.dataset.nsContrast = contrast;
+        root.dataset.resolvedTheme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body class="ns-root">
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="var(--ns-color-accent-solid)"/><path d="M7 16V8l5 5 5-5v8" stroke="var(--ns-color-accent-on-solid)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Nanostack <strong>Field</strong></span>
+      </a>
+      <nav class="header-links" aria-label="Main">
+        <a href="/get-started/installation" aria-current={path.startsWith('/get-started') ? 'page' : undefined}>Get started</a>
+        <a href="/foundations/color" aria-current={path.startsWith('/foundations') ? 'page' : undefined}>Foundations</a>
+        <a href="/components" aria-current={path.startsWith('/components') ? 'page' : undefined}>Components</a>
+        <a href="/patterns/page-templates" aria-current={path.startsWith('/patterns') ? 'page' : undefined}>Patterns</a>
+      </nav>
+      <div class="header-tools">
+        <button class="search-button" type="button" data-search-open>
+          <span>Search</span><kbd>/</kbd>
+        </button>
+        <div class="theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme">☀</button>
+          <button type="button" data-theme-set="system" aria-label="System theme">◐</button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme">☾</button>
+        </div>
+        <button class="contrast-button" type="button" data-contrast-toggle aria-pressed="false">Contrast</button>
+      </div>
+    </header>
+    <dialog class="search-dialog" data-search-dialog aria-label="Search">
+      <div id="search"></div>
+    </dialog>
+    <div class:list={['site-body', { wide }]}>
+      {!wide && (
+        <nav class="sidebar" aria-label="Documentation">
+          {groups.map((group) => (
+            <div class="nav-group">
+              <p class="nav-title">{group.title}</p>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                      {item.label}
+                      {'status' in item && item.status === 'alpha' && <span class="nav-badge">alpha</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      )}
+      <main id="content" class="content" data-pagefind-body>
+        <slot />
+        {markdown && (
+          <footer class="page-footer">
+            <a href={`/${markdown}`}>View this page as Markdown</a>
+            <span aria-hidden="true">·</span>
+            <a href="/llms.txt">llms.txt</a>
+          </footer>
+        )}
+      </main>
+      {!wide && toc.length > 1 && (
+        <aside class="toc" aria-label="On this page">
+          <p class="nav-title">On this page</p>
+          <ul>
+            {toc.map((heading) => (
+              <li data-depth={heading.depth}><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+    <script>
+      const root = document.documentElement;
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      function applyTheme(theme: string) {
+        root.dataset.nsTheme = theme;
+        root.dataset.resolvedTheme = theme === 'dark' || (theme === 'system' && media.matches) ? 'dark' : 'light';
+        localStorage.setItem('ns-site-theme', theme);
+        document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.themeSet === theme));
+        });
+      }
+      applyTheme(root.dataset.nsTheme ?? 'system');
+      media.addEventListener('change', () => applyTheme(root.dataset.nsTheme ?? 'system'));
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((button) => {
+        button.addEventListener('click', () => applyTheme(button.dataset.themeSet!));
+      });
+      const contrast = document.querySelector<HTMLButtonElement>('[data-contrast-toggle]')!;
+      const syncContrast = () => contrast.setAttribute('aria-pressed', String(root.dataset.nsContrast === 'more'));
+      syncContrast();
+      contrast.addEventListener('click', () => {
+        root.dataset.nsContrast = root.dataset.nsContrast === 'more' ? 'standard' : 'more';
+        localStorage.setItem('ns-site-contrast', root.dataset.nsContrast);
+        syncContrast();
+      });
+
+      document.addEventListener('click', async (event) => {
+        const button = (event.target as Element).closest<HTMLButtonElement>('[data-copy]');
+        if (!button) return;
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        button.textContent = 'Copied';
+        setTimeout(() => (button.textContent = 'Copy'), 1500);
+      });
+
+      const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]')!;
+      let loaded = false;
+      async function openSearch() {
+        dialog.showModal();
+        if (loaded) return;
+        loaded = true;
+        try {
+          const url = '/pagefind/pagefind-ui.js';
+          await import(/* @vite-ignore */ url);
+          // @ts-expect-error PagefindUI is a global from the script above.
+          new PagefindUI({ element: '#search', showSubResults: true, autofocus: true });
+        } catch {
+          document.querySelector('#search')!.textContent = 'Search is available in the built site.';
+        }
+      }
+      document.querySelector('[data-search-open]')!.addEventListener('click', openSearch);
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      document.addEventListener('keydown', (event) => {
+        const target = event.target as HTMLElement;
+        if (event.key === '/' && !target.closest('input, textarea, [contenteditable]')) {
+          event.preventDefault();
+          openSearch();
+        }
+      });
+    </script>
+  </body>
+</html>

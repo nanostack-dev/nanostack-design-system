@@ -1,0 +1,22 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Example from '../../components/Example.astro';
+import DoDont from '../../components/DoDont.astro';
+import Callout from '../../components/Callout.astro';
+import TokenTable from '../../components/TokenTable.astro';
+import { SECTIONS, docPages } from '../../lib/docs';
+
+export function getStaticPaths() {
+  return docPages.map((page) => ({ params: { section: page.section, page: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const section = SECTIONS.find((item) => item.id === page.section);
+const { Content, getHeadings } = page.module;
+---
+<Docs title={page.title} description={page.description} markdown={`${page.path}.md`} headings={getHeadings()}>
+  <p class="eyebrow">{section?.title}</p>
+  <h1 class="page-title">{page.title}</h1>
+  <p class="lead">{page.description}</p>
+  <Content components={{ Example, DoDont, Callout, TokenTable }} />
+</Docs>

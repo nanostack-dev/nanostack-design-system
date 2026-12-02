@@ -1,7 +1,6 @@
 import { Input as BaseInput } from '@base-ui/react/input';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 
-import { cx } from '../../lib/cx';
 import type { NoStyleProps, Size, Width } from '../../lib/types';
 
 type BaseInputProps = ComponentPropsWithRef<typeof BaseInput>;
@@ -28,21 +27,15 @@ export interface InputProps
 }
 
 /** A single-line text input. Put it in a `Field` for its label. */
-export function Input({ size = 'md', width = 'fill', leading, trailing, disabled, readOnly, ...rest }: InputProps) {
+export function Input({ size = 'md', width = 'fill', leading, trailing, ...rest }: InputProps) {
   return (
-    <span
-      className="ns-control ns-input"
-      data-size={size}
-      data-width={width}
-      data-disabled={disabled || undefined}
-      data-readonly={readOnly || undefined}
-    >
+    <span className="ns-control ns-input" data-size={size} data-width={width}>
       {leading ? (
         <span className="ns-control-adornment" aria-hidden={typeof leading === 'string' ? undefined : true}>
           {leading}
         </span>
       ) : null}
-      <BaseInput {...rest} disabled={disabled} readOnly={readOnly} className={cx('ns-control-input')} />
+      <BaseInput {...rest} className="ns-control-input" />
       {trailing ? <span className="ns-control-adornment">{trailing}</span> : null}
     </span>
   );

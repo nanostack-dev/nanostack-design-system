@@ -1,0 +1,33 @@
+---
+import ExamplePreview from './ExamplePreview.tsx';
+import Code from './Code.astro';
+import { exampleSource, getComponent } from '../lib/registry';
+
+interface Props {
+  /** Example file name without extension. */
+  name: string;
+  /** Component slug; defaults to the component page being rendered. */
+  component?: string;
+  /** Opens the code panel. */
+  open?: boolean;
+}
+const { name, open = false } = Astro.props;
+const slug = Astro.props.component ?? Astro.locals.componentSlug;
+if (!slug) throw new Error(`<Example name="${name}"> needs a component outside a component page`);
+const meta = getComponent(slug);
+const entry = meta?.examples.find((example) => example.file === name);
+const source = exampleSource(slug, name);
+---
+<figure class="example" id={`example-${slug}-${name}`}>
+  <div class="example-preview">
+    <ExamplePreview client:visible id={`${slug}/${name}`} />
+  </div>
+  <details class="example-code" open={open}>
+    <summary>
+      <span>{entry?.title ?? name}</span>
+      <span class="example-code-toggle">Code</span>
+    </summary>
+    <Code code={source} />
+  </details>
+  {entry?.description && <figcaption>{entry.description}</figcaption>}
+</figure>

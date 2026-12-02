@@ -40,7 +40,7 @@
     }
 
     @media (hover: hover) {
-      &:hover:not([data-disabled]) {
+      &:hover:not([data-disabled], :has(> .ns-control-input:disabled)) {
         border-color: var(--ns-color-border-strong);
       }
     }
@@ -54,22 +54,28 @@
       outline-offset: -1px;
     }
 
-    &[data-invalid] {
+    /* State comes from the box itself (Select, Combobox triggers) or from the native
+       input inside it, which Base UI marks from the surrounding Field. */
+    &[data-invalid],
+    &:has(> .ns-control-input[data-invalid]) {
       border-color: var(--ns-color-critical-border);
     }
-    &[data-invalid]:focus-within {
+    &[data-invalid]:focus-within,
+    &:has(> .ns-control-input[data-invalid]):focus-within {
       outline-color: var(--ns-color-critical-solid);
       border-color: var(--ns-color-critical-solid);
     }
 
-    &[data-disabled] {
+    &[data-disabled],
+    &:has(> .ns-control-input:disabled) {
       border-color: var(--ns-color-border-subtle);
       background: var(--ns-color-bg-disabled);
       color: var(--ns-color-fg-disabled);
       box-shadow: none;
       cursor: not-allowed;
     }
-    &[data-readonly] {
+    &[data-readonly],
+    &:has(> .ns-control-input:read-only:not(:disabled)) {
       background: var(--ns-color-bg-subtle);
       box-shadow: none;
     }

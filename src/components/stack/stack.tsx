@@ -1,11 +1,11 @@
 import type { CSSProperties, ElementType, ReactNode, Ref } from 'react';
 
-import { spaceVar, type NoStyleProps, type Space } from '../../lib/types';
+import { spaceVar, type DomProps, type NoStyleProps, type Space } from '../../lib/types';
 
 export type FlexAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
 export type FlexJustify = 'start' | 'center' | 'end' | 'between';
 
-export interface StackProps extends NoStyleProps {
+export interface StackProps extends NoStyleProps, DomProps {
   /**
    * Space between children, from the spacing scale.
    * @default 4
@@ -28,10 +28,6 @@ export interface StackProps extends NoStyleProps {
   as?: ElementType;
   children?: ReactNode;
   ref?: Ref<HTMLElement>;
-  id?: string;
-  role?: string;
-  'aria-label'?: string;
-  'aria-labelledby'?: string;
 }
 
 /** Arranges children in a column with even gaps. Components have no margins; Stack spaces them. */

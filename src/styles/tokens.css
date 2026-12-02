@@ -56,6 +56,9 @@
     --ns-duration-base: 180ms;
     --ns-duration-slow: 260ms;
     --ns-duration-slower: 400ms;
+    --ns-duration-spin: 700ms;
+    --ns-duration-spin-reduced: 1600ms;
+    --ns-duration-shimmer: 1600ms;
     --ns-easing-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ns-easing-in-out: cubic-bezier(0.77, 0, 0.175, 1);
     --ns-easing-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -78,6 +81,14 @@
     --ns-size-container-md: 640px;
     --ns-size-container-lg: 960px;
     --ns-size-container-xl: 1280px;
+    --ns-size-dialog-sm: 400px;
+    --ns-size-dialog-md: 520px;
+    --ns-size-dialog-lg: 720px;
+    --ns-size-popover-min: 180px;
+    --ns-size-popover-sm: 240px;
+    --ns-size-popover-md: 320px;
+    --ns-size-popover-lg: 400px;
+    --ns-size-tooltip-max: 280px;
     --ns-focus-width: 2px;
     --ns-focus-offset: 2px;
     --ns-layout-form-width: 640px;

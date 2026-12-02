@@ -1,0 +1,126 @@
+/* The shared surface of every floating layer: Menu, Popover, Select and Combobox lists,
+   Tooltip, Dialog and Sheet. One place decides the elevation, the border, the motion and
+   the item rows, so overlays cannot drift apart. */
+@layer ns.components {
+  .ns-popup {
+    min-inline-size: var(--ns-size-popover-min);
+    max-inline-size: calc(100vw - var(--ns-space-4));
+    max-block-size: var(--available-height, none);
+    overflow-y: auto;
+    padding: var(--ns-space-1);
+    border: 1px solid var(--ns-color-border-card);
+    border-radius: var(--ns-radius-lg);
+    background: var(--ns-color-bg-raised);
+    color: var(--ns-color-fg-default);
+    box-shadow: var(--ns-shadow-lg);
+    font-size: var(--ns-font-size-md);
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      transform var(--ns-duration-fast) var(--ns-easing-out),
+      opacity var(--ns-duration-fast) var(--ns-easing-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    &[data-instant] {
+      transition: none;
+    }
+  }
+
+  .ns-popup-positioner {
+    z-index: var(--ns-z-dropdown);
+    outline: none;
+  }
+
+  /* One row in a menu or a list of options. */
+  .ns-popup-item {
+    display: flex;
+    align-items: center;
+    gap: var(--ns-space-2);
+    min-block-size: var(--ns-size-control-sm);
+    padding-block: var(--ns-space-1);
+    padding-inline: var(--ns-space-2) var(--ns-space-3);
+    border-radius: var(--ns-radius-sm);
+    color: var(--ns-color-fg-default);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+    text-decoration: none;
+    cursor: default;
+    user-select: none;
+    outline: none;
+
+    &[data-highlighted] {
+      background: var(--ns-color-bg-hover);
+    }
+    &[data-disabled] {
+      color: var(--ns-color-fg-disabled);
+      cursor: not-allowed;
+    }
+    &[data-tone='critical'] {
+      color: var(--ns-color-critical-text);
+    }
+    &[data-tone='critical'][data-highlighted] {
+      background: var(--ns-color-critical-soft);
+    }
+  }
+  .ns-popup-item-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--ns-color-fg-muted);
+
+    & svg {
+      inline-size: var(--ns-size-icon-md);
+      block-size: var(--ns-size-icon-md);
+    }
+  }
+  .ns-popup-item[data-tone='critical'] .ns-popup-item-icon {
+    color: inherit;
+  }
+  .ns-popup-item-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ns-popup-item-hint {
+    margin-inline-start: auto;
+    padding-inline-start: var(--ns-space-4);
+    color: var(--ns-color-fg-subtle);
+    font-size: var(--ns-font-size-sm);
+  }
+  .ns-popup-item-indicator {
+    display: inline-flex;
+    inline-size: var(--ns-size-icon-md);
+    flex-shrink: 0;
+    color: var(--ns-color-accent-text);
+  }
+  .ns-popup-group-label {
+    padding: var(--ns-space-1-5) var(--ns-space-2) var(--ns-space-1);
+    color: var(--ns-color-fg-subtle);
+    font-size: var(--ns-font-size-xs);
+    font-weight: var(--ns-font-weight-semibold);
+  }
+  .ns-popup-separator {
+    block-size: 1px;
+    margin: var(--ns-space-1) calc(-1 * var(--ns-space-1));
+    background: var(--ns-color-border-subtle);
+  }
+
+  /* Modal layers: Dialog, Sheet, ConfirmDialog. */
+  .ns-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ns-z-overlay);
+    background: var(--ns-color-bg-backdrop);
+    transition: opacity var(--ns-duration-slow) var(--ns-easing-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+    }
+  }
+}

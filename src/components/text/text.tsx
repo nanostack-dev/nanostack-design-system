@@ -1,28 +1,26 @@
 import type { ElementType, ReactNode, Ref } from 'react';
 
-import type { NoStyleProps } from '../../lib/types';
+import type { DomProps, NoStyleProps } from '../../lib/types';
 
 export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'critical' | 'success' | 'warning' | 'info';
 
-export interface TextProps extends NoStyleProps {
+export interface TextProps extends NoStyleProps, DomProps {
   /**
    * Element to render. Use `p` for paragraphs, `span` inside other text.
    * @default 'p'
    */
   as?: 'p' | 'span' | 'div' | 'label' | 'strong' | 'em' | 'small' | 'dd' | 'dt' | 'figcaption' | 'time';
   /**
-   * Font size: xs 12, sm 13, md 14, lg 16 px.
-   * @default 'md'
+   * Font size: xs 12, sm 13, md 14, lg 16 px. Defaults to md, or to the size of the
+   * surrounding Text when nested.
    */
   size?: 'xs' | 'sm' | 'md' | 'lg';
   /**
-   * Text colour by role. Status tones are for short status text only.
-   * @default 'default'
+   * Text colour by role. Status tones are for short status text only. Defaults to
+   * `default`, or to the colour of the surrounding Text when nested.
    */
   tone?: TextTone;
-  /**
-   * @default 'regular'
-   */
+  /** Font weight. Defaults to regular, or to the weight of the surrounding Text when nested. */
   weight?: 'regular' | 'medium' | 'semibold';
   /**
    * Monospace, for identifiers, paths and values people copy.
@@ -43,8 +41,6 @@ export interface TextProps extends NoStyleProps {
   htmlFor?: string;
   /** For `as="time"`: the machine-readable date. */
   dateTime?: string;
-  title?: string;
-  id?: string;
   children?: ReactNode;
   ref?: Ref<HTMLElement>;
 }
@@ -52,9 +48,9 @@ export interface TextProps extends NoStyleProps {
 /** Body text with a size, a colour role and a weight from the type scale. */
 export function Text({
   as = 'p',
-  size = 'md',
-  tone = 'default',
-  weight = 'regular',
+  size,
+  tone,
+  weight,
   mono = false,
   tabular = false,
   truncate = false,

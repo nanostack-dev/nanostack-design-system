@@ -1,9 +1,9 @@
 import type { CSSProperties, ElementType, ReactNode, Ref } from 'react';
 
-import { spaceVar, type NoStyleProps, type Space } from '../../lib/types';
+import { spaceVar, type DomProps, type NoStyleProps, type Space } from '../../lib/types';
 import type { FlexAlign, FlexJustify } from '../stack/stack';
 
-export interface InlineProps extends NoStyleProps {
+export interface InlineProps extends NoStyleProps, DomProps {
   /**
    * Space between children, from the spacing scale.
    * @default 2
@@ -31,9 +31,6 @@ export interface InlineProps extends NoStyleProps {
   as?: ElementType;
   children?: ReactNode;
   ref?: Ref<HTMLElement>;
-  id?: string;
-  role?: string;
-  'aria-label'?: string;
 }
 
 /** Places children in a row with even gaps, wrapping when needed. */

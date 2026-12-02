@@ -1,0 +1,11 @@
+## Behaviour
+
+Ask people to type the object's name only when a lot is lost, such as a workspace with all its flows and history. For a single flow, the question and a red button are enough.
+
+<Example name="type-to-confirm" />
+
+Return a promise from `onConfirm` to keep the dialog open with a busy button until the request finishes. It closes on success and stays open on failure, so you can show the error.
+
+## Best practices
+
+<DoDont do="Offer Undo in a toast instead when the action can be reversed." dont="Confirm every deletion; people learn to click through." />

@@ -1,4 +1,4 @@
-import { defineMeta } from '../../lib/meta';
+import { defineMeta } from '../../lib/meta.ts';
 
 export default defineMeta({
   name: 'Text',
@@ -16,6 +16,7 @@ export default defineMeta({
     { file: 'default', title: 'Default' },
     { file: 'tones', title: 'Tones' },
     { file: 'sizes', title: 'Sizes and weights' },
+    { file: 'nested', title: 'Nested text' },
     { file: 'worst-case', title: 'Long and unbroken text' },
   ],
   accessibility: [

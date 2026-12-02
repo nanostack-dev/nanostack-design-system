@@ -15,7 +15,7 @@ export interface FieldProps extends NoStyleProps {
    */
   error?: ReactNode;
   /**
-   * Adds "Optional" after the label. Mark the optional fields, not the required ones.
+   * Adds "(optional)" after the label. Mark the optional fields, not the required ones.
    * @default false
    */
   optional?: boolean;
@@ -80,6 +80,7 @@ export interface FieldGroupProps extends NoStyleProps {
   /** Help text for the whole group. */
   description?: ReactNode;
   /**
+   * Disables every control in the group.
    * @default false
    */
   disabled?: boolean;

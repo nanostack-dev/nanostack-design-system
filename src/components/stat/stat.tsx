@@ -18,6 +18,7 @@ export interface StatProps extends NoStyleProps {
   /** Short context under the value, such as "Last 7 days". */
   description?: ReactNode;
   /**
+   * Value size: md for a row of stats, lg for the single headline number of a page.
    * @default 'md'
    */
   size?: 'md' | 'lg';

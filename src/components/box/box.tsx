@@ -1,12 +1,12 @@
 import type { CSSProperties, ElementType, ReactNode, Ref } from 'react';
 
 import { cx } from '../../lib/cx';
-import { spaceVar, type Space } from '../../lib/types';
+import { spaceVar, type DomProps, type Space } from '../../lib/types';
 
 export type BoxBackground = 'canvas' | 'subtle' | 'surface' | 'raised' | 'sunken';
 export type BoxMaxWidth = 'xs' | 'sm' | 'md' | 'lg' | 'form' | 'reading' | 'page';
 
-export interface BoxProps {
+export interface BoxProps extends DomProps {
   /**
    * Element to render.
    * @default 'div'
@@ -37,10 +37,6 @@ export interface BoxProps {
   style?: CSSProperties;
   ref?: Ref<HTMLElement>;
   children?: ReactNode;
-  id?: string;
-  role?: string;
-  'aria-label'?: string;
-  'aria-labelledby'?: string;
 }
 
 /** A plain element with token-based padding, background, border, radius and width. */

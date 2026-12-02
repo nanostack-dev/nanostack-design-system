@@ -1,0 +1,97 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Example from '../../components/Example.astro';
+import DoDont from '../../components/DoDont.astro';
+import Callout from '../../components/Callout.astro';
+import PropsTable from '../../components/PropsTable.astro';
+import { Badge } from '@nanostackorg/design-system';
+import { components, examplesInGuidance, getApi, getComponent, loadGuidance } from '../../lib/registry';
+
+export function getStaticPaths() {
+  return components.map((meta) => ({ params: { slug: meta.slug } }));
+}
+
+const { slug } = Astro.params;
+const meta = getComponent(slug)!;
+Astro.locals.componentSlug = slug;
+const guidance = await loadGuidance(slug);
+const api = getApi(slug);
+const [first, ...rest] = meta.examples;
+const inGuidance = examplesInGuidance(slug);
+const remaining = rest.filter((example) => !inGuidance.has(example.file));
+const guidanceHeadings = guidance?.getHeadings() ?? [];
+const headings = [
+  { depth: 2, slug: 'usage', text: 'Usage' },
+  ...guidanceHeadings,
+  ...(remaining.length ? [{ depth: 2, slug: 'examples', text: 'Examples' }] : []),
+  ...(meta.content?.length ? [{ depth: 2, slug: 'content', text: 'Content' }] : []),
+  { depth: 2, slug: 'accessibility', text: 'Accessibility' },
+  { depth: 2, slug: 'props', text: 'Props' },
+];
+const href = (target: string) => (getComponent(target) ? `/components/${target}` : undefined);
+const label = (target: string) => getComponent(target)?.name ?? target;
+---
+<Docs title={meta.name} description={meta.description} markdown={`components/${slug}.md`} headings={headings}>
+  <p class="eyebrow">Component</p>
+  <h1 class="page-title">{meta.name}</h1>
+  <p class="lead">{meta.description}</p>
+  <div class="page-meta">
+    <Badge tone={meta.status === 'stable' ? 'success' : meta.status === 'alpha' ? 'warning' : 'info'}>{meta.status}</Badge>
+    {meta.baseUi && <Badge variant="outline">Base UI {meta.baseUi}</Badge>}
+    <code>{`import { ${meta.exports.join(', ')} } from '@nanostackorg/design-system'`}</code>
+  </div>
+  {meta.deprecated && (
+    <Callout tone="warning" title={`Deprecated since ${meta.deprecated.since}`}>
+      <p>{meta.deprecated.reason}{meta.deprecated.use && <> Use <a href={`/components/${meta.deprecated.use}`}>{label(meta.deprecated.use)}</a>.</>}</p>
+    </Callout>
+  )}
+
+  {first && <Example name={first.file} component={slug} open />}
+
+  <h2 id="usage">Usage</h2>
+  <div class="use-grid">
+    <div class="use-card">
+      <h3>When to use</h3>
+      <ul>{meta.whenToUse.map((line) => <li>{line}</li>)}</ul>
+    </div>
+    <div class="use-card">
+      <h3>When not to use</h3>
+      <ul>
+        {meta.whenNotToUse.map((item) => (
+          <li>{item.text}{item.use && <> Use {href(item.use) ? <a href={href(item.use)}>{label(item.use)}</a> : <span>{label(item.use)}</span>}.</>}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  {guidance && <guidance.Content components={{ Example, DoDont, Callout }} />}
+
+  {remaining.length > 0 && (
+    <>
+      <h2 id="examples">Examples</h2>
+      {remaining.map((example) => <><h3>{example.title}</h3><Example name={example.file} component={slug} /></>)}
+    </>
+  )}
+
+  {meta.content?.length && (
+    <>
+      <h2 id="content">Content</h2>
+      <ul>{meta.content.map((line) => <li>{line}</li>)}</ul>
+    </>
+  )}
+
+  <h2 id="accessibility">Accessibility</h2>
+  <ul>{meta.accessibility.map((line) => <li>{line}</li>)}</ul>
+
+  <h2 id="props">Props</h2>
+  <PropsTable api={api} />
+
+  {meta.related?.length && (
+    <>
+      <h2 id="related">Related</h2>
+      <ul>
+        {meta.related.map((target) => <li>{href(target) ? <a href={href(target)}>{label(target)}</a> : <span>{label(target)} (planned)</span>}</li>)}
+      </ul>
+    </>
+  )}
+</Docs>

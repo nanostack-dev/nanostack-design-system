@@ -1,0 +1,43 @@
+---
+title: Installation
+description: Add the package, load its styles and wrap the app in the provider.
+order: 1
+---
+
+## Install
+
+```bash
+pnpm add @nanostackorg/design-system
+```
+
+React 19 is a peer dependency. The package ships compiled CSS, so the product needs no Tailwind and no PostCSS setup.
+
+## Load the styles and fonts
+
+Import both stylesheets once, at the entry of the app:
+
+```tsx
+import '@nanostackorg/design-system/fonts.css';
+import '@nanostackorg/design-system/styles.css';
+```
+
+## Wrap the app
+
+```tsx
+import { DesignSystemProvider } from '@nanostackorg/design-system';
+import { Link } from 'react-router';
+
+export function App() {
+  return (
+    <DesignSystemProvider theme="system" linkComponent={Link}>
+      <Routes />
+    </DesignSystemProvider>
+  );
+}
+```
+
+The provider sets the theme, contrast and density, gives popups a themed portal, and renders every link through your router.
+
+## Build a screen
+
+<Example component="field" name="default" />

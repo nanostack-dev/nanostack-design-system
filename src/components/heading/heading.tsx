@@ -1,8 +1,8 @@
 import type { ReactNode, Ref } from 'react';
 
-import type { NoStyleProps } from '../../lib/types';
+import type { DomProps, NoStyleProps } from '../../lib/types';
 
-export interface HeadingProps extends NoStyleProps {
+export interface HeadingProps extends NoStyleProps, DomProps {
   /** Document level: 1 for the page title, 2 for sections, 3 and 4 inside sections. Sets the size too. */
   level: 1 | 2 | 3 | 4;
   /**
@@ -12,7 +12,6 @@ export interface HeadingProps extends NoStyleProps {
   size?: 1 | 2 | 3 | 4;
   /** Cuts the heading to one line with an ellipsis. */
   truncate?: boolean;
-  id?: string;
   children: ReactNode;
   ref?: Ref<HTMLHeadingElement>;
 }

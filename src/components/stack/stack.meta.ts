@@ -1,4 +1,4 @@
-import { defineMeta } from '../../lib/meta';
+import { defineMeta } from '../../lib/meta.ts';
 
 export default defineMeta({
   name: 'Stack',

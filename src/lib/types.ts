@@ -24,6 +24,23 @@ export interface NoStyleProps {
   style?: never;
 }
 
+/**
+ * Identity and labelling attributes that layout and text components pass through to
+ * their element. Documented once here so every component reads the same.
+ */
+export interface DomProps {
+  /** Element id, for anchors and `aria-labelledby` targets. */
+  id?: string;
+  /** ARIA role, when a layout element is a landmark or a list: `region`, `list`, `group`. */
+  role?: string;
+  /** Accessible name, when the element has a role and no visible label. */
+  'aria-label'?: string;
+  /** Id of the element that names this one, usually a heading. */
+  'aria-labelledby'?: string;
+  /** Tooltip text from the browser; use it for the full value of truncated text. */
+  title?: string;
+}
+
 /** Native props of an element without className and style. */
 export type ClosedProps<E extends ElementType, Own = object> = Own &
   Omit<ComponentPropsWithRef<E>, keyof Own | 'className' | 'style'> &

@@ -14,3 +14,4 @@ debug-storybook.log
 # Developer-only Claude settings
 /.claude/settings.local.json
 __screenshots__/
+generated/

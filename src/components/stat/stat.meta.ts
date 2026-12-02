@@ -1,4 +1,4 @@
-import { defineMeta } from '../../lib/meta';
+import { defineMeta } from '../../lib/meta.ts';
 
 export default defineMeta({
   name: 'Stat',
@@ -15,6 +15,7 @@ export default defineMeta({
   examples: [
     { file: 'default', title: 'Default' },
     { file: 'row', title: 'A row of stats' },
+    { file: 'worst-case', title: 'Large numbers and missing data' },
   ],
   accessibility: [
     'Renders a description list, so the label and the value are read together.',

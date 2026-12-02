@@ -55,6 +55,63 @@
           "unit": "px"
         }
       }
+    },
+    "dialog": {
+      "$description": "Dialog widths.",
+      "sm": {
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 520,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 720,
+          "unit": "px"
+        }
+      }
+    },
+    "popover": {
+      "$description": "Popover and menu widths.",
+      "min": {
+        "$value": {
+          "value": 180,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 240,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 400,
+          "unit": "px"
+        }
+      }
+    },
+    "tooltip": {
+      "$description": "Maximum tooltip width.",
+      "max": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      }
     }
   },
   "focus": {

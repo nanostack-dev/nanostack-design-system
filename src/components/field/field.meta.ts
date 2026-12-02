@@ -1,4 +1,4 @@
-import { defineMeta } from '../../lib/meta';
+import { defineMeta } from '../../lib/meta.ts';
 
 export default defineMeta({
   name: 'Field',
@@ -8,7 +8,6 @@ export default defineMeta({
   description: 'Labels a form control and shows its help text and error; FieldGroup labels a set of controls.',
   whenToUse: ['Around every Input, Textarea, Select, Combobox and single Switch or Checkbox in a form.'],
   whenNotToUse: [
-    { text: 'A group of checkboxes or radios.', use: 'field' },
     { text: 'A whole form section with a title and explanation.', use: 'form-section' },
   ],
   exports: ['Field', 'FieldGroup'],
@@ -17,6 +16,7 @@ export default defineMeta({
     { file: 'states', title: 'Description, optional, error and disabled' },
     { file: 'validation', title: 'Validation' },
     { file: 'group', title: 'FieldGroup' },
+    { file: 'worst-case', title: 'Long label, help text and error' },
   ],
   accessibility: [
     'The label, the description and the error are connected to the control, so screen readers read them on focus.',

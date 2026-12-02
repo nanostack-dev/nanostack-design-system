@@ -1,8 +1,8 @@
 import type { CSSProperties, ElementType, ReactNode, Ref } from 'react';
 
-import { spaceVar, type NoStyleProps, type Space } from '../../lib/types';
+import { spaceVar, type DomProps, type NoStyleProps, type Space } from '../../lib/types';
 
-export interface GridProps extends NoStyleProps {
+export interface GridProps extends NoStyleProps, DomProps {
   /**
    * A fixed number of equal columns, or `{ min }` for as many columns of at least
    * `min` pixels as fit (they collapse to one column on narrow screens).
@@ -21,9 +21,6 @@ export interface GridProps extends NoStyleProps {
   as?: ElementType;
   children?: ReactNode;
   ref?: Ref<HTMLElement>;
-  id?: string;
-  role?: string;
-  'aria-label'?: string;
 }
 
 /** Lays children out in equal columns. Responsive by default. */

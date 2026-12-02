@@ -14,6 +14,7 @@ export interface BadgeProps extends NoStyleProps {
    */
   variant?: 'soft' | 'solid' | 'outline';
   /**
+   * Height: md 24 px for most uses, sm 20 px inside dense table rows.
    * @default 'md'
    */
   size?: 'sm' | 'md';

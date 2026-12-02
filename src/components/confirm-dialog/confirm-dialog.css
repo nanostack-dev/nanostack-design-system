@@ -1,0 +1,21 @@
+@layer ns.components {
+  .ns-confirm-dialog .ns-dialog-header {
+    padding-inline: var(--ns-space-6);
+    padding-block-end: var(--ns-space-2);
+  }
+  .ns-confirm-dialog-type {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-1-5);
+    margin-block-start: var(--ns-space-3);
+  }
+  .ns-confirm-dialog-text {
+    font-family: var(--ns-font-family-mono);
+    font-weight: var(--ns-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  .ns-confirm-dialog .ns-dialog-footer {
+    border-block-start: 0;
+    padding-block-start: var(--ns-space-2);
+  }
+}

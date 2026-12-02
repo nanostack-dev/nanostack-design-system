@@ -1,0 +1,91 @@
+@layer ns.components {
+  .ns-dialog-viewport {
+    position: fixed;
+    inset: 0;
+    z-index: var(--ns-z-modal);
+    display: grid;
+    place-items: center;
+    padding: var(--ns-space-4);
+    overflow-y: auto;
+  }
+  .ns-dialog {
+    --_width: var(--ns-size-dialog-md);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100%, var(--_width));
+    max-block-size: calc(100dvh - var(--ns-space-8));
+    border: 1px solid var(--ns-color-border-card);
+    border-radius: var(--ns-radius-xl);
+    background: var(--ns-color-bg-raised);
+    color: var(--ns-color-fg-default);
+    box-shadow: var(--ns-shadow-lg);
+    outline: none;
+    transition:
+      transform var(--ns-duration-slow) var(--ns-easing-out),
+      opacity var(--ns-duration-slow) var(--ns-easing-out);
+
+    &[data-size='sm'] { --_width: var(--ns-size-dialog-sm); }
+    &[data-size='lg'] { --_width: var(--ns-size-dialog-lg); }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    /* A nested dialog dims and steps back the one under it. */
+    &[data-nested-dialog-open] {
+      transform: scale(0.97);
+      opacity: 0.6;
+    }
+  }
+  .ns-dialog-form {
+    display: contents;
+  }
+  .ns-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ns-space-3);
+    padding: var(--ns-space-5) var(--ns-space-5) var(--ns-space-3) var(--ns-space-6);
+  }
+  .ns-dialog-heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--ns-space-1);
+    min-inline-size: 0;
+    padding-block-start: var(--ns-space-1);
+  }
+  .ns-dialog-title {
+    margin: 0;
+    font-size: var(--ns-font-size-xl);
+    line-height: var(--ns-font-line-height-xl);
+    font-weight: var(--ns-font-weight-semibold);
+    letter-spacing: var(--ns-font-tracking-tight);
+    overflow-wrap: anywhere;
+  }
+  .ns-dialog-description {
+    margin: 0;
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+  }
+  .ns-dialog-body {
+    flex: 1;
+    min-block-size: 0;
+    padding: var(--ns-space-2) var(--ns-space-6) var(--ns-space-5);
+    overflow-y: auto;
+  }
+  .ns-dialog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--ns-space-2);
+    padding: var(--ns-space-4) var(--ns-space-6);
+    border-block-start: 1px solid var(--ns-color-border-subtle);
+  }
+  .ns-dialog-header:last-child {
+    padding-block-end: var(--ns-space-5);
+  }
+}

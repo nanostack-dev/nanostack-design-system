@@ -1,0 +1,25 @@
+import { fileURLToPath } from 'node:url';
+
+import mdx from '@astrojs/mdx';
+import react from '@astrojs/react';
+import { defineConfig } from 'astro/config';
+
+const repo = fileURLToPath(new URL('..', import.meta.url));
+
+export default defineConfig({
+  site: 'https://design.nanostack.dev',
+  trailingSlash: 'never',
+  build: { format: 'file' },
+  integrations: [react(), mdx()],
+  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' } } },
+  vite: {
+    resolve: {
+      alias: {
+        // The site renders the package from source, so examples and docs always match it.
+        '@nanostackorg/design-system': `${repo}src/index.ts`,
+        '@repo': repo,
+      },
+    },
+    server: { fs: { allow: [repo] } },
+  },
+});

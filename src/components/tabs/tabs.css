@@ -1,0 +1,102 @@
+@layer ns.components {
+  .ns-tabs {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  .ns-tab-list {
+    --_height: var(--ns-size-control-lg);
+
+    position: relative;
+    z-index: 0;
+    display: flex;
+    gap: var(--ns-space-5);
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-block-end: 1px solid var(--ns-color-border-subtle);
+
+    &[data-size='sm'] {
+      --_height: var(--ns-size-control-md);
+      gap: var(--ns-space-4);
+    }
+  }
+  .ns-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ns-space-1-5);
+    flex-shrink: 0;
+    block-size: var(--_height);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ns-radius-xs);
+    background: none;
+    color: var(--ns-color-fg-muted);
+    font: inherit;
+    font-size: var(--ns-font-size-md);
+    font-weight: var(--ns-font-weight-medium);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--ns-duration-fast) var(--ns-easing-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--ns-color-fg-default);
+      }
+    }
+    &[data-active] {
+      color: var(--ns-color-fg-default);
+    }
+    &[data-disabled] {
+      color: var(--ns-color-fg-disabled);
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      outline-offset: calc(-1 * var(--ns-focus-width));
+    }
+  }
+  .ns-tab-list[data-size='sm'] .ns-tab {
+    font-size: var(--ns-font-size-sm);
+  }
+  .ns-tab-icon {
+    display: inline-flex;
+
+    & svg {
+      inline-size: var(--ns-size-icon-md);
+      block-size: var(--ns-size-icon-md);
+    }
+  }
+  .ns-tab-count {
+    min-inline-size: var(--ns-space-5);
+    padding-inline: var(--ns-space-1-5);
+    border-radius: var(--ns-radius-full);
+    background: var(--ns-color-bg-subtle);
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-xs);
+    line-height: var(--ns-font-line-height-xs);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .ns-tab[data-active] .ns-tab-count {
+    background: var(--ns-color-accent-soft);
+    color: var(--ns-color-accent-text);
+  }
+  .ns-tab-indicator {
+    position: absolute;
+    inset-block-end: -1px;
+    inset-inline-start: 0;
+    z-index: 1;
+    inline-size: var(--active-tab-width);
+    block-size: 2px;
+    border-radius: var(--ns-radius-full);
+    background: var(--ns-color-accent-solid);
+    translate: var(--active-tab-left) 0;
+    transition:
+      translate var(--ns-duration-base) var(--ns-easing-out),
+      inline-size var(--ns-duration-base) var(--ns-easing-out);
+  }
+  .ns-tab-panel {
+    padding-block-start: var(--ns-space-6);
+    border-radius: var(--ns-radius-sm);
+  }
+}

@@ -17,14 +17,14 @@
     & svg {
       inline-size: 100%;
       block-size: 100%;
-      animation: ns-spin 700ms linear infinite;
+      animation: ns-spin var(--ns-duration-spin) linear infinite;
     }
   }
 
   /* A spinner keeps turning under reduced motion, slower, so loading stays visible. */
   @media (prefers-reduced-motion: reduce) {
     .ns-spinner svg {
-      animation-duration: 1600ms;
+      animation-duration: var(--ns-duration-spin-reduced);
     }
   }
 
