@@ -36,36 +36,42 @@ const HIDDEN = new Set(['className', 'style', 'ref', 'key']);
 
 if (!check) mkdirSync(outDir, { recursive: true });
 
+// One parse over every file builds one TypeScript program; a parse per file would build 51.
+const files = slugs.map((slug) => join(componentsDir, slug, `${slug}.tsx`));
+const parsed = parser.parse(files);
+
 for (const slug of slugs) {
   const file = join(componentsDir, slug, `${slug}.tsx`);
-  const components = parser.parse(file).map((component) => {
-    const own = [];
-    let inherited = 0;
-    for (const [name, prop] of Object.entries(component.props)) {
-      if (HIDDEN.has(name)) continue;
-      if (!isOwn(prop)) {
-        inherited += 1;
-        continue;
+  const components = parsed
+    .filter((component) => component.filePath === file)
+    .map((component) => {
+      const own = [];
+      let inherited = 0;
+      for (const [name, prop] of Object.entries(component.props)) {
+        if (HIDDEN.has(name)) continue;
+        if (!isOwn(prop)) {
+          inherited += 1;
+          continue;
+        }
+        if (!prop.description?.trim())
+          problems.push(`${relative(root, file)}: ${component.displayName}.${name} has no JSDoc`);
+        own.push({
+          name,
+          type: prop.type?.raw ?? prop.type?.name ?? 'unknown',
+          values: prop.type?.value?.map?.((entry) => entry.value) ?? undefined,
+          required: prop.required,
+          default: prop.defaultValue?.value ?? prop.tags?.default ?? undefined,
+          description: prop.description ?? '',
+        });
       }
-      if (!prop.description?.trim())
-        problems.push(`${relative(root, file)}: ${component.displayName}.${name} has no JSDoc`);
-      own.push({
-        name,
-        type: prop.type?.raw ?? prop.type?.name ?? 'unknown',
-        values: prop.type?.value?.map?.((entry) => entry.value) ?? undefined,
-        required: prop.required,
-        default: prop.defaultValue?.value ?? prop.tags?.default ?? undefined,
-        description: prop.description ?? '',
-      });
-    }
-    own.sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
-    return {
-      name: component.displayName,
-      description: component.description,
-      props: own,
-      inheritedCount: inherited,
-    };
-  });
+      own.sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
+      return {
+        name: component.displayName,
+        description: component.description,
+        props: own,
+        inheritedCount: inherited,
+      };
+    });
   if (!check)
     writeFileSync(
       join(outDir, `${slug}.json`),

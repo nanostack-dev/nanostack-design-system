@@ -1,23 +1,26 @@
 /* Site chrome. Uses the package tokens only, like a product would. */
-html {
-  scroll-padding-top: calc(var(--site-header) + var(--ns-space-4));
-}
-:root {
-  --site-header: 56px;
-  --site-sidebar: 248px;
-  --site-toc: 208px;
-}
-body {
-  margin: 0;
-  min-height: 100vh;
-}
-a {
-  color: var(--ns-color-fg-link);
-  text-underline-offset: 3px;
-}
-:focus-visible {
-  outline: var(--ns-focus-width) solid var(--ns-color-border-focus);
-  outline-offset: var(--ns-focus-offset);
+/* Element rules sit in base, below the ns layers, so they never restyle a component. */
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--site-header) + var(--ns-space-4));
+  }
+  :root {
+    --site-header: 56px;
+    --site-sidebar: 248px;
+    --site-toc: 208px;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  a {
+    color: var(--ns-color-fg-link);
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: var(--ns-focus-width) solid var(--ns-color-border-focus);
+    outline-offset: var(--ns-focus-offset);
+  }
 }
 
 .skip {
@@ -680,5 +683,138 @@ a {
   .dodont,
   .use-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Home */
+.home {
+  max-inline-size: var(--ns-size-container-xl);
+  margin-inline: auto;
+  padding: var(--ns-space-16) var(--ns-space-6) var(--ns-space-16);
+}
+.home-title {
+  margin: 0;
+  font-size: var(--ns-font-size-4xl);
+  line-height: 1;
+  letter-spacing: var(--ns-font-tracking-tighter);
+  font-weight: var(--ns-font-weight-semibold);
+}
+@media (min-width: 768px) {
+  .home-title {
+    font-size: calc(var(--ns-font-size-4xl) * 1.75);
+  }
+}
+.home-hero .lead {
+  margin-block-start: var(--ns-space-4);
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ns-space-3);
+  margin-block-start: var(--ns-space-6);
+}
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--ns-size-control-lg);
+  padding-inline: var(--ns-space-4);
+  border: 1px solid var(--ns-color-border-default);
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-color-bg-surface);
+  color: var(--ns-color-fg-default);
+  font-weight: var(--ns-font-weight-semibold);
+  text-decoration: none;
+  box-shadow: var(--ns-shadow-xs);
+}
+.home-button:hover {
+  background: var(--ns-color-bg-hover);
+}
+.home-button[data-primary] {
+  border-color: transparent;
+  background: var(--ns-color-accent-solid);
+  color: var(--ns-color-accent-on-solid);
+}
+.home-button[data-primary]:hover {
+  background: var(--ns-color-accent-solid-hover);
+}
+.home-showcase {
+  margin-block-start: var(--ns-space-12);
+  padding: var(--ns-space-4);
+  border-radius: var(--ns-radius-xl);
+  background-image: radial-gradient(var(--ns-color-border-subtle) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.home-window {
+  padding: var(--ns-space-8);
+  border: 1px solid var(--ns-color-border-card);
+  border-radius: var(--ns-radius-xl);
+  background: var(--ns-color-bg-canvas);
+  box-shadow: var(--ns-shadow-lg);
+}
+@media (max-width: 768px) {
+  .home-window {
+    padding: var(--ns-space-4);
+  }
+}
+.home-section {
+  margin-block-start: var(--ns-space-16);
+}
+.home-section h2 {
+  margin: 0 0 var(--ns-space-4);
+  font-size: var(--ns-font-size-2xl);
+  line-height: var(--ns-font-line-height-2xl);
+  letter-spacing: var(--ns-font-tracking-tight);
+  font-weight: var(--ns-font-weight-semibold);
+}
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--ns-space-4);
+}
+.home-card {
+  padding: var(--ns-space-5);
+  border: 1px solid var(--ns-color-border-card);
+  border-radius: var(--ns-radius-lg);
+  background: var(--ns-color-bg-surface);
+  color: inherit;
+  text-decoration: none;
+}
+.home-card[data-link]:hover {
+  border-color: var(--ns-color-border-strong);
+}
+.home-card h3 {
+  margin: 0;
+  font-size: var(--ns-font-size-lg);
+  font-weight: var(--ns-font-weight-semibold);
+}
+.home-card p {
+  margin: var(--ns-space-2) 0 0;
+  color: var(--ns-color-fg-muted);
+}
+.home-agents {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ns-space-8);
+  padding: var(--ns-space-8);
+  border-radius: var(--ns-radius-xl);
+  background: var(--ns-color-accent-soft);
+}
+.home-agents p {
+  margin: 0;
+  color: var(--ns-color-fg-muted);
+}
+.home-agents pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: var(--ns-space-4);
+  border-radius: var(--ns-radius-md);
+  background: var(--ns-color-bg-surface);
+  font-family: var(--ns-font-family-mono);
+  font-size: var(--ns-font-size-sm);
+}
+@media (max-width: 768px) {
+  .home-agents {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

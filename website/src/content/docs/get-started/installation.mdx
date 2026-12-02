@@ -21,7 +21,19 @@ import '@nanostackorg/design-system/fonts.css';
 import '@nanostackorg/design-system/styles.css';
 ```
 
-All component CSS sits in the `ns.components` cascade layer, so your own unlayered CSS always wins over it. You should rarely need that: components are closed, and the way to change a look is a token.
+The stylesheet uses cascade layers. It declares `theme, base, ns.tokens, ns.base, ns.components, components, utilities`, and the first declaration of a layer fixes its place, so Tailwind's preflight always sits below Field and its utilities above it, whichever file loads first.
+
+Unlayered CSS beats every layer, whatever its selector. Put your global element rules (`a`, `button`, `table`, `h1`) in `@layer base`, or they restyle components:
+
+```css
+@layer base {
+  a {
+    color: var(--ns-color-fg-link);
+  }
+}
+```
+
+Components are closed; the way to change a look is a token.
 
 ## Wrap the app
 

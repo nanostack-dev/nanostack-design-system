@@ -30,7 +30,7 @@ website/ (Astro) ────────────────────▶
 
 The package has one JavaScript entry (`.`) plus `styles.css`, `fonts.css`, `tailwind.css`, `tokens.json`, `eslint` and `llms/*`. Components accept typed props; `className` and `style` are typed `never`. `Box` is the open primitive for product components that need a look no component gives, with tokens only.
 
-Styles are plain CSS in cascade layers `ns.tokens`, `ns.base` and `ns.components`, compiled into one `styles.css` by Lightning CSS. Element defaults are scoped to `.ns-root` and `.ns-portal`, so the stylesheet never restyles a page it is not mounted in. Components carry `ns-<slug>` classes and `data-*` attributes for variants and states. Products need no Tailwind; `tailwind.css` is an optional theme that maps the tokens for product code.
+Styles are plain CSS in cascade layers `ns.tokens`, `ns.base` and `ns.components`, compiled into one `styles.css` by Lightning CSS. Its first line declares `theme, base, ns.tokens, ns.base, ns.components, components, utilities`, which also fixes where Tailwind's layers go: preflight below Field, utilities above it. Unlayered product CSS beats every layer, so products keep global element rules in `@layer base`. Element defaults are scoped to `.ns-root` and `.ns-portal`, so the stylesheet never restyles a page it is not mounted in. Components carry `ns-<slug>` classes and `data-*` attributes for variants and states. Products need no Tailwind; `tailwind.css` is an optional theme that maps the tokens for product code.
 
 Behaviour comes from Base UI. Popups portal into the provider's `.ns-portal` element, inside the themed root, so they inherit theme and density. Links render through the provider's `linkComponent`, so the package never imports a router.
 

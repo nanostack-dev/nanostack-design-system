@@ -1,7 +1,10 @@
-/* Entry of dist/styles.css. Layer order: products can override nothing by accident,
-   because their unlayered CSS wins over every ns layer only where they target ns classes,
-   which the ESLint plugin forbids. */
-@layer ns.tokens, ns.base, ns.components;
+/* Entry of dist/styles.css.
+   Layer order: the first declaration of a layer fixes its place, so this line also places
+   Tailwind's layers, whichever stylesheet loads first. Preflight (base) sits below Field,
+   so it cannot reset component padding and borders; utilities sit above it, for Box.
+   Unlayered CSS beats every layer: a product's global element rules (a, button, table)
+   belong in @layer base, or they restyle components. */
+@layer theme, base, ns.tokens, ns.base, ns.components, components, utilities;
 
 @import './tokens.css';
 @import './base.css';

@@ -1,4 +1,4 @@
-pub description = "The design system's checks: lint, types, browser tests, the package, Storybook and motion"
+pub description = "The design system's checks: lint, types, docs, browser tests, the package and the website"
 
 type Designsystem {
   """
@@ -22,7 +22,7 @@ type Designsystem {
 
   """
   The repository with dependencies installed. The install layer depends only
-  on the manifest and lockfile.
+  on the manifests and lockfile.
   """
   pub workspace(ws: Workspace!): Container! {
     container
@@ -31,15 +31,15 @@ type Designsystem {
       .withEnvVariable("npm_config_store_dir", "/pnpm-store")
       .withMountedCache("/pnpm-store", cacheVolume("designsystem-pnpm-store"))
       .withEnvVariable("CI", "true")
-      .withDirectory("/src", ws.directory("/", include: ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".npmrc"]))
+      .withDirectory("/src", ws.directory("/", include: ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", ".npmrc", "website/package.json"]))
       .withWorkdir("/src")
       .withExec(["pnpm", "install", "--frozen-lockfile"])
-      .withDirectory("/src", ws.directory("/", exclude: [".git", ".dagger", "node_modules", "dist", "site", "dagger.toml", "dagger.lock"]))
+      .withDirectory("/src", ws.directory("/", exclude: [".git", ".dagger", "**/node_modules", "dist", "generated", "website/dist", "website/.astro", "dagger.toml", "dagger.lock"]))
       .withMountedTemp("/dev/shm", size: 1073741824)
   }
 
   """
-  ESLint and Prettier.
+  ESLint, Prettier, the token checks, the CSS rules and the component contract.
   """
   lint(ws: Workspace!): Void @check {
     workspace(ws).withExec(["pnpm", "lint"]).sync
@@ -55,51 +55,55 @@ type Designsystem {
   }
 
   """
-  Component and a11y tests in Chromium (Vitest browser mode), light theme.
+  Every public prop has JSDoc, so the props tables and llms docs are complete.
   """
-  testLight(ws: Workspace!): Void @check {
-    workspace(ws).withExec(["pnpm", "exec", "vitest", "run", "--project=storybook"]).sync
+  docsApi(ws: Workspace!): Void @check {
+    workspace(ws).withExec(["pnpm", "docs:api", "--check"]).sync
     null
   }
 
   """
-  Component and a11y tests in Chromium (Vitest browser mode), dark theme.
+  Component behaviour tests in Chromium: keyboard, ARIA and callbacks.
   """
-  testDark(ws: Workspace!): Void @check {
-    workspace(ws).withExec(["pnpm", "exec", "vitest", "run", "--project=storybook-dark"]).sync
+  testComponents(ws: Workspace!): Void @check {
+    workspace(ws).withExec(["pnpm", "exec", "vitest", "run", "src/components"]).sync
     null
   }
 
   """
-  The library builds and its published package imports and works.
+  Every example through axe in light, dark and both higher-contrast themes.
+  """
+  testExamples(ws: Workspace!): Void @check {
+    workspace(ws).withExec(["pnpm", "exec", "vitest", "run", "src/test"]).sync
+    null
+  }
+
+  """
+  The library builds, and the packed tarball has its exports, CSS, docs and
+  ESLint plugin.
   """
   package(ws: Workspace!): Void @check {
     workspace(ws).withExec(["pnpm", "test:package"]).sync
     null
   }
 
-  let storybook(ws: Workspace!): Container! {
-    workspace(ws).withExec(["pnpm", "build-storybook"])
+  let website(ws: Workspace!): Container! {
+    workspace(ws).withExec(["pnpm", "website:build"])
   }
 
   """
-  The Storybook site builds, and its motion stays finite.
+  The documentation website builds and its search index is written.
   """
-  storybookMotion(ws: Workspace!): Void @check {
-    storybook(ws)
-      # test-motion.mjs lists the tracked files and records HEAD: give it a
-      # repository with one commit of the checked-out tree.
-      .withExec(["sh", "-c", "git init -q && git add -A && git -c user.email=ci@nanostack.invalid -c user.name=ci commit -qm ci"])
-      .withExec(["pnpm", "test:motion"])
-      .sync
+  websiteBuild(ws: Workspace!): Void @check {
+    website(ws).sync
     null
   }
 
   """
-  The built Storybook site, as the workflow uploads it. On the same engine it
-  is the build storybook-motion already ran.
+  The built website, as the workflow uploads it. On the same engine it is the
+  build website-build already ran.
   """
   pub site(ws: Workspace!): Directory! {
-    storybook(ws).directory("/src/site")
+    website(ws).directory("/src/website/dist")
   }
 }

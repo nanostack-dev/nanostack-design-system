@@ -1,6 +1,74 @@
 ---
 import Docs from '../layouts/Docs.astro';
+import HomeShowcase from '../components/HomeShowcase.tsx';
+import { components } from '../lib/registry';
+import pkg from '@repo/package.json';
+
+const principles = [
+  { title: 'Closed by design', text: 'Components take typed props only. No className, no style, no deep imports: a screen built with Field looks like Field.' },
+  { title: 'One vocabulary', text: 'variant, tone, size and width mean the same thing on every component, and spacing props take the token scale.' },
+  { title: 'Accessible by construction', text: 'Behaviour comes from Base UI. Every example runs through axe in light, dark and both higher-contrast themes on every change.' },
+  { title: 'Written for people and agents', text: 'The site and llms.txt come from the same source, and the package ships the docs that match its version.' },
+];
+const sections = [
+  { href: '/get-started/installation', title: 'Get started', text: 'Install the package, wrap the app, add the ESLint plugin.' },
+  { href: '/foundations/color', title: 'Foundations', text: 'Colour, type, spacing, density, motion and voice.' },
+  { href: '/components', title: 'Components', text: `${components.length} components with live examples and props.` },
+  { href: '/patterns/page-templates', title: 'Patterns', text: 'Page templates, containers, forms, tables and destructive actions.' },
+];
 ---
-<Docs title="Nanostack Field" description="The Nanostack design system." wide>
-  <section class="hero"><h1 class="page-title">Nanostack Field</h1><p class="lead">Placeholder.</p><a href="/components">Components</a></section>
+<Docs title="Nanostack Field" description="Nanostack's design system: tokens, React components, patterns and docs for people and agents." wide>
+  <div class="home">
+    <section class="home-hero">
+      <p class="eyebrow">Design system · {pkg.version}</p>
+      <h1 class="home-title">Field</h1>
+      <p class="lead">
+        The tokens, components and patterns that Echopoint, Anchor and Atelier are built from. Warm stone, a plum accent,
+        quiet surfaces, so the data stays in front.
+      </p>
+      <div class="home-actions">
+        <a class="home-button" data-primary href="/get-started/installation">Get started</a>
+        <a class="home-button" href="/components">Browse components</a>
+      </div>
+    </section>
+
+    <section class="home-showcase" aria-label="A monitors page built with Field">
+      <HomeShowcase client:load />
+    </section>
+
+    <section class="home-section">
+      <h2>Principles</h2>
+      <div class="home-grid">
+        {principles.map((item) => (
+          <div class="home-card">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="home-section">
+      <h2>Explore</h2>
+      <div class="home-grid">
+        {sections.map((item) => (
+          <a class="home-card" data-link href={item.href}>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="home-section home-agents">
+      <div>
+        <h2>For agents</h2>
+        <p>
+          Every page has a Markdown twin. Point an agent at <a href="/llms.txt">/llms.txt</a>, or at the copy installed with the
+          package, so it reads the docs for the version the product uses.
+        </p>
+      </div>
+      <pre><code>node_modules/@nanostackorg/design-system/dist/llms/llms.txt</code></pre>
+    </section>
+  </div>
 </Docs>
