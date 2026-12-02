@@ -1,0 +1,18 @@
+@layer ns.components {
+  .ns-divider {
+    flex-shrink: 0;
+    border: 0;
+    background: var(--ns-color-border-subtle);
+    &[data-orientation='horizontal'] {
+      block-size: 1px;
+      inline-size: 100%;
+    }
+    &[data-orientation='vertical'] {
+      inline-size: 1px;
+      align-self: stretch;
+    }
+    &[data-weight='strong'] {
+      background: var(--ns-color-border-strong);
+    }
+  }
+}

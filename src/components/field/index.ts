@@ -1,26 +1,2 @@
-export {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-  FieldLegend,
-  FieldSeparator,
-  FieldSet,
-  FieldTitle,
-  type FieldContentProps,
-  type FieldDescriptionProps,
-  type FieldErrorProps,
-  type FieldGroupProps,
-  type FieldLabelProps,
-  type FieldLabelSize,
-  type FieldLabelTone,
-  type FieldLegendProps,
-  type FieldLegendSize,
-  type FieldOrientation,
-  type FieldProps,
-  type FieldSeparatorProps,
-  type FieldSetProps,
-  type FieldTitleProps,
-} from './field';
+export { Field, FieldGroup } from './field';
+export type { FieldGroupProps, FieldProps } from './field';

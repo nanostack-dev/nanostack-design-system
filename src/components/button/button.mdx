@@ -1,0 +1,22 @@
+## Variants
+
+Variants set visual weight, not meaning. A view has **one** `solid` accent button: the action most people came to do. Everything else is `outline`, and actions repeated in rows, toolbars and table cells are `ghost`.
+
+<Example name="variants" />
+
+## Best practices
+
+<DoDont
+  do="One solid accent button per view, placed at the end of the action group."
+  dont="Put two solid accent buttons side by side. People cannot tell which one matters."
+/>
+
+<DoDont
+  do="Use tone=&quot;critical&quot; only for actions that destroy something, and confirm them with ConfirmDialog."
+  dont="Use critical to make a button stand out."
+/>
+
+<DoDont
+  do="Keep a disabled button enabled when you can, and explain what is missing when it is pressed."
+  dont="Disable a submit button without saying why."
+/>

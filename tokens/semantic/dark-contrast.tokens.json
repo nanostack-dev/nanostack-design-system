@@ -1,0 +1,56 @@
+{
+  "$description": "Higher-contrast overrides for the dark theme (data-ns-contrast=\"more\"). Only the tokens that change.",
+  "color": {
+    "$type": "color",
+    "fg": {
+      "muted": {
+        "$value": "{color.stone-dark.12}"
+      },
+      "subtle": {
+        "$value": "{color.stone-dark.11}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.stone-dark.7}"
+      },
+      "default": {
+        "$value": "{color.stone-dark.8}"
+      },
+      "strong": {
+        "$value": "{color.stone-dark.9}"
+      },
+      "control": {
+        "$value": "{color.stone-dark.11}"
+      },
+      "card": {
+        "$value": "{color.stone-dark.8}"
+      }
+    },
+    "accent": {
+      "text": {
+        "$value": "{color.plum-dark.12}"
+      }
+    },
+    "critical": {
+      "text": {
+        "$value": "{color.red-dark.12}"
+      }
+    },
+    "success": {
+      "text": {
+        "$value": "{color.green-dark.12}"
+      }
+    },
+    "warning": {
+      "text": {
+        "$value": "{color.amber-dark.12}"
+      }
+    },
+    "info": {
+      "text": {
+        "$value": "{color.blue-dark.12}"
+      }
+    }
+  }
+}

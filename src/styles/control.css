@@ -1,0 +1,115 @@
+/* The shared box of every text-entry control: Input, Textarea, Select, Combobox,
+   NumberField. One place decides height, border, focus and invalid looks, so the
+   controls cannot drift apart. Components put `ns-control` on their outer box. */
+@layer ns.components {
+  .ns-control {
+    --_height: var(--ns-size-control-md);
+    --_pad: var(--ns-space-3);
+    --_font: var(--ns-font-size-md);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ns-space-2);
+    min-inline-size: 0;
+    block-size: var(--_height);
+    padding-inline: var(--_pad);
+    border: 1px solid var(--ns-color-border-control);
+    border-radius: var(--ns-radius-md);
+    background: var(--ns-color-bg-surface);
+    color: var(--ns-color-fg-default);
+    box-shadow: var(--ns-shadow-xs);
+    font-size: var(--_font);
+    transition:
+      border-color var(--ns-duration-fast) var(--ns-easing-out),
+      box-shadow var(--ns-duration-fast) var(--ns-easing-out);
+
+    &[data-size='sm'] {
+      --_height: var(--ns-size-control-sm);
+      --_pad: var(--ns-space-2-5);
+      --_font: var(--ns-font-size-sm);
+    }
+    &[data-size='lg'] {
+      --_height: var(--ns-size-control-lg);
+      --_pad: var(--ns-space-4);
+      --_font: var(--ns-font-size-lg);
+    }
+    &[data-width='fill'] {
+      display: flex;
+      inline-size: 100%;
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        border-color: var(--ns-color-border-strong);
+      }
+    }
+
+    /* Text controls show focus on any focus, not only keyboard focus. */
+    &:focus-within,
+    &[data-focused],
+    &[data-popup-open] {
+      border-color: var(--ns-color-border-focus);
+      outline: var(--ns-focus-width) solid var(--ns-color-border-focus);
+      outline-offset: -1px;
+    }
+
+    &[data-invalid] {
+      border-color: var(--ns-color-critical-border);
+    }
+    &[data-invalid]:focus-within {
+      outline-color: var(--ns-color-critical-solid);
+      border-color: var(--ns-color-critical-solid);
+    }
+
+    &[data-disabled] {
+      border-color: var(--ns-color-border-subtle);
+      background: var(--ns-color-bg-disabled);
+      color: var(--ns-color-fg-disabled);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    &[data-readonly] {
+      background: var(--ns-color-bg-subtle);
+      box-shadow: none;
+    }
+  }
+
+  /* The native element inside the box. */
+  .ns-control-input {
+    flex: 1;
+    min-inline-size: 0;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--_font);
+    text-overflow: ellipsis;
+
+    &::placeholder {
+      color: var(--ns-color-fg-subtle);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+      color: var(--ns-color-fg-disabled);
+    }
+  }
+
+  .ns-control-adornment {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--ns-color-fg-subtle);
+    font-size: var(--_font);
+    white-space: nowrap;
+
+    & svg {
+      inline-size: var(--ns-size-icon-md);
+      block-size: var(--ns-size-icon-md);
+    }
+  }
+}

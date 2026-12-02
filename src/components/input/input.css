@@ -1,0 +1,14 @@
+@layer ns.components {
+  /* The box comes from .ns-control in styles/control.css. The invalid look follows the
+     input's own state, which Base UI sets from the Field. */
+  .ns-input:has(.ns-control-input[data-invalid]) {
+    border-color: var(--ns-color-critical-border);
+  }
+  .ns-input:has(.ns-control-input[data-invalid]):focus-within {
+    border-color: var(--ns-color-critical-solid);
+    outline-color: var(--ns-color-critical-solid);
+  }
+  .ns-input .ns-control-input[type='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+}

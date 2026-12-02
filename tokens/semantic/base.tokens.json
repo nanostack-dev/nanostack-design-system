@@ -1,0 +1,101 @@
+{
+  "$description": "Theme-independent semantic tokens.",
+  "size": {
+    "$type": "dimension",
+    "icon": {
+      "sm": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "$description": "Icon box sizes."
+    },
+    "container": {
+      "$description": "Maximum widths for content blocks (Box maxWidth).",
+      "xs": {
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 480,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 960,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 1280,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Focus ring width."
+    },
+    "offset": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Gap between the element and its ring."
+    }
+  },
+  "layout": {
+    "$type": "dimension",
+    "form-width": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      },
+      "$description": "Maximum width of a form column."
+    },
+    "reading-width": {
+      "$value": {
+        "value": 68,
+        "unit": "ch"
+      },
+      "$description": "Maximum width of running text."
+    },
+    "page-max": {
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      },
+      "$description": "Maximum width of page content."
+    }
+  }
+}

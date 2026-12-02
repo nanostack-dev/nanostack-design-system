@@ -1,1 +1,2 @@
-export { Input, type InputFont, type InputProps, type InputSize, type InputVariant } from './input';
+export { Input } from './input';
+export type { InputProps } from './input';

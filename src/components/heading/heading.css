@@ -1,0 +1,34 @@
+@layer ns.components {
+  .ns-heading {
+    margin: 0;
+    color: var(--ns-color-fg-default);
+    font-weight: var(--ns-font-weight-semibold);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+
+    &[data-size='1'] {
+      font-size: var(--ns-font-size-4xl);
+      line-height: var(--ns-font-line-height-4xl);
+      letter-spacing: var(--ns-font-tracking-tighter);
+    }
+    &[data-size='2'] {
+      font-size: var(--ns-font-size-3xl);
+      line-height: var(--ns-font-line-height-3xl);
+      letter-spacing: var(--ns-font-tracking-tight);
+    }
+    &[data-size='3'] {
+      font-size: var(--ns-font-size-xl);
+      line-height: var(--ns-font-line-height-xl);
+      letter-spacing: var(--ns-font-tracking-tight);
+    }
+    &[data-size='4'] {
+      font-size: var(--ns-font-size-md);
+      line-height: var(--ns-font-line-height-md);
+    }
+    &[data-truncate] {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+}

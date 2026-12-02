@@ -1,0 +1,8 @@
+@layer ns.components {
+  .ns-inline {
+    flex-direction: row;
+    &[data-wrap] {
+      flex-wrap: wrap;
+    }
+  }
+}

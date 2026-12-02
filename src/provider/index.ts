@@ -1,1 +1,8 @@
-export * from './design-system-provider';
+export { DesignSystemProvider, useDesignSystem } from './provider';
+export type {
+  Contrast,
+  Density,
+  DesignSystemProviderProps,
+  LinkComponentProps,
+  ThemeName,
+} from './provider';

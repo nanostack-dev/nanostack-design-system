@@ -1,13 +1,2 @@
-export {
-  Button,
-  ButtonLink,
-  IconButton,
-  type ButtonIconPosition,
-  type ButtonLinkProps,
-  type ButtonProps,
-  type ButtonSize,
-  type ButtonTone,
-  type ButtonVariant,
-  type ButtonWidth,
-  type IconButtonProps,
-} from './button';
+export { Button, ButtonLink, IconButton } from './button';
+export type { ButtonLinkProps, ButtonProps, ButtonTone, ButtonVariant, IconButtonProps } from './button';

@@ -1,0 +1,25 @@
+@layer ns.components {
+  .ns-grid {
+    display: grid;
+    gap: var(--_gap);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &[data-mode='fixed'] {
+      grid-template-columns: repeat(var(--_cols), minmax(0, 1fr));
+    }
+    &[data-mode='fit'] {
+      grid-template-columns: repeat(auto-fit, minmax(min(var(--_min), 100%), 1fr));
+    }
+    & > * {
+      min-inline-size: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .ns-grid[data-mode='fixed'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
   "name": "@nanostackorg/design-system",
-  "version": "0.4.2",
-  "description": "Nanostack design system: owned shadcn/ui components with a closed, typed API, layout blocks and design tokens for Tailwind CSS v4",
+  "version": "1.0.0-beta.0",
+  "description": "Field, the Nanostack design system: accessible React components on Base UI, design tokens and the docs agents need",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://github.com/nanostack-dev/nanostack-design-system#readme",
+  "homepage": "https://nanostack-dev.github.io/nanostack-design-system/",
   "bugs": {
     "url": "https://github.com/nanostack-dev/nanostack-design-system/issues"
   },
@@ -35,103 +35,71 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./components/ui/*": null,
-    "./components/*": {
-      "types": "./dist/components/*/index.d.ts",
-      "import": "./dist/components/*/index.js",
-      "default": "./dist/components/*/index.js"
-    },
-    "./blocks/*": {
-      "types": "./dist/blocks/*/index.d.ts",
-      "import": "./dist/blocks/*/index.js",
-      "default": "./dist/blocks/*/index.js"
-    },
-    "./layout/*": {
-      "types": "./dist/layout/*/index.d.ts",
-      "import": "./dist/layout/*/index.js",
-      "default": "./dist/layout/*/index.js"
-    },
-    "./provider": {
-      "types": "./dist/provider/index.d.ts",
-      "import": "./dist/provider/index.js",
-      "default": "./dist/provider/index.js"
-    },
-    "./utils": {
-      "types": "./dist/lib/utils.d.ts",
-      "import": "./dist/lib/utils.js",
-      "default": "./dist/lib/utils.js"
-    },
     "./styles.css": "./dist/styles.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./eslint": {
+      "types": "./dist/eslint/index.d.ts",
+      "import": "./dist/eslint/index.js",
+      "default": "./dist/eslint/index.js"
+    },
+    "./llms/*": "./dist/llms/*",
     "./package.json": "./package.json"
   },
   "scripts": {
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build -o site",
-    "build": "node scripts/clean-dist.mjs && vite build -c vite.lib.config.ts && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/build-styles.mjs",
+    "sync": "node scripts/components/sync.mjs",
+    "tokens": "node scripts/tokens/generate-primitives.mjs && node scripts/tokens/build.mjs",
+    "check:tokens": "node scripts/tokens/generate-primitives.mjs --check && node scripts/tokens/build.mjs --check && node scripts/tokens/check.mjs",
+    "check:components": "node scripts/components/sync.mjs --check && node scripts/check-components.mjs",
+    "check:css": "node scripts/check-css.mjs",
+    "docs:api": "node scripts/docs/api.mjs",
+    "docs:llms": "node scripts/docs/llms.mjs",
+    "new:component": "node scripts/new-component.mjs",
+    "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && prettier --check . && node scripts/generate-themes.mjs --check && node scripts/check-tokens.mjs && node scripts/check-contrast.mjs",
+    "lint": "eslint . && prettier --check . && pnpm check:tokens && pnpm check:css && pnpm check:components",
     "test": "vitest run",
     "test:package": "pnpm build && node scripts/test-package.mjs",
     "format": "prettier --write .",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
-    "ui:add": "shadcn add",
-    "prepack": "pnpm build",
-    "shadcn:update": "node scripts/shadcn-update.mjs",
-    "test:motion": "node scripts/test-motion.mjs"
+    "check": "pnpm lint && pnpm typecheck && pnpm docs:api --check && pnpm test && pnpm build",
+    "website": "pnpm --filter ./website dev",
+    "website:build": "pnpm build && pnpm --filter ./website build",
+    "prepack": "pnpm build"
   },
   "peerDependencies": {
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.0"
+    "react-dom": "^19.2.0"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
     "@phosphor-icons/react": "^2.1.10",
-    "@shadcn/react": "^0.3.1",
-    "@tanstack/react-table": "^9.2.4",
-    "class-variance-authority": "^0.7.1",
-    "cmdk": "^1.1.1",
-    "cn": "^0.4.0",
-    "date-fns": "^4.4.0",
-    "embla-carousel-react": "^8.6.0",
-    "input-otp": "^1.5.0",
-    "react-day-picker": "^10.0.1",
-    "react-resizable-panels": "^4.14.1",
-    "recharts": "3.8.0",
-    "tw-animate-css": "^1.4.0"
+    "@tanstack/react-table": "^9.2.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@fontsource-variable/geist-mono": "^5.3.0",
-    "@fontsource-variable/outfit": "^5.3.0",
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
-    "@storybook/addon-a11y": "^10.6.2",
-    "@storybook/addon-docs": "^10.6.2",
-    "@storybook/addon-themes": "^10.6.2",
-    "@storybook/addon-vitest": "^10.6.2",
-    "@storybook/react-vite": "^10.6.2",
-    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^26.6.3",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/browser": "^4.1.11",
     "@vitest/browser-playwright": "^4.1.11",
+    "axe-core": "^4.10.0",
     "eslint": "^10.11.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-storybook": "^10.6.2",
     "globals": "^17.12.0",
+    "lightningcss": "^1.30.0",
     "playwright": "^1.63.0",
     "prettier": "^3.9.9",
     "react": "^19.3.0",
+    "react-docgen-typescript": "^2.4.0",
     "react-dom": "^19.3.0",
-    "shadcn": "^4.21.0",
-    "storybook": "^10.6.2",
-    "tailwindcss": "^4.3.3",
-    "tsc-alias": "^1.9.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.70.1",
     "vite": "^8.3.1",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.11",
+    "vitest-browser-react": "^2.0.0"
   }
 }

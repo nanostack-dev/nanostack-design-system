@@ -1,33 +1,28 @@
-import type { ComponentPropsWithRef } from 'react';
+import type { ReactNode, Ref } from 'react';
 
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
+import type { NoStyleProps } from '../../lib/types';
 
-export type HeadingLevel = 1 | 2 | 3 | 4;
-
-export type HeadingProps = ClosedProps<ComponentPropsWithRef<'h1'>> & {
-  level: HeadingLevel;
+export interface HeadingProps extends NoStyleProps {
+  /** Document level: 1 for the page title, 2 for sections, 3 and 4 inside sections. Sets the size too. */
+  level: 1 | 2 | 3 | 4;
+  /**
+   * Visual size when it must differ from the level (a dialog title is an h2 that looks like a 3).
+   * Defaults to the level.
+   */
+  size?: 1 | 2 | 3 | 4;
+  /** Cuts the heading to one line with an ellipsis. */
   truncate?: boolean;
-};
+  id?: string;
+  children: ReactNode;
+  ref?: Ref<HTMLHeadingElement>;
+}
 
-const levelClass: Record<HeadingLevel, string> = {
-  1: 'text-2xl',
-  2: 'text-xl',
-  3: 'text-lg',
-  4: 'text-base',
-};
-
-export function Heading({ level, truncate = false, ...props }: HeadingProps) {
-  const Rendered = `h${level}` as const;
+/** A page or section title. The level keeps the document outline right. */
+export function Heading({ level, size, truncate, children, ...rest }: HeadingProps) {
+  const Element = `h${level}` as const;
   return (
-    <Rendered
-      data-slot="heading"
-      className={cn(
-        'font-heading font-semibold tracking-tight text-foreground',
-        levelClass[level],
-        truncate ? 'min-w-0 truncate' : 'text-balance',
-      )}
-      {...props}
-    />
+    <Element {...rest} className="ns-heading" data-size={size ?? level} data-truncate={truncate || undefined}>
+      {children}
+    </Element>
   );
 }

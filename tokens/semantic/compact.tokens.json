@@ -1,0 +1,40 @@
+{
+  "$description": "Control and row sizes, compact density.",
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "xs": {
+        "$value": {
+          "value": 22,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 26,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "$description": "Height of buttons, inputs, selects, segmented controls."
+    },
+    "row": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Height of a table or list row."
+    }
+  }
+}

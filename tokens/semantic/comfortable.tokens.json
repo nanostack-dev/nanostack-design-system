@@ -1,0 +1,40 @@
+{
+  "$description": "Control and row sizes, comfortable (default) density.",
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "xs": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "$description": "Height of buttons, inputs, selects, segmented controls."
+    },
+    "row": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Height of a table or list row."
+    }
+  }
+}
