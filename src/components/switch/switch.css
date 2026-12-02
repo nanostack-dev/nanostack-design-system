@@ -51,13 +51,13 @@
     margin-block-start: calc((var(--ns-font-line-height-md) - var(--_track-h)) / 2);
     border: 0;
     border-radius: var(--ns-radius-full);
-    background: var(--ns-color-border-strong);
+    background: var(--ns-color-border-control);
     cursor: inherit;
     transition: background-color var(--ns-duration-fast) var(--ns-easing-out);
 
     @media (hover: hover) {
       &:hover:not([data-disabled], [data-checked]) {
-        background: var(--ns-color-fg-subtle);
+        background: var(--ns-color-border-control-hover);
       }
       &:hover:not([data-disabled])[data-checked] {
         background: var(--ns-color-accent-solid-hover);
@@ -68,7 +68,11 @@
     }
     &[data-disabled] {
       background: var(--ns-color-bg-disabled);
-      box-shadow: inset 0 0 0 1px var(--ns-color-border-subtle);
+      box-shadow: inset 0 0 0 1px var(--ns-color-border-default);
+    }
+    &[data-disabled][data-checked] {
+      background: var(--ns-color-accent-soft-hover);
+      box-shadow: inset 0 0 0 1px var(--ns-color-accent-border);
     }
   }
   .ns-switch-thumb {

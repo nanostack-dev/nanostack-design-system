@@ -11,7 +11,8 @@ const typeOf = (prop: ComponentApi['components'][number]['props'][number]) =>
 {api.components.map((component) => (
   <section class="props" id={`props-${component.name.toLowerCase()}`}>
     {api.components.length > 1 && <h3>{component.name}</h3>}
-    <div class="table-wrap">
+    {component.props.length === 0 && component.description && <p>{component.description}</p>}
+    {component.props.length > 0 && <div class="table-wrap">
       <table>
         <thead>
           <tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th></tr>
@@ -30,9 +31,9 @@ const typeOf = (prop: ComponentApi['components'][number]['props'][number]) =>
           ))}
         </tbody>
       </table>
-    </div>
+    </div>}
     {component.inheritedCount > 0 && (
-      <p class="props-note">Also accepts the native attributes of its element, except <code>className</code> and <code>style</code>.</p>
+      <p class="props-note">Also accepts the native attributes of its element{api.slug === 'box' ? '' : <>, except <code>className</code> and <code>style</code></>}.</p>
     )}
   </section>
 ))}

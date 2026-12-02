@@ -94,7 +94,7 @@
     color: var(--ns-color-success-solid);
   }
   .ns-toast[data-tone='warning'] .ns-toast-icon {
-    color: var(--ns-color-warning-solid);
+    color: var(--ns-color-warning-text);
   }
   .ns-toast[data-tone='critical'] .ns-toast-icon {
     color: var(--ns-color-critical-solid);

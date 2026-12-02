@@ -41,7 +41,7 @@
 
     @media (hover: hover) {
       &:hover:not([data-disabled], :has(> .ns-control-input:disabled)) {
-        border-color: var(--ns-color-border-strong);
+        border-color: var(--ns-color-border-control-hover);
       }
     }
 
@@ -58,7 +58,7 @@
        input inside it, which Base UI marks from the surrounding Field. */
     &[data-invalid],
     &:has(> .ns-control-input[data-invalid]) {
-      border-color: var(--ns-color-critical-border);
+      border-color: var(--ns-color-critical-solid);
     }
     &[data-invalid]:focus-within,
     &:has(> .ns-control-input[data-invalid]):focus-within {

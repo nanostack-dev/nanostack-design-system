@@ -26,7 +26,7 @@
     }
     &[data-tone='warning'] {
       --_bg: var(--ns-color-warning-soft);
-      --_icon: var(--ns-color-warning-solid);
+      --_icon: var(--ns-color-warning-text);
       --_title: var(--ns-color-warning-text);
     }
     &[data-tone='critical'] {

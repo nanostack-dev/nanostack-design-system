@@ -63,6 +63,7 @@
   --color-border-control: var(--ns-color-border-control);
   --color-border-focus: var(--ns-color-border-focus);
   --color-border-card: var(--ns-color-border-card);
+  --color-border-control-hover: var(--ns-color-border-control-hover);
   --color-accent-solid: var(--ns-color-accent-solid);
   --color-accent-solid-hover: var(--ns-color-accent-solid-hover);
   --color-accent-soft: var(--ns-color-accent-soft);

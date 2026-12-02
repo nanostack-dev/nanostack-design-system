@@ -24,19 +24,19 @@
         "$description": "Inset wells: code blocks, empty drop zones."
       },
       "hover": {
-        "$value": "{color.stone-dark.4}",
+        "$value": "{color.stone-dark.5}",
         "$description": "Neutral hover on a surface: ghost buttons, rows, menu items."
       },
       "pressed": {
-        "$value": "{color.stone-dark.5}",
+        "$value": "{color.stone-dark.6}",
         "$description": "Neutral pressed state."
       },
       "selected": {
-        "$value": "{color.plum-dark.3}",
+        "$value": "{color.plum-dark.5}",
         "$description": "Selected rows and items."
       },
       "disabled": {
-        "$value": "{color.stone-dark.3}",
+        "$value": "{color.stone-dark.2}",
         "$description": "Disabled control fill."
       },
       "inverse": {
@@ -80,11 +80,11 @@
     },
     "border": {
       "subtle": {
-        "$value": "{color.stone-dark.4}",
+        "$value": "{color.stone-dark.5}",
         "$description": "Dividers inside a surface: rows, sections."
       },
       "default": {
-        "$value": "{color.stone-dark.5}",
+        "$value": "{color.stone-dark.6}",
         "$description": "Borders of surfaces that need one."
       },
       "strong": {
@@ -102,6 +102,10 @@
       "card": {
         "$value": "{color.stone-dark.5}",
         "$description": "Card edge. Transparent in light (the shadow draws the edge), visible in dark."
+      },
+      "control-hover": {
+        "$type": "color",
+        "$value": "{color.stone-dark.11}"
       }
     },
     "accent": {

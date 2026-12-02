@@ -3,9 +3,6 @@
   "color": {
     "$type": "color",
     "fg": {
-      "muted": {
-        "$value": "{color.stone.12}"
-      },
       "subtle": {
         "$value": "{color.stone.11}"
       }
@@ -25,6 +22,10 @@
       },
       "card": {
         "$value": "{color.stone.8}"
+      },
+      "control-hover": {
+        "$type": "color",
+        "$value": "{color.stone.12}"
       }
     },
     "accent": {

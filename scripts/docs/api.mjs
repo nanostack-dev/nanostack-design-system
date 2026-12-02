@@ -43,12 +43,15 @@ const parsed = parser.parse(files);
 for (const slug of slugs) {
   const file = join(componentsDir, slug, `${slug}.tsx`);
   const components = parsed
-    .filter((component) => component.filePath === file)
+    // Internal helpers (`@internal` in their JSDoc) are not public API.
+    .filter((component) => component.filePath === file && !('internal' in (component.tags ?? {})))
     .map((component) => {
       const own = [];
       let inherited = 0;
       for (const [name, prop] of Object.entries(component.props)) {
-        if (HIDDEN.has(name)) continue;
+        // Box is the one open component: its className and style are real props.
+        if (HIDDEN.has(name) && !(slug === 'box' && (name === 'className' || name === 'style')))
+          continue;
         if (!isOwn(prop)) {
           inherited += 1;
           continue;

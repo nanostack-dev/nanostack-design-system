@@ -57,7 +57,10 @@
     &[data-pressed] {
       background: var(--ns-color-bg-raised);
       color: var(--ns-color-fg-default);
-      box-shadow: var(--ns-shadow-sm);
+      /* A hairline as well as the shadow, so the selection survives higher contrast and dark. */
+      box-shadow:
+        var(--ns-shadow-sm),
+        0 0 0 1px var(--ns-color-border-default);
     }
     &[data-disabled] {
       color: var(--ns-color-fg-disabled);

@@ -22,6 +22,7 @@
 --ns-color-bg-surface
 --ns-color-border-card
 --ns-color-border-control
+--ns-color-border-control-hover
 --ns-color-border-default
 --ns-color-border-focus
 --ns-color-border-strong

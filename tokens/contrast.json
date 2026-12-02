@@ -1,5 +1,5 @@
 {
-  "$description": "Colour pairs that must meet WCAG 2.2 contrast in every theme. scripts/tokens/check.mjs fails the build when one does not. min 4.5 = text, 3 = large text and non-text (borders of controls, focus, icons).",
+  "$description": "Colour pairs that must meet a minimum contrast in every theme. scripts/tokens/check.mjs fails the build when one does not. min 4.5 = text, 3 = large text and non-text (borders of controls, focus, icons, indicator fills). Pairs with a minimum near 1.1 are distinctness checks: a state fill must differ visibly from the surface it sits on.",
   "pairs": [
     ["color.fg.default", "color.bg.canvas", 7],
     ["color.fg.default", "color.bg.surface", 7],
@@ -47,6 +47,15 @@
     ["color.data.3", "color.bg.surface", 3],
     ["color.data.4", "color.bg.surface", 3],
     ["color.data.5", "color.bg.surface", 3],
-    ["color.data.6", "color.bg.surface", 3]
+    ["color.data.6", "color.bg.surface", 3],
+    ["color.border.control-hover", "color.bg.surface", 3],
+    ["color.critical.solid", "color.bg.canvas", 3],
+    ["color.bg.hover", "color.bg.raised", 1.08],
+    ["color.bg.hover", "color.bg.surface", 1.08],
+    ["color.bg.pressed", "color.bg.hover", 1.05],
+    ["color.bg.selected", "color.bg.surface", 1.08],
+    ["color.bg.disabled", "color.bg.surface", 1.05],
+    ["color.border.subtle", "color.bg.raised", 1.08],
+    ["color.border.default", "color.bg.surface", 1.15]
   ]
 }

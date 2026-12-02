@@ -48,7 +48,7 @@
       --_bg: var(--ns-color-warning-soft);
       --_fg: var(--ns-color-warning-text);
       --_border: transparent;
-      --_dot: var(--ns-color-warning-solid);
+      --_dot: var(--ns-color-warning-text);
     }
     &[data-tone='info'] {
       --_bg: var(--ns-color-info-soft);

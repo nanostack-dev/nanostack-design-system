@@ -3,47 +3,146 @@
   "space": {
     "$type": "dimension",
     "$description": "4 px spacing scale. The key is the multiple of 4 px.",
-    "0": { "$value": { "value": 0, "unit": "px" } },
-    "0-5": { "$value": { "value": 2, "unit": "px" } },
-    "1": { "$value": { "value": 4, "unit": "px" } },
-    "1-5": { "$value": { "value": 6, "unit": "px" } },
-    "2": { "$value": { "value": 8, "unit": "px" } },
-    "2-5": { "$value": { "value": 10, "unit": "px" } },
-    "3": { "$value": { "value": 12, "unit": "px" } },
-    "4": { "$value": { "value": 16, "unit": "px" } },
-    "5": { "$value": { "value": 20, "unit": "px" } },
-    "6": { "$value": { "value": 24, "unit": "px" } },
-    "8": { "$value": { "value": 32, "unit": "px" } },
-    "10": { "$value": { "value": 40, "unit": "px" } },
-    "12": { "$value": { "value": 48, "unit": "px" } },
-    "16": { "$value": { "value": 64, "unit": "px" } },
-    "20": { "$value": { "value": 80, "unit": "px" } }
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "0-5": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "1-5": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "2-5": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      }
+    }
   },
   "radius": {
     "$type": "dimension",
     "none": {
-      "$value": { "value": 0, "unit": "px" },
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
       "$description": "Square corners: tables cells, full-bleed panels."
     },
     "xs": {
-      "$value": { "value": 4, "unit": "px" },
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
       "$description": "Checkboxes, inline code, keyboard keys."
     },
     "sm": {
-      "$value": { "value": 6, "unit": "px" },
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
       "$description": "Menu items, small controls, tooltips."
     },
-    "md": { "$value": { "value": 10, "unit": "px" }, "$description": "Buttons, inputs, selects." },
+    "md": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Buttons, inputs, selects."
+    },
     "lg": {
-      "$value": { "value": 14, "unit": "px" },
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
       "$description": "Cards, popovers, dialogs, sheets."
     },
     "xl": {
-      "$value": { "value": 20, "unit": "px" },
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
       "$description": "Large feature surfaces and empty states."
     },
     "full": {
-      "$value": { "value": 9999, "unit": "px" },
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
       "$description": "Pills: badges, avatars, switches."
     }
   },
@@ -76,71 +175,214 @@
     },
     "weight": {
       "$type": "fontWeight",
-      "regular": { "$value": 400 },
-      "medium": { "$value": 500 },
-      "semibold": { "$value": 600 },
-      "bold": { "$value": 700 }
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
     },
     "size": {
       "$type": "dimension",
-      "xs": { "$value": { "value": 12, "unit": "px" } },
-      "sm": { "$value": { "value": 13, "unit": "px" } },
-      "md": { "$value": { "value": 14, "unit": "px" }, "$description": "Body text." },
-      "lg": { "$value": { "value": 16, "unit": "px" } },
-      "xl": { "$value": { "value": 18, "unit": "px" } },
-      "2xl": { "$value": { "value": 20, "unit": "px" } },
-      "3xl": { "$value": { "value": 24, "unit": "px" } },
-      "4xl": { "$value": { "value": 30, "unit": "px" } },
-      "5xl": { "$value": { "value": 36, "unit": "px" } }
+      "xs": {
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 13,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        },
+        "$description": "Body text."
+      },
+      "lg": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "3xl": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "4xl": {
+        "$value": {
+          "value": 30,
+          "unit": "px"
+        }
+      },
+      "5xl": {
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      }
     },
     "line-height": {
       "$type": "dimension",
-      "xs": { "$value": { "value": 16, "unit": "px" } },
-      "sm": { "$value": { "value": 18, "unit": "px" } },
-      "md": { "$value": { "value": 20, "unit": "px" } },
-      "lg": { "$value": { "value": 24, "unit": "px" } },
-      "xl": { "$value": { "value": 26, "unit": "px" } },
-      "2xl": { "$value": { "value": 28, "unit": "px" } },
-      "3xl": { "$value": { "value": 32, "unit": "px" } },
-      "4xl": { "$value": { "value": 38, "unit": "px" } },
-      "5xl": { "$value": { "value": 44, "unit": "px" } }
+      "xs": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 18,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "xl": {
+        "$value": {
+          "value": 26,
+          "unit": "px"
+        }
+      },
+      "2xl": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "3xl": {
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "4xl": {
+        "$value": {
+          "value": 38,
+          "unit": "px"
+        }
+      },
+      "5xl": {
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      }
     },
     "tracking": {
       "$type": "dimension",
       "tight": {
-        "$value": { "value": -0.01, "unit": "em" },
+        "$value": {
+          "value": -0.01,
+          "unit": "em"
+        },
         "$description": "Headings 18 to 24 px."
       },
       "tighter": {
-        "$value": { "value": -0.02, "unit": "em" },
+        "$value": {
+          "value": -0.02,
+          "unit": "em"
+        },
         "$description": "Headings 30 px and up."
       },
-      "normal": { "$value": { "value": 0, "unit": "em" } }
+      "normal": {
+        "$value": {
+          "value": 0,
+          "unit": "em"
+        }
+      }
     }
   },
   "duration": {
     "$type": "duration",
     "instant": {
-      "$value": { "value": 0, "unit": "ms" },
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
       "$description": "Keyboard-driven changes."
     },
     "fast": {
-      "$value": { "value": 120, "unit": "ms" },
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
       "$description": "Hover, press, small popovers."
     },
-    "base": { "$value": { "value": 180, "unit": "ms" }, "$description": "Menus, selects, tabs." },
-    "slow": { "$value": { "value": 260, "unit": "ms" }, "$description": "Dialogs, sheets." },
-    "slower": { "$value": { "value": 400, "unit": "ms" }, "$description": "Toasts entering." },
+    "base": {
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      },
+      "$description": "Menus, selects, tabs."
+    },
+    "slow": {
+      "$value": {
+        "value": 260,
+        "unit": "ms"
+      },
+      "$description": "Dialogs, sheets."
+    },
+    "slower": {
+      "$value": {
+        "value": 400,
+        "unit": "ms"
+      },
+      "$description": "Toasts entering."
+    },
     "spin": {
-      "$value": { "value": 700, "unit": "ms" },
+      "$value": {
+        "value": 700,
+        "unit": "ms"
+      },
       "$description": "One turn of a spinner. Not zeroed under reduced motion."
     },
     "spin-reduced": {
-      "$value": { "value": 1600, "unit": "ms" },
+      "$value": {
+        "value": 1600,
+        "unit": "ms"
+      },
       "$description": "One turn of a spinner under reduced motion."
     },
     "shimmer": {
-      "$value": { "value": 1600, "unit": "ms" },
+      "$value": {
+        "value": 1600,
+        "unit": "ms"
+      },
       "$description": "One pass of a skeleton shimmer."
     }
   },
@@ -150,24 +392,71 @@
       "$value": [0.23, 1, 0.32, 1],
       "$description": "Entering and responding. The default."
     },
-    "in-out": { "$value": [0.77, 0, 0.175, 1], "$description": "Moving on screen." },
-    "drawer": { "$value": [0.32, 0.72, 0, 1], "$description": "Sheets and drawers." }
+    "in-out": {
+      "$value": [0.77, 0, 0.175, 1],
+      "$description": "Moving on screen."
+    },
+    "drawer": {
+      "$value": [0.32, 0.72, 0, 1],
+      "$description": "Sheets and drawers."
+    }
   },
   "z": {
     "$type": "number",
-    "base": { "$value": 0 },
-    "sticky": { "$value": 100 },
-    "dropdown": { "$value": 1000 },
-    "overlay": { "$value": 1100 },
-    "modal": { "$value": 1200 },
-    "toast": { "$value": 1300 },
-    "tooltip": { "$value": 1400 }
+    "base": {
+      "$value": 0,
+      "$description": "Local stacking inside a component."
+    },
+    "sticky": {
+      "$value": 100,
+      "$description": "Sticky headers and bars inside a page."
+    },
+    "overlay": {
+      "$value": 1000,
+      "$description": "Modal backdrops."
+    },
+    "modal": {
+      "$value": 1100,
+      "$description": "Dialogs, sheets and the mobile drawer."
+    },
+    "dropdown": {
+      "$value": 1200,
+      "$description": "Menus, selects, comboboxes and popovers; above modals so a list opened in a dialog shows."
+    },
+    "toast": {
+      "$value": 1300,
+      "$description": "Toasts."
+    },
+    "tooltip": {
+      "$value": 1400,
+      "$description": "Tooltips, above everything."
+    }
   },
   "breakpoint": {
     "$type": "dimension",
-    "sm": { "$value": { "value": 640, "unit": "px" } },
-    "md": { "$value": { "value": 768, "unit": "px" } },
-    "lg": { "$value": { "value": 1024, "unit": "px" } },
-    "xl": { "$value": { "value": 1280, "unit": "px" } }
+    "sm": {
+      "$value": {
+        "value": 640,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 768,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      }
+    }
   }
 }

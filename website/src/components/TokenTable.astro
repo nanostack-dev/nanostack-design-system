@@ -25,7 +25,7 @@ const isColor = rows.every((token) => token.type === 'color');
                 <span class="swatch" style={`background:${token.values.dark}`} title={token.values.dark} />
               </span>
             ) : (
-              <code>{'all' in token.values ? token.values.all : token.values.light}</code>
+              <code>{'all' in token.values ? token.values.all : 'comfortable' in token.values ? `${token.values.comfortable} comfortable, ${token.values.compact} compact` : token.values.light}</code>
             )}
           </td>
           <td class="muted">{token.description}</td>

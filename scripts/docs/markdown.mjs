@@ -65,6 +65,16 @@ function attr(tag, name) {
   return match ? (match[1] ?? match[2] ?? match[3]) : undefined;
 }
 
+/** One token value for a column: by theme, by density, or the single value. */
+function tokenValue(token, mode) {
+  const values = token.values;
+  if (values.all !== undefined) return values.all;
+  if (mode && values[mode] !== undefined) return values[mode];
+  if (values.comfortable !== undefined)
+    return `${values.comfortable} comfortable, ${values.compact} compact`;
+  return values.light;
+}
+
 export function tokenTable(prefix) {
   const rows = tokens().filter(
     (token) => token.name === prefix || token.name.startsWith(`${prefix}.`),
@@ -76,8 +86,8 @@ export function tokenTable(prefix) {
   const body = rows
     .map((token) =>
       themed
-        ? `| ${token.name} | \`${token.cssVar}\` | \`${token.values.light ?? token.values.all}\` | \`${token.values.dark ?? token.values.all}\` | ${token.description ?? ''} |`
-        : `| ${token.name} | \`${token.cssVar}\` | \`${token.values.all ?? token.values.light}\` | ${token.description ?? ''} |`,
+        ? `| ${token.name} | \`${token.cssVar}\` | \`${tokenValue(token, 'light')}\` | \`${tokenValue(token, 'dark')}\` | ${token.description ?? ''} |`
+        : `| ${token.name} | \`${token.cssVar}\` | \`${tokenValue(token)}\` | ${token.description ?? ''} |`,
     )
     .join('\n');
   return `${head}\n${body}`;
@@ -85,17 +95,27 @@ export function tokenTable(prefix) {
 
 /** Replaces the MDX components used in guidance and pages with plain Markdown. */
 export function mdxToMarkdown(source, { slug } = {}) {
+  const body = source.replace(/^---\n[\s\S]*?\n---\n/, '');
+  // Code fences are copied as they are: only the prose between them is rewritten.
+  return body
+    .split(/(^```[\s\S]*?^```$)/m)
+    .map((part) => (part.startsWith('```') ? part : proseToMarkdown(part, slug)))
+    .join('')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+function proseToMarkdown(source, slug) {
   const KNOWN = /^<(Example|DoDont|TokenTable)\b/;
   return (
     source
-      .replace(/^---\n[\s\S]*?\n---\n/, '')
       .replace(/^import .*$/gm, '')
       .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
       // Drop site-only components first, so the code inserted below is never touched.
       .replace(/<[A-Z][A-Za-z]*\b[^>]*\/>/g, (tag) => (KNOWN.test(tag) ? tag : ''))
       .replace(
         /<Callout[^>]*>([\s\S]*?)<\/Callout>/g,
-        (_, body) => `> ${body.trim().replace(/\n/g, '\n> ')}`,
+        (_, text) => `> ${text.trim().replace(/\n/g, '\n> ')}`,
       )
       .replace(
         /<DoDont\s[^>]*\/>/g,
@@ -107,8 +127,6 @@ export function mdxToMarkdown(source, { slug } = {}) {
         const from = attr(tag, 'component') ?? slug;
         return from && name ? '```tsx\n' + exampleSource(from, name) + '\n```' : '';
       })
-      .replace(/\n{3,}/g, '\n\n')
-      .trim()
   );
 }
 
@@ -126,7 +144,10 @@ function propsMarkdown(api) {
       const inherited = component.inheritedCount
         ? `\n\nAlso accepts the native attributes of its element (${component.inheritedCount}), except \`className\` and \`style\`.`
         : '';
-      return `### ${component.name}\n\n${component.description ? `${component.description}\n\n` : ''}| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n${rows}${inherited}`;
+      const intro = `### ${component.name}\n\n${component.description ? `${component.description}\n\n` : ''}`;
+      // A hook or a prop-less part gets its description, not an empty table.
+      if (!rows) return `${intro}${inherited}`.trim();
+      return `${intro}| Prop | Type | Default | Description |\n| --- | --- | --- | --- |\n${rows}${inherited}`;
     })
     .join('\n\n');
 }
@@ -264,7 +285,9 @@ export function tokensMarkdown() {
     'duration',
     'easing',
     'layout',
+    'focus',
     'z',
+    'breakpoint',
   ];
   return `# Design tokens\n\n> Every public token. Components read semantic tokens; products should too.\n\n${groups.map((group) => `## ${group}\n\n${tokenTable(group)}`).join('\n\n')}\n`;
 }

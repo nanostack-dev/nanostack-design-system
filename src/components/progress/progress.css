@@ -18,7 +18,7 @@
       --_fill: var(--ns-color-success-solid);
     }
     &[data-tone='warning'] {
-      --_fill: var(--ns-color-warning-solid);
+      --_fill: var(--ns-color-warning-text);
     }
     &[data-tone='critical'] {
       --_fill: var(--ns-color-critical-solid);
