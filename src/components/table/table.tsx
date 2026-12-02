@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import { useCallback, useState, type ReactNode, type Ref } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
 
@@ -25,6 +25,30 @@ export interface TableProps extends NoStyleProps {
   ref?: Ref<HTMLTableElement>;
 }
 
+/**
+ * Props for the frame around a table. The frame scrolls when a cell cannot shrink (identifiers and
+ * numbers stay on one line), and a scrollable region must be reachable by keyboard, so it becomes
+ * a focusable, named region only while it overflows. Internal: shared with DataTable.
+ */
+export function useScrollFrame(label: string) {
+  const [scrollable, setScrollable] = useState(false);
+  const ref = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const measure = () => setScrollable(node.scrollWidth > node.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    if (node.firstElementChild) observer.observe(node.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+  return {
+    ref,
+    tabIndex: scrollable ? 0 : undefined,
+    role: scrollable ? 'region' : undefined,
+    'aria-label': scrollable ? label : undefined,
+  };
+}
+
 /** A semantic table for a small, static set of rows. For sorting and selection, use DataTable. */
 export function Table({
   caption,
@@ -34,8 +58,13 @@ export function Table({
   children,
   ...rest
 }: TableProps) {
+  const frame = useScrollFrame(caption);
   return (
-    <div className="ns-table-scroll" data-sticky={stickyHeader || undefined}>
+    <div
+      {...frame}
+      className="ns-table-scroll ns-focus-ring"
+      data-sticky={stickyHeader || undefined}
+    >
       <table {...rest} className="ns-table" data-layout={layout}>
         <caption className={captionVisible ? 'ns-table-caption' : 'ns-visually-hidden'}>
           {caption}
@@ -70,7 +99,8 @@ export interface TableRowProps extends NoStyleProps {
   /** `TableHead` or `TableCell` elements. */
   children: ReactNode;
   /**
-   * Highlights the row, such as the one open in a side sheet.
+   * Highlights the row. A plain table has no selection semantics, so say what is selected in the
+   * row itself, for example with a checkbox in its first cell.
    * @default false
    */
   selected?: boolean;
@@ -80,12 +110,7 @@ export interface TableRowProps extends NoStyleProps {
 /** One row. */
 export function TableRow({ children, selected = false, ...rest }: TableRowProps) {
   return (
-    <tr
-      {...rest}
-      className="ns-table-row"
-      data-selected={selected || undefined}
-      aria-selected={selected || undefined}
-    >
+    <tr {...rest} className="ns-table-row" data-selected={selected || undefined}>
       {children}
     </tr>
   );
@@ -167,10 +192,18 @@ export function TableHead({
   );
 }
 
-export type TableCellProps = CellOwnProps;
+export interface TableCellProps extends CellOwnProps {
+  /**
+   * Makes the cell the header of its row, for the cell that names the row. Renders a `th` with
+   * `scope="row"`, styled as a data cell.
+   * @default false
+   */
+  rowHeader?: boolean;
+}
 
 /** A data cell. */
 export function TableCell({
+  rowHeader = false,
   children,
   align = 'start',
   numeric = false,
@@ -179,9 +212,11 @@ export function TableCell({
   title,
   colSpan,
 }: TableCellProps) {
+  const Cell = rowHeader ? 'th' : 'td';
   return (
-    <td
+    <Cell
       className="ns-table-cell"
+      scope={rowHeader ? 'row' : undefined}
       title={title}
       colSpan={colSpan}
       data-align={numeric ? 'end' : align}
@@ -190,6 +225,6 @@ export function TableCell({
       data-truncate={truncate || undefined}
     >
       {children}
-    </td>
+    </Cell>
   );
 }

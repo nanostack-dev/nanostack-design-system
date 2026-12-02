@@ -3,8 +3,8 @@ import { Checkbox, Field, Stack } from '@nanostackorg/design-system';
 export default function Example() {
   return (
     <Stack gap={5}>
-      <Field label="Data processing" error="Accept the terms to continue">
-        <Checkbox label="I accept the data processing terms" />
+      <Field label="I accept the data processing terms" error="Accept the terms to continue">
+        <Checkbox />
       </Field>
       <Checkbox
         label="Archived flows"

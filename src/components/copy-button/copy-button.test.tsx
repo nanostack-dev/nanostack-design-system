@@ -44,11 +44,12 @@ test('the confirmation goes away after two seconds', async () => {
     .toBe('');
 });
 
-test('shows no confirmation when the clipboard refuses', async () => {
+test('reports a failure when the clipboard refuses', async () => {
   writeText.mockRejectedValueOnce(new Error('denied'));
   const onCopy = vi.fn();
   const screen = await render(<CopyButton value="run_2f9" onCopy={onCopy} />);
   await screen.getByRole('button', { name: 'Copy' }).click();
   expect(onCopy).not.toHaveBeenCalled();
-  await expect.element(screen.getByRole('status')).toHaveTextContent('');
+  await expect.element(screen.getByRole('status')).toHaveTextContent('Copy failed');
+  await expect.element(screen.getByRole('button', { name: 'Copy failed' })).toBeVisible();
 });

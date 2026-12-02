@@ -1,4 +1,4 @@
-import type { ComponentPropsWithRef, ElementType } from 'react';
+import type { ComponentPropsWithRef, ElementType, FocusEventHandler, Ref } from 'react';
 
 /** Visual weight. A component offers only the variants it needs. */
 export type Variant = 'solid' | 'soft' | 'outline' | 'ghost';
@@ -39,6 +39,23 @@ export interface DomProps {
   'aria-labelledby'?: string;
   /** Tooltip text from the browser; use it for the full value of truncated text. */
   title?: string;
+}
+
+/**
+ * Attributes a form control passes to its focusable element, so form libraries,
+ * labels and tests can reach it. Documented once here so every control reads the same.
+ */
+export interface ControlProps<E extends HTMLElement = HTMLElement> {
+  /** Ref to the control's focusable element, for form libraries and focus management. */
+  ref?: Ref<E>;
+  /** Element id, to point a label or an error summary at the control. */
+  id?: string;
+  /** Field name for form submission. */
+  name?: string;
+  /** Called when the control loses focus; form libraries use it to mark the field touched. */
+  onBlur?: FocusEventHandler<E>;
+  /** Id of an element that describes the control, joined with the control's own description. */
+  'aria-describedby'?: string;
 }
 
 /** Native props of an element without className and style. */

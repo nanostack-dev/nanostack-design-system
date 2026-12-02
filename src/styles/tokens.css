@@ -185,8 +185,8 @@
     --ns-color-bg-surface: oklch(0.235 0.011 70);
     --ns-color-bg-raised: oklch(0.262 0.012 70);
     --ns-color-bg-sunken: oklch(0.198 0.01 70);
-    --ns-color-bg-hover: oklch(0.29 0.012 70);
-    --ns-color-bg-pressed: oklch(0.325 0.013 70);
+    --ns-color-bg-hover: oklch(0.325 0.013 70);
+    --ns-color-bg-pressed: oklch(0.38 0.013 70);
     --ns-color-bg-selected: oklch(0.29 0.071 322);
     --ns-color-bg-disabled: oklch(0.198 0.01 70);
     --ns-color-bg-inverse: oklch(0.95 0.013 70);
@@ -259,8 +259,8 @@
       --ns-color-bg-surface: oklch(0.235 0.011 70);
       --ns-color-bg-raised: oklch(0.262 0.012 70);
       --ns-color-bg-sunken: oklch(0.198 0.01 70);
-      --ns-color-bg-hover: oklch(0.29 0.012 70);
-      --ns-color-bg-pressed: oklch(0.325 0.013 70);
+      --ns-color-bg-hover: oklch(0.325 0.013 70);
+      --ns-color-bg-pressed: oklch(0.38 0.013 70);
       --ns-color-bg-selected: oklch(0.29 0.071 322);
       --ns-color-bg-disabled: oklch(0.198 0.01 70);
       --ns-color-bg-inverse: oklch(0.95 0.013 70);
@@ -335,6 +335,7 @@
     --ns-color-border-control: oklch(0.49 0.016 70);
     --ns-color-border-card: oklch(0.76 0.014 70);
     --ns-color-border-control-hover: oklch(0.27 0.013 70);
+    --ns-color-border-focus: oklch(0.47 0.156 322);
     --ns-color-accent-text: oklch(0.27 0.085 322);
     --ns-color-critical-text: oklch(0.27 0.1 27);
     --ns-color-success-text: oklch(0.27 0.064 158);
@@ -351,6 +352,7 @@
     --ns-color-border-control: oklch(0.76 0.016 70);
     --ns-color-border-card: oklch(0.46 0.014 70);
     --ns-color-border-control-hover: oklch(0.95 0.013 70);
+    --ns-color-border-focus: oklch(0.81 0.156 322);
     --ns-color-accent-text: oklch(0.95 0.04 322);
     --ns-color-critical-text: oklch(0.95 0.024 27);
     --ns-color-success-text: oklch(0.95 0.07 158);
@@ -367,6 +369,7 @@
       --ns-color-border-control: oklch(0.76 0.016 70);
       --ns-color-border-card: oklch(0.46 0.014 70);
       --ns-color-border-control-hover: oklch(0.95 0.013 70);
+      --ns-color-border-focus: oklch(0.81 0.156 322);
       --ns-color-accent-text: oklch(0.95 0.04 322);
       --ns-color-critical-text: oklch(0.95 0.024 27);
       --ns-color-success-text: oklch(0.95 0.07 158);

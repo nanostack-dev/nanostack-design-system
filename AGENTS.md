@@ -63,7 +63,7 @@ The repository holds every rule and tool needed to work on it alone; no workspac
 
 Copy this section into each product guide.
 
-- Import UI only from `@nanostackorg/design-system`. Load `@nanostackorg/design-system/fonts.css` and `/styles.css` once. Wrap the app in `DesignSystemProvider linkComponent={RouterLink}`.
+- Import UI only from `@nanostackorg/design-system`. Load `@nanostackorg/design-system/fonts.css` and `/styles.css` once; with Tailwind, import `/layers.css` before `tailwindcss` and keep global element rules in `@layer base`. Wrap the app in `DesignSystemProvider linkComponent={RouterLink}`.
 - Pages compose components and the layout primitives (`Stack`, `Inline`, `Grid`, `Box`) with props only. No `className`, no `ns-` classes, no deep imports. Enforce it with the ESLint plugin: `import nanostack from '@nanostackorg/design-system/eslint'` and add `nanostack.configs.recommended`.
 - Pick a page pattern (list, detail, editor, create, settings) and the right container (page, tabs, sheet, dialog, popover) before building a screen.
 - Agents read `node_modules/@nanostackorg/design-system/dist/llms/llms.txt`. It holds the same docs as the website, for the installed version.

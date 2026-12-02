@@ -83,8 +83,13 @@
   .ns-table-cell {
     block-size: var(--ns-size-row);
     padding-block: var(--ns-space-2);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 
+    /* Identifiers and numbers never break mid-word; the scroll frame takes the overflow. */
+    &[data-mono],
+    &[data-numeric] {
+      white-space: nowrap;
+    }
     &[data-numeric] {
       font-variant-numeric: tabular-nums;
     }

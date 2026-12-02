@@ -1,6 +1,6 @@
 ## Behaviour
 
-Give each view of a detail page its own URL: render tabs as links with `href` and control the selection from the route. Panels are then the routes themselves.
+Give each view of a detail page its own URL: pass `href` to each `Tab` and set `Tabs value` from the route. Link tabs are navigation, not the tab pattern: they render a `nav` landmark (named by the `TabList` `label`) of plain links, with `aria-current="page"` on the active one, no `tab` or `tabpanel` roles and no panels, because the routes are the panels. They look the same. Use all link tabs or none in one `TabList`.
 
 <Example name="links" />
 

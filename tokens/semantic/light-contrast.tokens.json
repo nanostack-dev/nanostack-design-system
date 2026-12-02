@@ -26,6 +26,9 @@
       "control-hover": {
         "$type": "color",
         "$value": "{color.stone.12}"
+      },
+      "focus": {
+        "$value": "{color.plum.11}"
       }
     },
     "accent": {

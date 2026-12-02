@@ -9,7 +9,7 @@ The target is WCAG 2.2 level AA in every theme.
 ## What the system guarantees
 
 - **Contrast.** Every colour pair listed in `tokens/contrast.json` meets its ratio in light, dark and both higher-contrast themes. CI fails otherwise.
-- **Focus.** Every interactive element shows the `ns-focus-ring`: a 2 px accent ring with a 2 px offset (`focus.width`, `focus.offset`), visible on every surface. Nothing removes an outline without replacing it.
+- **Focus.** Every interactive element shows the `ns-focus-ring`: a 2 px accent ring (`focus.width`), drawn 2 px outside buttons and links (`focus.offset`) and on the edge of text fields, tabs and scroll areas, where an outside ring would be clipped. It is visible on every surface. Nothing removes an outline without replacing it.
 - **Keyboard.** Every component works without a mouse. Base UI supplies the patterns: arrow keys in menus, tabs and radio groups, Escape to close, focus trapped in dialogs and restored on close.
 - **Names and roles.** Icon-only controls require a `label`. Form controls connect to `Field` for label, description and error. Dialogs have a title and description.
 - **Reduced motion.** Durations drop to zero.
@@ -30,7 +30,9 @@ The target is WCAG 2.2 level AA in every theme.
 
 ## Higher contrast
 
-`data-ns-contrast="more"` is a theme overlay, available in light and dark. It darkens muted text, strengthens borders and the focus ring, and removes the dependence on subtle fills. Test your own screens in it.
+`data-ns-contrast="more"` is a theme overlay, available in light and dark. It darkens the weakest text (`fg.subtle`), strengthens every border and darkens the focus ring; selected states keep a border as well as a fill. `contrast="system"` follows the operating system's increased-contrast setting. Test your own screens in it.
+
+In Windows High Contrast (`forced-colors`), the system colours replace Field's: checked, selected and highlighted states keep a visible border or outline so they do not depend on a fill.
 
 ## Reporting a gap
 

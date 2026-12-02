@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { createRef, useState } from 'react';
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
@@ -88,20 +88,16 @@ test('a parent checkbox checks every box in the group', async () => {
   await expect.element(screen.getByRole('checkbox', { name: 'Flow deleted' })).toBeChecked();
 });
 
-test('a single checkbox in a Field connects the field label, description and error', async () => {
+test('inside a Field without its own label, the Field label names the checkbox', async () => {
   function Terms() {
     const [accepted, setAccepted] = useState(false);
     return (
       <Field
-        label="Data processing"
+        label="I accept the data processing terms"
         description="Required to create the workspace."
         error="Accept the terms to continue"
       >
-        <Checkbox
-          label="I accept the data processing terms"
-          checked={accepted}
-          onCheckedChange={setAccepted}
-        />
+        <Checkbox checked={accepted} onCheckedChange={setAccepted} />
       </Field>
     );
   }
@@ -109,6 +105,52 @@ test('a single checkbox in a Field connects the field label, description and err
   const box = screen.getByRole('checkbox', { name: 'I accept the data processing terms' });
   await expect.element(box).toHaveAccessibleDescription(/Required to create the workspace/);
   await expect.element(screen.getByText('Accept the terms to continue')).toBeVisible();
+  await screen.getByText('I accept the data processing terms').click();
+  await expect.element(box).toBeChecked();
+});
+
+test('with its own label and no Field, the label is the accessible name', async () => {
+  const screen = await render(<Checkbox label="Email me when a run fails" />);
+  await expect
+    .element(screen.getByRole('checkbox', { name: 'Email me when a run fails' }))
+    .toBeInTheDocument();
+});
+
+test('with its own label inside a Field, its own label wins over the Field label', async () => {
+  const screen = await render(
+    <Field label="Notifications">
+      <Checkbox label="Email me when a run fails" />
+    </Field>,
+  );
+  await expect
+    .element(screen.getByRole('checkbox', { name: 'Email me when a run fails' }))
+    .toBeInTheDocument();
+});
+
+test('passes ref, id, name, onBlur and aria-describedby to the checkbox', async () => {
+  const ref = createRef<HTMLSpanElement>();
+  const onBlur = vi.fn();
+  const screen = await render(
+    <>
+      <Checkbox
+        ref={ref}
+        id="terms"
+        name="terms"
+        label="Accept terms"
+        onBlur={onBlur}
+        aria-describedby="hint"
+        description="Own description."
+      />
+      <p id="hint">External hint.</p>
+    </>,
+  );
+  const box = screen.getByRole('checkbox', { name: 'Accept terms' });
+  expect(document.getElementById('terms')?.tagName).toBe('INPUT');
+  expect(ref.current).toBe(box.element());
+  await expect.element(box).toHaveAccessibleDescription('Own description. External hint.');
+  await userEvent.tab();
+  await userEvent.tab();
+  expect(onBlur).toHaveBeenCalled();
 });
 
 test('a hidden label still names the checkbox', async () => {

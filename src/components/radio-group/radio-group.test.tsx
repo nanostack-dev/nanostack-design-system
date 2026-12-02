@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
@@ -81,4 +82,31 @@ test('a FieldGroup legend names the radios and the card variant selects on click
   await expect.element(screen.getByRole('group', { name: 'Plan' })).toBeVisible();
   await screen.getByText('Unlimited members.').click();
   expect(onValueChange).toHaveBeenCalledWith('business');
+});
+
+test('passes ref, id, name, onBlur and aria-describedby to the group', async () => {
+  const ref = createRef<HTMLDivElement>();
+  const onBlur = vi.fn();
+  const screen = await render(
+    <>
+      <RadioGroup
+        ref={ref}
+        id="env"
+        name="environment"
+        aria-label="Environment"
+        aria-describedby="hint"
+        onBlur={onBlur}
+      >
+        <Radio value="production" label="Production" />
+      </RadioGroup>
+      <p id="hint">External hint.</p>
+    </>,
+  );
+  const group = screen.getByRole('radiogroup', { name: 'Environment' });
+  await expect.element(group).toHaveAttribute('id', 'env');
+  expect(ref.current).toBe(group.element());
+  await expect.element(group).toHaveAccessibleDescription('External hint.');
+  await userEvent.tab();
+  await userEvent.tab();
+  expect(onBlur).toHaveBeenCalled();
 });

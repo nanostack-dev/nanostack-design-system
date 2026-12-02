@@ -2,11 +2,11 @@ import { Button as BaseButton } from '@base-ui/react/button';
 import type { ReactNode } from 'react';
 
 import { cx } from '../../lib/cx';
-import type { ClosedProps, Size, Width } from '../../lib/types';
+import type { ClosedProps, Size, Variant, Width } from '../../lib/types';
 import { useDesignSystem } from '../../provider/provider';
 import { Spinner } from '../spinner/spinner';
 
-export type ButtonVariant = 'solid' | 'soft' | 'outline' | 'ghost';
+export type ButtonVariant = Variant;
 export type ButtonTone = 'neutral' | 'accent' | 'critical';
 
 interface ButtonOwnProps {

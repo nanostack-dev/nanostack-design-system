@@ -2,11 +2,11 @@
 
 Field has two themes, light and dark, each with a higher-contrast variant, and two densities. The provider writes them as attributes on its root element; every token follows, so components take no theme prop.
 
-| Choice   | Values                    | Attribute          | Provider prop |
-| -------- | ------------------------- | ------------------ | ------------- |
-| Theme    | `light`, `dark`, `system` | `data-ns-theme`    | `theme`       |
-| Contrast | `standard`, `more`        | `data-ns-contrast` | `contrast`    |
-| Density  | `comfortable`, `compact`  | `data-ns-density`  | `density`     |
+| Choice   | Values                                                          | Attribute          | Provider prop |
+| -------- | --------------------------------------------------------------- | ------------------ | ------------- |
+| Theme    | `light`, `dark`, `system`                                       | `data-ns-theme`    | `theme`       |
+| Contrast | `standard`, `more`, `system` (follows `prefers-contrast: more`) | `data-ns-contrast` | `contrast`    |
+| Density  | `comfortable`, `compact`                                        | `data-ns-density`  | `density`     |
 
 `system` follows `prefers-color-scheme`. The attributes also work on any element (the website sets them on `<html>`), so a product can theme a region without a second provider.
 
@@ -28,7 +28,7 @@ Sources are W3C Design Tokens (DTCG 2025.10) JSON in `tokens/`:
 `pnpm check:tokens` fails when:
 
 - the generated primitives or built outputs are stale;
-- a contrast pair in [contrast.json](../../tokens/contrast.json) is below its minimum in any of the four themes (47 pairs);
+- a contrast pair in [contrast.json](../../tokens/contrast.json) is below its minimum in any of the four themes (56 pairs, including distinctness pairs that keep a hover, selected or disabled fill visibly apart from its surface);
 - a semantic theme file contains a raw colour instead of an alias (backdrop and card border excepted);
 - a public token name was added or removed without updating [names.lock](../../tokens/names.lock) (`node scripts/tokens/check.mjs --update`).
 

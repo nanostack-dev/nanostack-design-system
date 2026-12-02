@@ -62,7 +62,7 @@ const { code } = bundle({
 });
 writeFileSync(join(dist, 'styles.css'), code);
 
-for (const file of ['fonts.css', 'tailwind.css'])
+for (const file of ['fonts.css', 'layers.css', 'tailwind.css'])
   cpSync(join(root, 'src/styles', file), join(dist, file));
 cpSync(join(root, 'src/tokens/tokens.json'), join(dist, 'tokens.json'));
 

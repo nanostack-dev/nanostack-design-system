@@ -311,7 +311,7 @@ export function MenuSubmenu({ label, icon, children, disabled }: MenuSubmenuProp
       <BaseMenu.Portal container={container}>
         <BaseMenu.Positioner
           className="ns-popup-positioner"
-          side="right"
+          side="inline-end"
           align="start"
           sideOffset={2}
           alignOffset={-4}

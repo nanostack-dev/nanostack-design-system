@@ -1,9 +1,27 @@
 import { ArrowDown, ArrowUp, ArrowsDownUp } from '@phosphor-icons/react';
-import { useId, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
+import {
+  Children,
+  isValidElement,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
+import { useDesignSystem } from '../../provider/provider';
+import { Button, ButtonLink, IconButton } from '../button/button';
 import { Checkbox } from '../checkbox/checkbox';
-import type { TableAlign, TableColumnWidth } from '../table/table';
+import { Link } from '../link/link';
+import {
+  TableCell,
+  TableHead,
+  useScrollFrame,
+  type TableAlign,
+  type TableColumnWidth,
+} from '../table/table';
 
 export interface DataTableColumn<Row> {
   /** Stable id, used for sorting state. */
@@ -12,8 +30,14 @@ export interface DataTableColumn<Row> {
   header: string;
   /** Renders the cell. */
   cell: (row: Row) => ReactNode;
-  /** Value to sort by. Setting it makes the column sortable. */
+  /** Value to sort by when `sortMode` is `client`. Setting it makes the column sortable. */
   sortValue?: (row: Row) => string | number | Date | null | undefined;
+  /**
+   * Whether people can sort by this column. With `sortMode="server"` a column is sortable when this is
+   * true, even without `sortValue`. Only sortable columns get a sort button and `aria-sort`.
+   * @default true when `sortValue` is set, otherwise false
+   */
+  sortable?: boolean;
   /** Horizontal alignment; numbers align to the end. */
   align?: TableAlign;
   /** Same-width digits and end alignment. */
@@ -68,9 +92,16 @@ export interface DataTableProps<Row> extends NoStyleProps {
   rowLabel?: (row: Row) => string;
   /**
    * Opens a row, usually in a side sheet. The first cell becomes a button and the whole row is clickable.
+   * With `rowHref` it is not used for the link; it still runs for rows whose first cell holds its own link or button.
    */
   onRowOpen?: (row: Row) => void;
-  /** Id of the row that is open, highlighted while its sheet shows. */
+  /**
+   * Opens a row as a page. The first cell renders a real link through the provider's `linkComponent`,
+   * so middle-click, copy link and open in a new tab work, and a click elsewhere on the row follows that
+   * link. If the first cell's content already holds a link or a button, it is left as it is.
+   */
+  rowHref?: (row: Row) => string;
+  /** Id of the row that is open, marked with an accent bar and `aria-current` while its sheet shows. */
   activeRowId?: string;
   /**
    * Shows placeholder rows while the data loads.
@@ -89,12 +120,56 @@ export interface DataTableProps<Row> extends NoStyleProps {
 }
 
 function compare(a: unknown, b: unknown): number {
-  if (a === b) return 0;
-  if (a === null || a === undefined) return 1;
-  if (b === null || b === undefined) return -1;
   if (a instanceof Date && b instanceof Date) return a.getTime() - b.getTime();
   if (typeof a === 'number' && typeof b === 'number') return a - b;
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
+}
+
+const isMissing = (value: unknown) =>
+  value === null || value === undefined || (typeof value === 'number' && Number.isNaN(value));
+
+/** Stable: missing values always come last, ties keep the order of `data`. */
+function sortRows<Row>(
+  data: readonly Row[],
+  value: (row: Row) => string | number | Date | null | undefined,
+  direction: 'ascending' | 'descending',
+): Row[] {
+  const sign = direction === 'descending' ? -1 : 1;
+  return data
+    .map((row, index) => ({ row, index, key: value(row) }))
+    .sort((a, b) => {
+      const missingA = isMissing(a.key);
+      const missingB = isMissing(b.key);
+      if (missingA || missingB) {
+        if (missingA && missingB) return a.index - b.index;
+        return missingA ? 1 : -1;
+      }
+      return sign * compare(a.key, b.key) || a.index - b.index;
+    })
+    .map((entry) => entry.row);
+}
+
+const INTERACTIVE = [Link, Button, ButtonLink, IconButton];
+
+/** Whether a node already holds a link or a button, which must not be wrapped in another. */
+function holdsInteractive(node: ReactNode): boolean {
+  let found = false;
+  Children.forEach(node, (child) => {
+    if (found || !isValidElement(child)) return;
+    const type = child.type;
+    if (
+      type === 'a' ||
+      type === 'button' ||
+      type === 'input' ||
+      INTERACTIVE.some((component) => component === type)
+    ) {
+      found = true;
+      return;
+    }
+    const props = child.props as { children?: ReactNode };
+    if (props.children) found = holdsInteractive(props.children);
+  });
+  return found;
 }
 
 const LOADING_ROWS = [0, 1, 2, 3, 4];
@@ -115,6 +190,7 @@ export function DataTable<Row>({
   bulkActions,
   rowLabel,
   onRowOpen,
+  rowHref,
   activeRowId,
   loading = false,
   empty,
@@ -123,18 +199,30 @@ export function DataTable<Row>({
 }: DataTableProps<Row>) {
   const [sortState, setSortState] = useState<DataTableSort | null>(defaultSort);
   const [selectionState, setSelectionState] = useState<readonly string[]>([]);
+  const { linkComponent: LinkComponent } = useDesignSystem();
+  const headerRef = useRef<HTMLTableSectionElement>(null);
   const sort = sortProp === undefined ? sortState : sortProp;
-  const selection = selectionProp ?? selectionState;
-  const selected = useMemo(() => new Set(selection), [selection]);
   const captionId = useId();
+  const frame = useScrollFrame(caption);
+
+  // Ids that left `data` (after a bulk delete, a page change or a refetch) are not selected any more.
+  const dataIds = useMemo(() => new Set(data.map(getRowId)), [data, getRowId]);
+  const rawSelection = selectionProp ?? selectionState;
+  const selection = useMemo(
+    () => rawSelection.filter((id) => dataIds.has(id)),
+    [rawSelection, dataIds],
+  );
+  const selected = useMemo(() => new Set(selection), [selection]);
+
+  const isSortable = (column: DataTableColumn<Row>) =>
+    (column.sortable ?? Boolean(column.sortValue)) &&
+    (sortMode === 'server' || Boolean(column.sortValue));
 
   const rows = useMemo(() => {
     if (!sort || sortMode === 'server') return data;
     const column = columns.find((item) => item.id === sort.id);
-    if (!column?.sortValue) return data;
-    const value = column.sortValue;
-    const sorted = [...data].sort((a, b) => compare(value(a), value(b)));
-    return sort.direction === 'descending' ? sorted.reverse() : sorted;
+    if (!column?.sortValue || column.sortable === false) return data;
+    return sortRows(data, column.sortValue, sort.direction);
   }, [data, columns, sort, sortMode]);
 
   const setSort = (next: DataTableSort | null) => {
@@ -150,6 +238,11 @@ export function DataTable<Row>({
     setSelectionState(ids);
     onSelectionChange?.(ids);
   };
+  const clearSelection = () => {
+    setSelection([]);
+    // The bar unmounts with the button that has focus; keep focus in the table.
+    headerRef.current?.querySelector<HTMLElement>('[role="checkbox"]')?.focus();
+  };
 
   const ids = rows.map(getRowId);
   const selectedHere = ids.filter((id) => selected.has(id));
@@ -157,15 +250,35 @@ export function DataTable<Row>({
   const someSelected = selectedHere.length > 0 && !allSelected;
 
   const openFromRow = (event: MouseEvent<HTMLTableRowElement>, row: Row) => {
-    if (!onRowOpen) return;
+    // React events bubble through portals: a menu or dialog opened from a cell is not part of the row.
+    if (!event.currentTarget.contains(event.target as Node)) return;
+    if (!onRowOpen && !rowHref) return;
     if (
       (event.target as Element).closest(
-        'a, button, input, label, [role="checkbox"], [data-no-row-open]',
+        'a, button, input, label, [role="checkbox"], [role="menuitem"], [data-no-row-open]',
       )
     )
       return;
     if (window.getSelection()?.toString()) return;
-    onRowOpen(row);
+    const link = rowHref
+      ? event.currentTarget.querySelector<HTMLAnchorElement>('a[data-row-link]')
+      : null;
+    if (link) {
+      // A real click on the link, so the router (or a new tab on a modifier key) handles it.
+      link.dispatchEvent(
+        new MouseEvent('click', {
+          bubbles: true,
+          cancelable: true,
+          button: 0,
+          ctrlKey: event.ctrlKey,
+          metaKey: event.metaKey,
+          shiftKey: event.shiftKey,
+          altKey: event.altKey,
+        }),
+      );
+      return;
+    }
+    onRowOpen?.(row);
   };
 
   const columnCount = columns.length + (selectable ? 1 : 0);
@@ -173,27 +286,38 @@ export function DataTable<Row>({
 
   return (
     <div className="ns-data-table">
+      {selectable ? (
+        <span className="ns-visually-hidden" role="status" aria-live="polite">
+          {selection.length > 0
+            ? `${selection.length} ${selection.length === 1 ? 'row' : 'rows'} selected`
+            : ''}
+        </span>
+      ) : null}
       {selectable && selection.length > 0 ? (
         <div className="ns-data-table-bulk" role="region" aria-label="Selected rows">
-          <span className="ns-data-table-bulk-count" aria-live="polite">
+          <span className="ns-data-table-bulk-count" aria-hidden="true">
             {selection.length} selected
           </span>
           <div className="ns-data-table-bulk-actions">{bulkActions?.([...selection])}</div>
           <button
             type="button"
             className="ns-data-table-bulk-clear ns-focus-ring"
-            onClick={() => setSelection([])}
+            onClick={clearSelection}
           >
             Clear selection
           </button>
         </div>
       ) : null}
-      <div className="ns-table-scroll" data-sticky={stickyHeader || undefined}>
+      <div
+        {...frame}
+        className="ns-table-scroll ns-focus-ring"
+        data-sticky={stickyHeader || undefined}
+      >
         <table className="ns-table" aria-labelledby={captionId} aria-busy={loading || undefined}>
           <caption id={captionId} className="ns-visually-hidden">
             {caption}
           </caption>
-          <thead className="ns-table-header">
+          <thead className="ns-table-header" ref={headerRef}>
             <tr className="ns-table-row">
               {selectable ? (
                 <th className="ns-table-head ns-data-table-check" scope="col">
@@ -214,19 +338,17 @@ export function DataTable<Row>({
                 </th>
               ) : null}
               {columns.map((column) => {
+                const sortable = isSortable(column);
                 const active = sort?.id === column.id ? sort.direction : undefined;
                 return (
-                  <th
+                  <TableHead
                     key={column.id}
-                    className="ns-table-head"
-                    scope="col"
-                    aria-sort={
-                      column.sortValue || sortMode === 'server' ? (active ?? 'none') : undefined
-                    }
-                    data-align={column.numeric ? 'end' : (column.align ?? 'start')}
-                    data-width={column.width}
+                    sort={sortable ? (active ?? 'none') : undefined}
+                    align={column.align}
+                    numeric={column.numeric}
+                    width={column.width}
                   >
-                    {column.sortValue ? (
+                    {sortable ? (
                       <button
                         type="button"
                         className="ns-data-table-sort ns-focus-ring"
@@ -247,7 +369,7 @@ export function DataTable<Row>({
                     ) : (
                       column.header
                     )}
-                  </th>
+                  </TableHead>
                 );
               })}
             </tr>
@@ -257,12 +379,12 @@ export function DataTable<Row>({
               ? LOADING_ROWS.map((index) => (
                   <tr key={`loading-${index}`} className="ns-table-row" aria-hidden="true">
                     {Array.from({ length: columnCount }, (_, cell) => (
-                      <td key={cell} className="ns-table-cell">
+                      <TableCell key={cell}>
                         <span
                           className="ns-data-table-placeholder"
                           data-short={cell % 3 === 1 || undefined}
                         />
-                      </td>
+                      </TableCell>
                     ))}
                   </tr>
                 ))
@@ -278,15 +400,20 @@ export function DataTable<Row>({
               ? rows.map((row) => {
                   const id = getRowId(row);
                   const isSelected = selected.has(id);
+                  const isActive = id === activeRowId;
+                  const href = rowHref?.(row);
                   const label = rowLabel?.(row) ?? id;
                   return (
                     <tr
                       key={id}
                       className="ns-table-row"
-                      data-selected={isSelected || id === activeRowId || undefined}
-                      aria-selected={selectable ? isSelected : undefined}
-                      data-openable={onRowOpen ? '' : undefined}
-                      onClick={onRowOpen ? (event) => openFromRow(event, row) : undefined}
+                      data-selected={isSelected || undefined}
+                      data-active={isActive || undefined}
+                      aria-current={isActive ? 'true' : undefined}
+                      data-openable={onRowOpen || rowHref ? '' : undefined}
+                      onClick={
+                        onRowOpen || rowHref ? (event) => openFromRow(event, row) : undefined
+                      }
                     >
                       {selectable ? (
                         <td className="ns-table-cell ns-data-table-check">
@@ -306,29 +433,45 @@ export function DataTable<Row>({
                       ) : null}
                       {columns.map((column, index) => {
                         const content = column.cell(row);
-                        const Cell = index === 0 ? 'th' : 'td';
+                        const primary = index === 0;
+                        let inner = content;
+                        if (primary && href !== undefined && !holdsInteractive(content)) {
+                          inner = (
+                            <LinkComponent
+                              href={href}
+                              className="ns-data-table-open ns-focus-ring"
+                              data-row-link=""
+                            >
+                              {content}
+                            </LinkComponent>
+                          );
+                        } else if (
+                          primary &&
+                          href === undefined &&
+                          onRowOpen &&
+                          !holdsInteractive(content)
+                        ) {
+                          inner = (
+                            <button
+                              type="button"
+                              className="ns-data-table-open ns-focus-ring"
+                              onClick={() => onRowOpen(row)}
+                            >
+                              {content}
+                            </button>
+                          );
+                        }
                         return (
-                          <Cell
+                          <TableCell
                             key={column.id}
-                            className="ns-table-cell"
-                            scope={index === 0 ? 'row' : undefined}
-                            data-align={column.numeric ? 'end' : (column.align ?? 'start')}
-                            data-numeric={column.numeric || undefined}
-                            data-mono={column.mono || undefined}
-                            data-truncate={column.truncate || undefined}
+                            rowHeader={primary}
+                            align={column.align}
+                            numeric={column.numeric}
+                            mono={column.mono}
+                            truncate={column.truncate}
                           >
-                            {index === 0 && onRowOpen ? (
-                              <button
-                                type="button"
-                                className="ns-data-table-open ns-focus-ring"
-                                onClick={() => onRowOpen(row)}
-                              >
-                                {content}
-                              </button>
-                            ) : (
-                              content
-                            )}
-                          </Cell>
+                            {inner}
+                          </TableCell>
                         );
                       })}
                     </tr>

@@ -4,14 +4,18 @@ import type { ReactElement, ReactNode } from 'react';
 import type { NoStyleProps } from '../../lib/types';
 import { usePortalContainer } from '../../provider/provider';
 
-export type PopupSide = 'top' | 'bottom' | 'left' | 'right';
+/**
+ * Side of the trigger. `inline-start` and `inline-end` follow the reading direction, so they flip
+ * in right-to-left layouts; prefer them to `left` and `right`.
+ */
+export type PopupSide = 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end';
 export type PopupAlign = 'start' | 'center' | 'end';
 
 export interface PopoverProps extends NoStyleProps {
   /** The element that opens the popover, usually a `Button`. */
   trigger: ReactElement;
-  /** Optional heading, also the popover's accessible name. */
-  title?: ReactNode;
+  /** Heading of the popover, also its accessible name. */
+  title: ReactNode;
   /** The content: a filter, a short form, a few values. */
   children: ReactNode;
   /**
@@ -62,9 +66,7 @@ export function Popover({
           collisionPadding={8}
         >
           <BasePopover.Popup className="ns-popup ns-popover" data-size={size}>
-            {title ? (
-              <BasePopover.Title className="ns-popover-title">{title}</BasePopover.Title>
-            ) : null}
+            <BasePopover.Title className="ns-popover-title">{title}</BasePopover.Title>
             {children}
           </BasePopover.Popup>
         </BasePopover.Positioner>

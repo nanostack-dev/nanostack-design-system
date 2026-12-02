@@ -62,6 +62,14 @@
       }
     }
   }
+  /* The open row: unlike checked rows (data-selected), it carries an accent bar. */
+  .ns-table-row[data-active] {
+    background: var(--ns-color-bg-selected);
+
+    & > :first-child {
+      box-shadow: inset 2px 0 0 var(--ns-color-accent-solid);
+    }
+  }
   .ns-data-table-open {
     display: inline;
     padding: 0;
@@ -71,6 +79,7 @@
     color: inherit;
     font: inherit;
     text-align: start;
+    text-decoration: none;
     cursor: pointer;
   }
   .ns-data-table-placeholder {

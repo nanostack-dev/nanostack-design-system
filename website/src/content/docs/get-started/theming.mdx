@@ -21,7 +21,8 @@ Field has one visual language and no palette picker. Products choose three indep
 | `density`  | `comfortable`, `compact`  | `comfortable` | `data-ns-density`       |
 
 - `system` follows the operating system's light or dark setting.
-- `more` is the higher-contrast theme. It darkens secondary text and strengthens borders in both light and dark. Offer it as a user setting.
+- `more` is the higher-contrast theme. It darkens the weakest text, strengthens borders and darkens the focus ring, in both light and dark. Offer it as a user setting.
+- `system` follows the operating system's increased-contrast setting (`prefers-contrast: more`).
 - `compact` lowers control and row heights. See [density](/foundations/density).
 
 The four themes (light, dark, light higher contrast, dark higher contrast) are all tested in CI: every example renders in each with axe, and every contrast pair is checked.

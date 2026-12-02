@@ -6,5 +6,9 @@
     &[data-copied] .ns-button {
       color: var(--ns-color-success-text);
     }
+
+    &[data-failed] .ns-button {
+      color: var(--ns-color-critical-text);
+    }
   }
 }

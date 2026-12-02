@@ -106,3 +106,19 @@ test('shows the selected option and cannot be edited when disabled', async () =>
   await expect.element(input).toHaveValue('Growth');
   await expect.element(input).toBeDisabled();
 });
+
+test('shows the label of a selected option that is not in the current results', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <Field label="Workspace">
+        <Combobox
+          items={[{ value: 'platform', label: 'Platform' }]}
+          selectedOption={{ value: 'growth', label: 'Growth' }}
+          defaultValue="growth"
+          clientFilter={false}
+        />
+      </Field>
+    </DesignSystemProvider>,
+  );
+  await expect.element(screen.getByRole('combobox', { name: 'Workspace' })).toHaveValue('Growth');
+});

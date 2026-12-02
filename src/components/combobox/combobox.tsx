@@ -24,6 +24,12 @@ export interface ComboboxOption {
 export interface ComboboxProps extends NoStyleProps {
   /** The options. With `clientFilter` off, pass only the results for the current search. */
   items: ComboboxOption[];
+  /**
+   * The option that is selected, when it may be missing from `items`. Server search needs it: the
+   * current results page may not contain the selected record, and the input then shows its `label`
+   * instead of the raw `value`.
+   */
+  selectedOption?: ComboboxOption;
   /** The selected value, when controlled. `null` clears the selection. */
   value?: string | null;
   /** The selected value on first render, when uncontrolled. */
@@ -77,6 +83,7 @@ export interface ComboboxProps extends NoStyleProps {
 /** A select with a search box, for long lists. Put it in a `Field` for its label. */
 export function Combobox({
   items,
+  selectedOption,
   value,
   defaultValue,
   onValueChange,
@@ -94,18 +101,28 @@ export function Combobox({
   'aria-label': ariaLabel,
 }: ComboboxProps) {
   const container = usePortalContainer();
+  // The records the combobox knows: the shown results plus the selected record, so its label
+  // stays available when a server search no longer returns it.
+  const known = useMemo(
+    () =>
+      selectedOption && !items.some((option) => option.value === selectedOption.value)
+        ? [...items, selectedOption]
+        : items,
+    [items, selectedOption],
+  );
   const collection = useMemo(
     () =>
-      BaseCombobox.createItems(items, {
+      BaseCombobox.createItems(known, {
         getValue: (option) => option.value,
         getLabel: (option) => option.label,
       }),
-    [items],
+    [known],
   );
 
   return (
     <BaseCombobox.Root
       items={collection}
+      filteredItems={clientFilter ? undefined : items}
       value={value}
       defaultValue={defaultValue}
       onValueChange={

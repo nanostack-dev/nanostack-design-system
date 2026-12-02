@@ -22,7 +22,84 @@ Across all templates: one primary button per view, a `PageHeader` with a title a
 
 **Anatomy:** header with the title, a short description and the primary action; saved views; a filters bar; the table; pagination. Selecting a row opens a side sheet with its detail, and the URL keeps the open row so the link can be shared.
 
-**Components:** `PageHeader`, `Tabs` or `SegmentedControl` for saved views, `Popover` and `Select` for filters, a table, `Pagination`, `Sheet`, `EmptyState`.
+**Components:** `PageHeader`, link `Tabs` or `SegmentedControl` for saved views, `FilterBar` with `Menu` or `Popover` filters, `DataTable`, `Pagination`, `Sheet` for the open row, `EmptyState`.
+
+```tsx
+import {
+  Button,
+  DataTable,
+  EmptyState,
+  FilterBar,
+  PageHeader,
+  Pagination,
+  Sheet,
+  Stack,
+  type DataTableColumn,
+} from '@nanostackorg/design-system';
+import { Plus } from '@phosphor-icons/react';
+
+const columns: DataTableColumn<Monitor>[] = [
+  { id: 'name', header: 'Monitor', cell: (row) => row.name, sortValue: (row) => row.name },
+  { id: 'status', header: 'Status', cell: (row) => <MonitorStatus status={row.status} /> },
+  {
+    id: 'p95',
+    header: 'p95',
+    cell: (row) => `${row.p95} ms`,
+    sortValue: (row) => row.p95,
+    align: 'end',
+    numeric: true,
+  },
+];
+
+export function MonitorsPage() {
+  const { monitors, query, setQuery, page, setPage, total, openId, setOpenId } = useMonitorsPage();
+  return (
+    <Stack gap={6}>
+      <PageHeader
+        title="Monitors"
+        description="Flows that run on a schedule and alert when they fail."
+        actions={
+          <Button variant="solid" tone="accent" leading={<Plus />}>
+            Create monitor
+          </Button>
+        }
+      />
+      <Stack gap={3}>
+        <FilterBar
+          label="Filter monitors"
+          search={{ value: query, onChange: setQuery, placeholder: 'Search monitors' }}
+          activeCount={query ? 1 : 0}
+          onClear={() => setQuery('')}
+        />
+        <DataTable
+          caption="Monitors"
+          data={monitors}
+          columns={columns}
+          getRowId={(row) => row.id}
+          onRowOpen={(row) => setOpenId(row.id)}
+          activeRowId={openId}
+          empty={
+            <EmptyState
+              title="No monitors yet"
+              description="A monitor runs a flow on a schedule."
+            />
+          }
+        />
+        <Pagination page={page} onPageChange={setPage} total={total} pageSize={25} />
+      </Stack>
+      <Sheet
+        title="Monitor"
+        open={openId !== null}
+        onOpenChange={(open) => !open && setOpenId(null)}
+      >
+        <MonitorDetail id={openId} />
+      </Sheet>
+    </Stack>
+  );
+}
+```
+
+`MonitorStatus`, `MonitorDetail` and `useMonitorsPage` are product code: a status badge, the detail view and the data hook.
 
 See [tables and filters](/patterns/tables-and-filters).
 

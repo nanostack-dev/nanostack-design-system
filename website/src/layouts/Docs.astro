@@ -1,4 +1,5 @@
 ---
+import { pagePath, url } from '../lib/url';
 import '@repo/src/styles/fonts.css';
 import '@repo/src/styles/index.css';
 import '../styles/site.css';
@@ -17,19 +18,19 @@ interface Props {
   wide?: boolean;
 }
 const { title, description, markdown, headings = [], wide = false } = Astro.props;
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const path = pagePath(Astro.url.pathname);
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const groups = [
   ...SECTIONS.map((section) => ({
     title: section.title,
-    items: pagesIn(section.id).map((page) => ({ href: `/${page.path}`, label: page.title })),
+    items: pagesIn(section.id).map((page) => ({ href: url(`/${page.path}`), label: page.title })),
   })),
-  { title: 'Components', items: [{ href: '/components', label: 'Overview' }] },
+  { title: 'Components', items: [{ href: url('/components'), label: 'Overview' }] },
   ...componentsByCategory().map((group) => ({
     title: group.title,
-    items: group.items.map((meta) => ({ href: `/components/${meta.slug}`, label: meta.name, status: meta.status })),
+    items: group.items.map((meta) => ({ href: url(`/components/${meta.slug}`), label: meta.name, status: meta.status })),
   })),
-  { title: 'Reference', items: [{ href: '/tokens', label: 'Tokens' }, { href: '/llms.txt', label: 'llms.txt' }] },
+  { title: 'Reference', items: [{ href: url('/tokens'), label: 'Tokens' }, { href: url('/llms.txt'), label: 'llms.txt' }] },
 ].filter((group) => group.items.length > 0);
 const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack Field`;
 ---
@@ -40,8 +41,8 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {markdown && <link rel="alternate" type="text/markdown" href={`/${markdown}`} />}
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    {markdown && <link rel="alternate" type="text/markdown" href={url(`/${markdown}`)} />}
     <script is:inline>
       (() => {
         const root = document.documentElement;
@@ -50,6 +51,7 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
         const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         root.dataset.nsTheme = theme;
         root.dataset.nsContrast = contrast;
+        root.dataset.siteDensity = localStorage.getItem('ns-site-density') || 'comfortable';
         root.dataset.resolvedTheme = dark ? 'dark' : 'light';
       })();
     </script>
@@ -57,15 +59,16 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
   <body class="ns-root">
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="/">
+      <button class="menu-button" type="button" data-nav-open aria-label="Open navigation" aria-haspopup="dialog">☰</button>
+      <a class="brand" href={url('/')}>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="var(--ns-color-accent-solid)"/><path d="M7 16V8l5 5 5-5v8" stroke="var(--ns-color-accent-on-solid)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Nanostack <strong>Field</strong></span>
       </a>
       <nav class="header-links" aria-label="Main">
-        <a href="/get-started/installation" aria-current={path.startsWith('/get-started') ? 'page' : undefined}>Get started</a>
-        <a href="/foundations/color" aria-current={path.startsWith('/foundations') ? 'page' : undefined}>Foundations</a>
-        <a href="/components" aria-current={path.startsWith('/components') ? 'page' : undefined}>Components</a>
-        <a href="/patterns/page-templates" aria-current={path.startsWith('/patterns') ? 'page' : undefined}>Patterns</a>
+        <a href={url('/get-started/installation')} aria-current={path.startsWith('/get-started') ? 'page' : undefined}>Get started</a>
+        <a href={url('/foundations/color')} aria-current={path.startsWith('/foundations') ? 'page' : undefined}>Foundations</a>
+        <a href={url('/components')} aria-current={path.startsWith('/components') ? 'page' : undefined}>Components</a>
+        <a href={url('/patterns/page-templates')} aria-current={path.startsWith('/patterns') ? 'page' : undefined}>Patterns</a>
       </nav>
       <div class="header-tools">
         <button class="search-button" type="button" data-search-open>
@@ -77,8 +80,27 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
           <button type="button" data-theme-set="dark" aria-label="Dark theme">☾</button>
         </div>
         <button class="contrast-button" type="button" data-contrast-toggle aria-pressed="false">Contrast</button>
+        <button class="contrast-button" type="button" data-density-toggle aria-pressed="false" title="Show examples in compact density">Compact</button>
       </div>
     </header>
+    <dialog class="nav-dialog" data-nav-dialog aria-label="Navigation">
+      <div class="nav-dialog-head">
+        <a class="brand" href={url('/')}><span>Nanostack <strong>Field</strong></span></a>
+        <button class="contrast-button" type="button" data-nav-close>Close</button>
+      </div>
+      <nav aria-label="Documentation">
+        {groups.map((group) => (
+          <div class="nav-group">
+            <p class="nav-title">{group.title}</p>
+            <ul>
+              {group.items.map((item) => (
+                <li><a href={item.href} aria-current={url(path) === item.href ? 'page' : undefined}>{item.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </dialog>
     <dialog class="search-dialog" data-search-dialog aria-label="Search">
       <div id="search"></div>
     </dialog>
@@ -91,7 +113,7 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
               <ul>
                 {group.items.map((item) => (
                   <li>
-                    <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>
+                    <a href={item.href} aria-current={url(path) === item.href ? 'page' : undefined}>
                       {item.label}
                       {'status' in item && item.status === 'alpha' && <span class="nav-badge">alpha</span>}
                     </a>
@@ -106,9 +128,9 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
         <slot />
         {markdown && (
           <footer class="page-footer">
-            <a href={`/${markdown}`}>View this page as Markdown</a>
+            <a href={url(`/${markdown}`)}>View this page as Markdown</a>
             <span aria-hidden="true">·</span>
-            <a href="/llms.txt">llms.txt</a>
+            <a href={url('/llms.txt')}>llms.txt</a>
           </footer>
         )}
       </main>
@@ -148,6 +170,22 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
         syncContrast();
       });
 
+      const density = document.querySelector<HTMLButtonElement>('[data-density-toggle]')!;
+      const syncDensity = () => density.setAttribute('aria-pressed', String(root.dataset.siteDensity === 'compact'));
+      syncDensity();
+      density.addEventListener('click', () => {
+        root.dataset.siteDensity = root.dataset.siteDensity === 'compact' ? 'comfortable' : 'compact';
+        localStorage.setItem('ns-site-density', root.dataset.siteDensity);
+        syncDensity();
+      });
+
+      const nav = document.querySelector<HTMLDialogElement>('[data-nav-dialog]')!;
+      document.querySelector('[data-nav-open]')!.addEventListener('click', () => nav.showModal());
+      document.querySelector('[data-nav-close]')!.addEventListener('click', () => nav.close());
+      nav.addEventListener('click', (event) => {
+        if (event.target === nav) nav.close();
+      });
+
       document.addEventListener('click', async (event) => {
         const button = (event.target as Element).closest<HTMLButtonElement>('[data-copy]');
         if (!button) return;
@@ -163,10 +201,15 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
         if (loaded) return;
         loaded = true;
         try {
-          const url = '/pagefind/pagefind-ui.js';
+          const url = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/pagefind/pagefind-ui.js`;
           await import(/* @vite-ignore */ url);
           // @ts-expect-error PagefindUI is a global from the script above.
-          new PagefindUI({ element: '#search', showSubResults: true, autofocus: true });
+          new PagefindUI({
+            element: '#search',
+            showSubResults: true,
+            autofocus: true,
+            baseUrl: import.meta.env.BASE_URL,
+          });
         } catch {
           document.querySelector('#search')!.textContent = 'Search is available in the built site.';
         }

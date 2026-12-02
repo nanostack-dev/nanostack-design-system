@@ -50,7 +50,7 @@
     ["color.data.6", "color.bg.surface", 3],
     ["color.border.control-hover", "color.bg.surface", 3],
     ["color.critical.solid", "color.bg.canvas", 3],
-    ["color.bg.hover", "color.bg.raised", 1.08],
+    ["color.bg.hover", "color.bg.raised", 1.12],
     ["color.bg.hover", "color.bg.surface", 1.08],
     ["color.bg.pressed", "color.bg.hover", 1.05],
     ["color.bg.selected", "color.bg.surface", 1.08],

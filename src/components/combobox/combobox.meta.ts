@@ -8,7 +8,7 @@ export default defineMeta({
   description: 'A select with a search box, for choosing one value from a long list.',
   whenToUse: [
     'Workspaces, members, flows and other lists of more than about fifteen options.',
-    'Lists loaded from a server as people type.',
+    'Lists loaded from a server as people type; pass the chosen record as `selectedOption` so its label survives a new search.',
   ],
   whenNotToUse: [
     { text: 'A short, fixed list such as environments or roles.', use: 'select' },

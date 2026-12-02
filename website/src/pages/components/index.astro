@@ -2,6 +2,7 @@
 import Docs from '../../layouts/Docs.astro';
 import ExamplePreview from '../../components/ExamplePreview.tsx';
 import { components, componentsByCategory } from '../../lib/registry';
+import { url } from '../../lib/url';
 
 const headings = componentsByCategory().map((group) => ({ depth: 2, slug: group.id, text: group.title }));
 ---
@@ -14,15 +15,15 @@ const headings = componentsByCategory().map((group) => ({ depth: 2, slug: group.
       <h2 id={group.id}>{group.title}</h2>
       <div class="gallery">
         {group.items.map((meta) => (
-          <a class="gallery-card" href={`/components/${meta.slug}`}>
+          <article class="gallery-card">
             <div class="gallery-thumb" aria-hidden="true" inert>
               <ExamplePreview client:visible id={`${meta.slug}/${meta.examples[0]?.file ?? 'default'}`} />
             </div>
             <div class="gallery-text">
-              <strong>{meta.name}</strong>
+              <a class="gallery-link" href={url(`/components/${meta.slug}`)}><strong>{meta.name}</strong></a>
               <span>{meta.description}</span>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </>

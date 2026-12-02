@@ -24,11 +24,11 @@
         "$description": "Inset wells: code blocks, empty drop zones."
       },
       "hover": {
-        "$value": "{color.stone-dark.5}",
+        "$value": "{color.stone-dark.6}",
         "$description": "Neutral hover on a surface: ghost buttons, rows, menu items."
       },
       "pressed": {
-        "$value": "{color.stone-dark.6}",
+        "$value": "{color.stone-dark.7}",
         "$description": "Neutral pressed state."
       },
       "selected": {

@@ -1,0 +1,29 @@
+/* Windows High Contrast and other forced-colour modes replace backgrounds and shadows with
+   system colours, so every state Field shows with a fill alone needs an edge here. Loaded
+   last in ns.components, so it wins over components that remove outlines. */
+@layer ns.components {
+  @media (forced-colors: active) {
+    .ns-popup-item[data-highlighted],
+    .ns-segmented-control-item[data-pressed],
+    .ns-sidebar-item[aria-current='page'],
+    .ns-tab[data-active],
+    .ns-table-row[data-selected],
+    .ns-table-row[data-active] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .ns-switch,
+    .ns-progress-track,
+    .ns-skeleton,
+    .ns-button[data-variant='solid'],
+    .ns-button[data-variant='soft'],
+    .ns-badge {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+    .ns-switch[data-checked] .ns-switch-thumb,
+    .ns-progress-indicator {
+      background: Highlight;
+    }
+  }
+}

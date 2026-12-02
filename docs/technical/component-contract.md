@@ -51,10 +51,10 @@ A shared class may be used by another component's markup; its rules stay in the 
    - **Positioned popups** use `sideOffset={6}` and `collisionPadding={8}`, and props `side` and `align` typed `PopupSide` and `PopupAlign` from `popover`.
    - **Prefer props over parts.** Expose `title`, `description`, `footer`, `icon` as props and render Base UI parts inside; export a sub-component only when people compose a list of them (`MenuItem`, `Tab`).
 6. **React 19:** `ref` is a normal prop; no `forwardRef`.
-7. **Accessible by construction:** icon-only controls require a `label` prop (TypeScript enforces it), form controls connect to `Field` for label, description and error, and every interactive element is reachable and operable with the keyboard.
+7. **Accessible by construction:** icon-only controls require a `label` prop (TypeScript enforces it), form controls connect to `Field` for label, description and error (`Checkbox` and `Switch` are named by the `Field` label when they have no `label` of their own, never by both), form controls accept `ref`, `id`, `name`, `onBlur` and `aria-describedby` through `ControlProps`, and every interactive element is reachable and operable with the keyboard.
 8. **No outer margin** and no fixed outer width, except through `width`.
 9. **Icons** come from `@phosphor-icons/react`, `aria-hidden`, sized by CSS. Products pass icons as `ReactNode` props (`icon`, `leading`, `trailing`).
-10. **Links** never import a router. `Button` with `href`, `Link`, and navigation items render the link from `DesignSystemProvider linkComponent`.
+10. **Links** never import a router. `ButtonLink`, `Link`, and navigation items render the link from `DesignSystemProvider linkComponent`.
 
 ## Styles (`<slug>.css`)
 
@@ -103,7 +103,7 @@ Export the components and their prop types, nothing internal. `src/index.ts` re-
 - `alpha`: the API can change in any release; not for production screens.
 - `beta`: used in a product; breaking changes only in a minor release with a migration note.
 - `stable`: breaking changes only in a major release, after a deprecation.
-- `deprecated`: still works, warns in development, shows its replacement; removed in the next major.
+- `deprecated`: still works and is removed in the next major. It is marked in `meta.deprecated`, which the website and `llms/` show with its replacement; there is no runtime warning in development.
 
 ## Adding a component or a variant
 

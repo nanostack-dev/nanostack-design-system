@@ -55,6 +55,20 @@
       outline-offset: calc(-1 * var(--ns-focus-width));
     }
   }
+  /* Link tabs are a nav of links: the same underline, drawn on the active link. */
+  .ns-tab-list[data-links] .ns-tab {
+    position: relative;
+
+    &[data-active]::after {
+      content: '';
+      position: absolute;
+      inset-block-end: -1px;
+      inset-inline: 0;
+      block-size: 2px;
+      border-radius: var(--ns-radius-full);
+      background: var(--ns-color-accent-solid);
+    }
+  }
   .ns-tab-list[data-size='sm'] .ns-tab {
     font-size: var(--ns-font-size-sm);
   }

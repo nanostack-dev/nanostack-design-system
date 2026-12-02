@@ -3,11 +3,17 @@ import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-grou
 import { Check, Minus } from '@phosphor-icons/react';
 import { useId, type ReactNode } from 'react';
 
-import type { NoStyleProps } from '../../lib/types';
+import type { ControlProps, NoStyleProps } from '../../lib/types';
 
-export interface CheckboxProps extends NoStyleProps {
-  /** What the checkbox turns on, as a short phrase: "Email me when a run fails". */
-  label: ReactNode;
+export interface CheckboxProps extends NoStyleProps, ControlProps<HTMLSpanElement> {
+  /** Id of the hidden form input, the target of a `<label for>` or an anchor link. The element with the role is the `ref`. */
+  id?: string;
+  /**
+   * What the checkbox turns on, as a short phrase: "Email me when a run fails". Required, except
+   * inside a `Field`: leave it out there and the `Field` label names the checkbox. With both, the
+   * checkbox's own label is its name, so do not wrap it in a `Field` that has a label.
+   */
+  label?: ReactNode;
   /** Help text under the label: what changes, or a limit. */
   description?: ReactNode;
   /** Controlled checked state. */
@@ -31,8 +37,6 @@ export interface CheckboxProps extends NoStyleProps {
   parent?: boolean;
   /** Identifies the checkbox in a `CheckboxGroup` and in the submitted form. */
   value?: string;
-  /** Field name for form submission. */
-  name?: string;
   /** Keeps the label for screen readers only, such as the row checkbox of a data table. */
   labelHidden?: boolean;
   /**
@@ -58,38 +62,52 @@ export function Checkbox({
   parent,
   labelHidden = false,
   value,
-  name,
   disabled,
   required,
+  'aria-describedby': ariaDescribedBy,
+  ...control
 }: CheckboxProps) {
   const descriptionId = useId();
   const textId = useId();
+  const hasLabel = label !== undefined && label !== null && label !== false;
+  const describedBy =
+    [description ? descriptionId : undefined, ariaDescribedBy].filter(Boolean).join(' ') ||
+    undefined;
+  const box = (
+    <BaseCheckbox.Root
+      {...control}
+      aria-labelledby={hasLabel ? textId : undefined}
+      aria-describedby={describedBy}
+      className="ns-checkbox-box ns-focus-ring"
+      checked={checked}
+      defaultChecked={defaultChecked}
+      onCheckedChange={onCheckedChange ? (next) => onCheckedChange(next) : undefined}
+      indeterminate={indeterminate}
+      parent={parent}
+      value={value}
+      disabled={disabled}
+      required={required}
+    >
+      <BaseCheckbox.Indicator className="ns-checkbox-indicator">
+        <Check weight="bold" className="ns-checkbox-check" aria-hidden="true" />
+        <Minus weight="bold" className="ns-checkbox-dash" aria-hidden="true" />
+      </BaseCheckbox.Indicator>
+    </BaseCheckbox.Root>
+  );
   return (
     <div className="ns-checkbox" data-disabled={disabled || undefined}>
-      <label className="ns-checkbox-label" data-disabled={disabled || undefined}>
-        <BaseCheckbox.Root
-          aria-labelledby={textId}
-          aria-describedby={description ? descriptionId : undefined}
-          className="ns-checkbox-box ns-focus-ring"
-          checked={checked}
-          defaultChecked={defaultChecked}
-          onCheckedChange={onCheckedChange ? (next) => onCheckedChange(next) : undefined}
-          indeterminate={indeterminate}
-          parent={parent}
-          value={value}
-          name={name}
-          disabled={disabled}
-          required={required}
-        >
-          <BaseCheckbox.Indicator className="ns-checkbox-indicator">
-            <Check weight="bold" className="ns-checkbox-check" aria-hidden="true" />
-            <Minus weight="bold" className="ns-checkbox-dash" aria-hidden="true" />
-          </BaseCheckbox.Indicator>
-        </BaseCheckbox.Root>
-        <span className={labelHidden ? 'ns-visually-hidden' : 'ns-checkbox-text'} id={textId}>
-          {label}
+      {hasLabel ? (
+        <label className="ns-checkbox-label" data-disabled={disabled || undefined}>
+          {box}
+          <span className={labelHidden ? 'ns-visually-hidden' : 'ns-checkbox-text'} id={textId}>
+            {label}
+          </span>
+        </label>
+      ) : (
+        <span className="ns-checkbox-label" data-disabled={disabled || undefined}>
+          {box}
         </span>
-      </label>
+      )}
       {description ? (
         <p
           className="ns-checkbox-description"
@@ -103,7 +121,8 @@ export function Checkbox({
   );
 }
 
-export interface CheckboxGroupProps extends NoStyleProps {
+export interface CheckboxGroupProps
+  extends NoStyleProps, Omit<ControlProps<HTMLDivElement>, 'name'> {
   /** The values of the checked boxes, when controlled. */
   value?: string[];
   /** The values of the checked boxes on first render, when uncontrolled. */
@@ -138,9 +157,11 @@ export function CheckboxGroup({
   orientation = 'vertical',
   'aria-label': ariaLabel,
   children,
+  ...control
 }: CheckboxGroupProps) {
   return (
     <BaseCheckboxGroup
+      {...control}
       className="ns-checkbox-group"
       data-orientation={orientation}
       value={value}

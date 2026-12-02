@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 
-import type { ClosedProps } from '../../lib/types';
+import type { ClosedProps, Size } from '../../lib/types';
 
 interface __Name__OwnProps {
   /**
    * Describe what the prop changes, in one sentence.
    * @default 'md'
    */
-  size?: 'sm' | 'md' | 'lg';
+  size?: Size;
   /** The content. */
   children: ReactNode;
 }

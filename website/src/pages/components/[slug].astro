@@ -1,4 +1,6 @@
 ---
+import BaseLink from '../../components/BaseLink.astro';
+import { url } from '../../lib/url';
 import Docs from '../../layouts/Docs.astro';
 import Example from '../../components/Example.astro';
 import DoDont from '../../components/DoDont.astro';
@@ -28,7 +30,7 @@ const headings = [
   { depth: 2, slug: 'accessibility', text: 'Accessibility' },
   { depth: 2, slug: 'props', text: 'Props' },
 ];
-const href = (target: string) => (getComponent(target) ? `/components/${target}` : undefined);
+const href = (target: string) => (getComponent(target) ? url(`/components/${target}`) : undefined);
 const label = (target: string) => getComponent(target)?.name ?? target;
 ---
 <Docs title={meta.name} description={meta.description} markdown={`components/${slug}.md`} headings={headings}>
@@ -42,7 +44,7 @@ const label = (target: string) => getComponent(target)?.name ?? target;
   </div>
   {meta.deprecated && (
     <Callout tone="warning" title={`Deprecated since ${meta.deprecated.since}`}>
-      <p>{meta.deprecated.reason}{meta.deprecated.use && <> Use <a href={`/components/${meta.deprecated.use}`}>{label(meta.deprecated.use)}</a>.</>}</p>
+      <p>{meta.deprecated.reason}{meta.deprecated.use && <> Use <a href={url(`/components/${meta.deprecated.use}`)}>{label(meta.deprecated.use)}</a>.</>}</p>
     </Callout>
   )}
 
@@ -64,7 +66,7 @@ const label = (target: string) => getComponent(target)?.name ?? target;
     </div>
   </div>
 
-  {guidance && <guidance.Content components={{ Example, DoDont, Callout }} />}
+  {guidance && <guidance.Content components={{ Example, DoDont, Callout, a: BaseLink }} />}
 
   {remaining.length > 0 && (
     <>

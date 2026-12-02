@@ -23,6 +23,7 @@ function searchFlows(query: string) {
 export default function Example() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState(flows);
+  const [selected, setSelected] = useState<(typeof flows)[number] | undefined>();
 
   useEffect(() => {
     let current = true;
@@ -38,6 +39,10 @@ export default function Example() {
     <Field label="Flow" description="Searches all flows in the workspace.">
       <Combobox
         items={results}
+        selectedOption={selected}
+        onValueChange={(value) =>
+          setSelected(results.find((flow) => flow.value === value) ?? undefined)
+        }
         clientFilter={false}
         onInputValueChange={setQuery}
         placeholder="Search flows"

@@ -59,7 +59,13 @@ test('shows the breadcrumb, meta, actions and tabs', async () => {
   await expect.element(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeInTheDocument();
   await expect.element(screen.getByText('Updated 2 hours ago')).toBeInTheDocument();
   await expect.element(screen.getByRole('button', { name: 'Run flow' })).toBeInTheDocument();
-  await expect.element(screen.getByRole('tablist', { name: 'Flow sections' })).toBeInTheDocument();
+  // Link tabs render as navigation with the current page marked, not as a tablist.
+  await expect
+    .element(screen.getByRole('navigation', { name: 'Flow sections' }))
+    .toBeInTheDocument();
+  await expect
+    .element(screen.getByRole('link', { name: 'Overview' }))
+    .toHaveAttribute('aria-current', 'page');
 });
 
 test('omits empty regions', async () => {

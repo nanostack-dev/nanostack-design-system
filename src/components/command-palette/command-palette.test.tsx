@@ -2,7 +2,11 @@ import { expect, test, vi } from 'vitest';
 import { userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-react';
 
-import { Button, CommandPalette, DesignSystemProvider } from '@nanostackorg/design-system';
+import { Button, CommandPalette, DesignSystemProvider, Dialog } from '@nanostackorg/design-system';
+
+/** The platform's shortcut modifier, as the component reads it. */
+const MOD = /mac|iphone|ipad/i.test(navigator.platform) ? 'Meta' : 'Control';
+const OTHER_MOD = MOD === 'Meta' ? 'Control' : 'Meta';
 
 function setup(props: Partial<Parameters<typeof CommandPalette>[0]> = {}) {
   const createFlow = vi.fn();
@@ -94,7 +98,7 @@ test('toggles with Mod+K and closes with Escape', async () => {
       <CommandPalette {...props} />
     </DesignSystemProvider>,
   );
-  await userEvent.keyboard('{Control>}k{/Control}');
+  await userEvent.keyboard(`{${MOD}>}k{/${MOD}}`);
   await expect.element(screen.getByRole('dialog', { name: 'Command palette' })).toBeVisible();
   expect(onOpenChange).toHaveBeenLastCalledWith(true);
   await userEvent.keyboard('{Escape}');
@@ -109,6 +113,34 @@ test('ignores Mod+K when the shortcut is off', async () => {
       <CommandPalette {...props} />
     </DesignSystemProvider>,
   );
-  await userEvent.keyboard('{Control>}k{/Control}');
+  await userEvent.keyboard(`{${MOD}>}k{/${MOD}}`);
   await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument();
+});
+
+test('ignores the other platform modifier', async () => {
+  const { props } = setup({ trigger: undefined });
+  const screen = await render(
+    <DesignSystemProvider>
+      <CommandPalette {...props} />
+    </DesignSystemProvider>,
+  );
+  await userEvent.keyboard(`{${OTHER_MOD}>}k{/${OTHER_MOD}}`);
+  await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument();
+});
+
+test('does not open over another open modal dialog', async () => {
+  const { props } = setup({ trigger: undefined });
+  const screen = await render(
+    <DesignSystemProvider>
+      <Dialog open title="Edit monitor" onOpenChange={() => {}}>
+        Body
+      </Dialog>
+      <CommandPalette {...props} />
+    </DesignSystemProvider>,
+  );
+  await expect.element(screen.getByRole('dialog', { name: 'Edit monitor' })).toBeVisible();
+  await userEvent.keyboard(`{${MOD}>}k{/${MOD}}`);
+  await expect
+    .element(screen.getByRole('dialog', { name: 'Command palette' }))
+    .not.toBeInTheDocument();
 });

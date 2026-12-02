@@ -1,8 +1,11 @@
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
-import type { ReactNode } from 'react';
+import { Children, createContext, isValidElement, use, type ReactNode } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
 import { useDesignSystem } from '../../provider/provider';
+
+/** The selected value, for link tabs, which have no Base UI tab state to read it from. */
+const TabsValueContext = createContext<string | undefined>(undefined);
 
 export interface TabsProps extends NoStyleProps {
   /** The selected tab, when controlled. Pass the current route segment for link tabs. */
@@ -11,26 +14,31 @@ export interface TabsProps extends NoStyleProps {
   defaultValue?: string;
   /** Called with the value of the tab people select. */
   onValueChange?: (value: string) => void;
-  /** A `TabList` followed by `TabPanel` elements. Link tabs need no panels. */
+  /**
+   * A `TabList` followed by `TabPanel` elements. Tabs with `href` are navigation, not tabs: they
+   * render as links in a `nav` and need no panels.
+   */
   children: ReactNode;
 }
 
 /** Switches between sibling views of one object. */
 export function Tabs({ value, defaultValue, onValueChange, children }: TabsProps) {
   return (
-    <BaseTabs.Root
-      className="ns-tabs"
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={onValueChange ? (next) => onValueChange(next as string) : undefined}
-    >
-      {children}
-    </BaseTabs.Root>
+    <TabsValueContext value={value}>
+      <BaseTabs.Root
+        className="ns-tabs"
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={onValueChange ? (next) => onValueChange(next as string) : undefined}
+      >
+        {children}
+      </BaseTabs.Root>
+    </TabsValueContext>
   );
 }
 
 export interface TabListProps extends NoStyleProps {
-  /** Names the set of tabs for screen readers: "Flow sections". */
+  /** Names the set of tabs, or the navigation landmark for link tabs, for screen readers: "Flow sections". */
   label: string;
   /**
    * Tab height and text size: md under a page header, sm inside a card or a panel.
@@ -41,8 +49,21 @@ export interface TabListProps extends NoStyleProps {
   children: ReactNode;
 }
 
-/** The row of tabs, with the moving indicator. */
+/**
+ * The row of tabs, with the moving indicator. When its `Tab` children have `href`, it renders a
+ * `nav` landmark of links instead of a tab list.
+ */
 export function TabList({ label, size = 'md', children }: TabListProps) {
+  const links = Children.toArray(children).some(
+    (child) => isValidElement<{ href?: string }>(child) && Boolean(child.props.href),
+  );
+  if (links) {
+    return (
+      <nav className="ns-tab-list" aria-label={label} data-size={size} data-links="">
+        {children}
+      </nav>
+    );
+  }
   return (
     <BaseTabs.List className="ns-tab-list" aria-label={label} data-size={size}>
       {children}
@@ -62,7 +83,8 @@ export interface TabProps extends NoStyleProps {
   count?: number;
   /**
    * Makes the tab a link, rendered with the provider's `linkComponent`, so each view has its own URL.
-   * Control the selection with `Tabs value` from the route.
+   * A row of link tabs is a `nav` of plain links, not a tab list: the active one, the tab whose
+   * `value` equals `Tabs value`, gets `aria-current="page"`. Set `Tabs value` from the route.
    */
   href?: string;
   /**
@@ -75,6 +97,7 @@ export interface TabProps extends NoStyleProps {
 /** One tab. */
 export function Tab({ value, children, icon, count, href, disabled }: TabProps) {
   const { linkComponent: Link } = useDesignSystem();
+  const current = use(TabsValueContext);
   const content = (
     <>
       {icon ? (
@@ -87,16 +110,22 @@ export function Tab({ value, children, icon, count, href, disabled }: TabProps) 
     </>
   );
   if (href) {
+    const active = current === value;
     return (
-      <BaseTabs.Tab
+      <Link
+        href={href}
         className="ns-tab ns-focus-ring"
-        value={value}
-        disabled={disabled}
-        nativeButton={false}
-        render={<Link href={href} />}
+        aria-current={active ? 'page' : undefined}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={
+          disabled ? (event: { preventDefault: () => void }) => event.preventDefault() : undefined
+        }
+        data-active={active || undefined}
+        data-disabled={disabled || undefined}
       >
         {content}
-      </BaseTabs.Tab>
+      </Link>
     );
   }
   return (

@@ -2,13 +2,16 @@
 //   1. every pair in tokens/contrast.json meets its minimum in every theme;
 //   2. semantic colours are aliases of primitives (no raw values in themes),
 //      except documented transparent and backdrop values;
-//   3. the set of public token names matches tokens/names.lock (adding needs
+//   3. theme parity: light and dark define the same names, the contrast overlays only override
+//      names their base theme defines, compact and comfortable define the same names;
+//   4. the set of public token names matches tokens/names.lock (adding needs
 //      `--update`, removing or renaming is a breaking change).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { contrast } from '../lib/oklch.mjs';
 import { cssVar, flatten, index, read, resolve, root } from './lib.mjs';
+import { checkParity } from './parity.mjs';
 
 const prim = index(
   read('tokens/primitives/color.tokens.json'),
@@ -58,6 +61,19 @@ for (const file of ['light', 'dark', 'light-contrast', 'dark-contrast']) {
   }
 }
 
+for (const problem of checkParity({
+  base: read('tokens/semantic/base.tokens.json'),
+  light: read('tokens/semantic/light.tokens.json'),
+  dark: read('tokens/semantic/dark.tokens.json'),
+  lightContrast: read('tokens/semantic/light-contrast.tokens.json'),
+  darkContrast: read('tokens/semantic/dark-contrast.tokens.json'),
+  compact: read('tokens/semantic/compact.tokens.json'),
+  comfortable: read('tokens/semantic/comfortable.tokens.json'),
+})) {
+  console.error(problem);
+  failures++;
+}
+
 const names = [
   ...flatten(read('tokens/primitives/dimension.tokens.json')),
   ...['base', 'light', 'comfortable'].flatMap((f) =>
@@ -77,7 +93,7 @@ if (process.argv.includes('--update')) {
   const added = names.filter((n) => !locked.includes(n));
   for (const n of removed)
     console.error(
-      `removed token ${n}: a breaking change. Deprecate it first (docs/technical/versioning.md).`,
+      `removed token ${n}: a breaking change. Deprecate it first (the status lifecycle is in docs/technical/component-contract.md).`,
     );
   for (const n of added)
     console.error(`new token ${n}: run pnpm check:tokens --update and document it.`);

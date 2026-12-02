@@ -1,4 +1,4 @@
-import { Check, Copy } from '@phosphor-icons/react';
+import { Check, Copy, Warning } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
@@ -28,7 +28,7 @@ export interface CopyButtonProps extends NoStyleProps {
 
 const FEEDBACK_MS = 2000;
 
-/** An icon button that copies a value and confirms it with a check and an announcement. */
+/** An icon button that copies a value and confirms it, or reports the failure, with an icon and an announcement. */
 export function CopyButton({
   value,
   label = 'Copy',
@@ -36,34 +36,41 @@ export function CopyButton({
   variant = 'ghost',
   onCopy,
 }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copied = state === 'copied';
+  const failed = state === 'failed';
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   async function copy() {
+    let next: 'copied' | 'failed' = 'copied';
     try {
       await navigator.clipboard.writeText(value);
     } catch {
-      return;
+      next = 'failed';
     }
-    setCopied(true);
-    onCopy?.(value);
+    setState(next);
+    if (next === 'copied') onCopy?.(value);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), FEEDBACK_MS);
+    timer.current = setTimeout(() => setState('idle'), FEEDBACK_MS);
   }
 
   return (
-    <span className="ns-copy-button" data-copied={copied || undefined}>
+    <span
+      className="ns-copy-button"
+      data-copied={copied || undefined}
+      data-failed={failed || undefined}
+    >
       <IconButton
-        icon={copied ? <Check weight="bold" /> : <Copy />}
-        label={label}
+        icon={copied ? <Check weight="bold" /> : failed ? <Warning weight="bold" /> : <Copy />}
+        label={failed ? 'Copy failed' : label}
         size={size}
         variant={variant}
         onClick={() => void copy()}
       />
       <span className="ns-visually-hidden" role="status">
-        {copied ? 'Copied' : ''}
+        {copied ? 'Copied' : failed ? 'Copy failed' : ''}
       </span>
     </span>
   );

@@ -1,6 +1,6 @@
 import { Toast as BaseToast } from '@base-ui/react/toast';
 import { CheckCircle, Info, Warning, WarningOctagon, X } from '@phosphor-icons/react';
-import { useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 import type { NoStyleProps, StatusTone } from '../../lib/types';
 
@@ -50,14 +50,21 @@ export interface ToastApi {
   ) => Promise<Value>;
 }
 
-function toBase(options: ToastOptions, close?: (id: string) => void) {
+function newId() {
+  return `ns-toast-${Math.random().toString(36).slice(2)}`;
+}
+
+/** Maps our options to Base UI's. `closeId` is the toast the action closes: the one on screen. */
+function toBase(options: ToastOptions, close: (id: string) => void, closeId?: string) {
   const tone = options.tone ?? 'neutral';
-  const id = options.id ?? `ns-toast-${Math.random().toString(36).slice(2)}`;
+  const id = options.id ?? closeId ?? newId();
+  const target = closeId ?? id;
   return {
     id,
     title: options.title,
     description: options.description,
     type: tone,
+    data: { tone },
     timeout: options.duration ?? (options.action ? 8000 : 5000),
     priority: tone === 'critical' ? ('high' as const) : ('low' as const),
     actionProps: options.action
@@ -65,41 +72,69 @@ function toBase(options: ToastOptions, close?: (id: string) => void) {
           children: options.action.label,
           onClick: () => {
             options.action?.onClick();
-            close?.(id);
+            close(target);
           },
         }
       : undefined,
   };
 }
 
-/** Shows toasts from anywhere inside `DesignSystemProvider`. */
-export function useToast(): ToastApi {
-  const manager = BaseToast.useToastManager();
-  return useMemo<ToastApi>(
-    () => ({
-      show: (options) => manager.add(toBase(options, manager.close)),
-      close: (id) => manager.close(id),
-      promise: (promise, messages) =>
+/**
+ * Builds the stable API. Base UI's provider subscribes to the manager in an effect, which runs
+ * after the effects of its children, so a toast shown from a child's mount effect would be lost.
+ * Calls made before `flush` are queued and replayed in order.
+ */
+function createApi(manager: ReturnType<typeof BaseToast.createToastManager>) {
+  let ready = false;
+  const queue: Array<() => void> = [];
+  const run = (task: () => void) => (ready ? task() : void queue.push(task));
+  const close = (id?: string) => run(() => manager.close(id));
+  const api: ToastApi = {
+    show: (options) => {
+      const toast = toBase(options, close);
+      run(() => manager.add(toast));
+      return toast.id;
+    },
+    close,
+    promise: (promise, messages) => {
+      // One id for the whole life of the toast, so the success and error toasts' action closes it.
+      const id = messages.loading.id ?? newId();
+      const settled = (options: ToastOptions) => {
+        const { id: _id, ...rest } = toBase(options, close, id);
+        return rest;
+      };
+      const start = () =>
         manager.promise(promise, {
-          loading: { ...toBase(messages.loading, manager.close), timeout: 0 },
-          success: (value) => {
-            const { id: _id, ...options } = toBase(
+          loading: { ...toBase({ ...messages.loading, id }, close, id), timeout: 0 },
+          success: (value) =>
+            settled(
               typeof messages.success === 'function' ? messages.success(value) : messages.success,
-              manager.close,
-            );
-            return options;
-          },
-          error: (error) => {
-            const { id: _id, ...options } = toBase(
-              typeof messages.error === 'function' ? messages.error(error) : messages.error,
-              manager.close,
-            );
-            return options;
-          },
-        }),
-    }),
-    [manager],
-  );
+            ),
+          error: (error) =>
+            settled(typeof messages.error === 'function' ? messages.error(error) : messages.error),
+        });
+      if (ready) return start();
+      queue.push(() => void start().catch(() => {}));
+      return promise;
+    },
+  };
+  const flush = () => {
+    ready = true;
+    queue.splice(0).forEach((task) => task());
+  };
+  return { api, flush };
+}
+
+const ToastApiContext = createContext<ToastApi | null>(null);
+
+/**
+ * Shows toasts from anywhere inside `DesignSystemProvider`. The returned object is stable: it is
+ * safe in effect dependency lists and never re-renders its caller when toasts change.
+ */
+export function useToast(): ToastApi {
+  const api = useContext(ToastApiContext);
+  if (!api) throw new Error('useToast must be used inside DesignSystemProvider.');
+  return api;
 }
 
 const ICONS: Record<ToastTone, ReactNode> = {
@@ -113,7 +148,7 @@ const ICONS: Record<ToastTone, ReactNode> = {
 function ToastList() {
   const { toasts } = BaseToast.useToastManager();
   return toasts.map((toast) => {
-    const tone = (toast.type as ToastTone | undefined) ?? 'neutral';
+    const tone = (toast.data as { tone?: ToastTone } | undefined)?.tone ?? 'neutral';
     return (
       <BaseToast.Root key={toast.id} toast={toast} className="ns-toast" data-tone={tone}>
         <BaseToast.Content className="ns-toast-content">
@@ -172,5 +207,15 @@ export interface ToastProviderProps {
  * @internal
  */
 export function ToastProvider({ children, limit = 3 }: ToastProviderProps) {
-  return <BaseToast.Provider limit={limit}>{children}</BaseToast.Provider>;
+  const [manager] = useState(() => BaseToast.createToastManager());
+  const [{ api, flush }] = useState(() => createApi(manager));
+  // Runs after Base UI's provider has subscribed to the manager (children's effects run first).
+  useEffect(flush, [flush]);
+  return (
+    <ToastApiContext.Provider value={api}>
+      <BaseToast.Provider limit={limit} toastManager={manager}>
+        {children}
+      </BaseToast.Provider>
+    </ToastApiContext.Provider>
+  );
 }

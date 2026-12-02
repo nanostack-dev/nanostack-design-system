@@ -8,11 +8,15 @@ Pass `onRowOpen` to open a row in a `Sheet` without leaving the list; keep the o
 
 <Example name="open-row" />
 
-With `selectable`, a bar above the table counts the selection and holds `bulkActions`. Selection survives sorting and paging; clear it after a bulk action runs.
+When a row is a page of its own (a run, a flow), pass `rowHref` instead of `onRowOpen`: the first cell becomes a real link through the provider's `linkComponent`, so middle-click, copy link and open in a new tab work, and a click elsewhere on the row follows it. Use `onRowOpen` only for a sheet or panel that has no URL. A first cell that already holds its own link or button is left alone, never nested.
+
+<Example name="link-rows" />
+
+With `selectable`, a bar above the table counts the selection and holds `bulkActions`. Selection survives sorting and paging, but ids that leave `data` (deleted, or filtered out) drop out of the count and the callbacks. Clear it after a bulk action runs.
 
 <Example name="selection" />
 
-Sorting is done on the rows you pass. When the server sorts and pages, set `sortMode="server"`, control `sort`, and fetch again in `onSortChange`.
+Sorting is done on the rows you pass. When the server sorts and pages, set `sortMode="server"`, control `sort`, mark the sortable columns with `sortable`, and fetch again in `onSortChange`. In client mode, missing values sort last in both directions and ties keep the order of `data`.
 
 ## Composition
 

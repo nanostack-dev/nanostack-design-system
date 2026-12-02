@@ -225,8 +225,25 @@ export function docPages() {
   return pages.sort((a, b) => a.section.localeCompare(b.section) || a.order - b.order);
 }
 
+/**
+ * Site links become relative Markdown links, so the copy in node_modules works offline:
+ * /patterns/forms#x -> ../patterns/forms.md#x from a page one folder deep.
+ */
+export function relativeLinks(markdown, depth = 1) {
+  const up = depth === 0 ? './' : '../'.repeat(depth);
+  return markdown.replace(
+    /\]\(\/([a-z0-9-]+(?:\/[a-z0-9-]+)*)(#[^)]*)?\)/g,
+    (match, path, hash = '') => {
+      if (path === 'components') return `](${up}llms.txt${hash})`;
+      return `](${up}${path}.md${hash})`;
+    },
+  );
+}
+
 export function docMarkdown(page) {
-  return `# ${page.title}\n\n> ${page.description}\n\n${mdxToMarkdown(page.source)}\n`;
+  return relativeLinks(
+    `# ${page.title}\n\n> ${page.description}\n\n${mdxToMarkdown(page.source)}\n`,
+  );
 }
 
 export async function llmsIndex({ base = '' } = {}) {

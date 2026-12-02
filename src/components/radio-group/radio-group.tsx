@@ -2,9 +2,9 @@ import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { useId, type ReactNode } from 'react';
 
-import type { NoStyleProps } from '../../lib/types';
+import type { ControlProps, NoStyleProps } from '../../lib/types';
 
-export interface RadioGroupProps extends NoStyleProps {
+export interface RadioGroupProps extends NoStyleProps, ControlProps<HTMLDivElement> {
   /** The selected value, when controlled. */
   value?: string;
   /** The selected value on first render, when uncontrolled. */
@@ -31,8 +31,6 @@ export interface RadioGroupProps extends NoStyleProps {
    * @default false
    */
   required?: boolean;
-  /** Field name for form submission. */
-  name?: string;
   /** Accessible name, when the group has no `Field` or `FieldGroup` label. */
   'aria-label'?: string;
   /** `Radio` elements. */
@@ -48,12 +46,13 @@ export function RadioGroup({
   variant = 'default',
   disabled,
   required,
-  name,
   'aria-label': ariaLabel,
   children,
+  ...control
 }: RadioGroupProps) {
   return (
     <BaseRadioGroup
+      {...control}
       className="ns-radio-group"
       data-orientation={orientation}
       data-variant={variant}
@@ -62,7 +61,6 @@ export function RadioGroup({
       onValueChange={onValueChange ? (next) => onValueChange(next as string) : undefined}
       disabled={disabled}
       required={required}
-      name={name}
       aria-label={ariaLabel}
     >
       {children}

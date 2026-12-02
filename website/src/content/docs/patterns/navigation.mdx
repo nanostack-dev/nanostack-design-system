@@ -16,10 +16,9 @@ The app has a left sidebar and a main area. The sidebar holds the workspace swit
 - The sidebar folds to an icon rail in the editor and on small screens. Rail items show a tooltip with the label.
 - Links render through the provider's `linkComponent`, so they work with your router.
 
-<Callout tone="info" title="App shell component">
-  Field does not ship an app shell or a sidebar yet. Build it with `Link`, `Menu`, `Tooltip` and the
-  `color.bg.subtle` token for the sidebar ground.
-</Callout>
+Build it with `AppShell`, `Sidebar`, `SidebarSection` and `SidebarItem`: the shell owns the skip link, the rail, the mobile drawer and the `main` landmark, so a product passes only its items.
+
+<Example component="app-shell" name="default" />
 
 ## Breadcrumbs
 

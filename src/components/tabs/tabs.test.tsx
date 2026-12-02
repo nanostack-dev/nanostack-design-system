@@ -28,7 +28,21 @@ test('moves between tabs with the arrow keys and shows the panel', async () => {
   expect(onValueChange).toHaveBeenCalledWith('runs');
 });
 
-test('link tabs render through the provider link component', async () => {
+test('tab mode has the tab roles and no navigation landmark', async () => {
+  const screen = await render(
+    <Tabs defaultValue="overview">
+      <TabList label="Flow sections">
+        <Tab value="overview">Overview</Tab>
+      </TabList>
+      <TabPanel value="overview">Overview panel</TabPanel>
+    </Tabs>,
+  );
+  await expect.element(screen.getByRole('tab', { name: 'Overview' })).toBeInTheDocument();
+  await expect.element(screen.getByRole('tabpanel')).toBeInTheDocument();
+  expect(screen.getByRole('navigation').elements()).toHaveLength(0);
+});
+
+test('link tabs are a nav of plain links with aria-current on the active one', async () => {
   const Link = vi.fn((props: { href: string }) => <a data-router="" {...props} />);
   const screen = await render(
     <DesignSystemProvider linkComponent={Link}>
@@ -44,10 +58,14 @@ test('link tabs render through the provider link component', async () => {
       </Tabs>
     </DesignSystemProvider>,
   );
+  await expect.element(screen.getByRole('navigation', { name: 'Flow sections' })).toBeVisible();
+  expect(screen.getByRole('tab').elements()).toHaveLength(0);
+  expect(screen.getByRole('tablist').elements()).toHaveLength(0);
+  const runs = screen.getByRole('link', { name: 'Runs' });
+  await expect.element(runs).toHaveAttribute('href', '/flows/1/runs');
+  await expect.element(runs).toHaveAttribute('data-router', '');
+  await expect.element(runs).toHaveAttribute('aria-current', 'page');
   await expect
-    .element(screen.getByRole('tab', { name: 'Runs' }))
-    .toHaveAttribute('href', '/flows/1/runs');
-  await expect
-    .element(screen.getByRole('tab', { name: 'Runs' }))
-    .toHaveAttribute('data-router', '');
+    .element(screen.getByRole('link', { name: 'Overview' }))
+    .not.toHaveAttribute('aria-current');
 });

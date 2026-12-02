@@ -1,4 +1,5 @@
 ---
+import BaseLink from '../../components/BaseLink.astro';
 import Docs from '../../layouts/Docs.astro';
 import Example from '../../components/Example.astro';
 import DoDont from '../../components/DoDont.astro';
@@ -18,5 +19,5 @@ const { Content, getHeadings } = page.module;
   <p class="eyebrow">{section?.title}</p>
   <h1 class="page-title">{page.title}</h1>
   <p class="lead">{page.description}</p>
-  <Content components={{ Example, DoDont, Callout, TokenTable }} />
+  <Content components={{ Example, DoDont, Callout, TokenTable, a: BaseLink }} />
 </Docs>

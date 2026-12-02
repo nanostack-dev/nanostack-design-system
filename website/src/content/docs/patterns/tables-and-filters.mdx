@@ -8,12 +8,11 @@ Tables are where most work happens. The runs table is the reference.
 
 ## Anatomy
 
-1. Header: title, description, the primary action and secondary actions such as Export CSV.
-2. Saved views, such as All runs, Needs attention, Scheduled and Manual, as a `SegmentedControl` or tabs, with a "Save view" action.
-3. The filters bar.
-4. A selection bar, when rows are selected.
-5. The table.
-6. Pagination or an end-of-list marker.
+1. `PageHeader`: title, description, the primary action and secondary actions such as Export CSV.
+2. Saved views, such as All runs, Needs attention, Scheduled and Manual, as a `SegmentedControl` or link `Tabs`, with a "Save view" action.
+3. `FilterBar`: search, filter buttons and the active-filter count with Clear.
+4. `DataTable`: sorting, selection with its own bulk-action bar, row opening, loading and empty states.
+5. `Pagination` or an end-of-list marker.
 
 ## Saved views
 
@@ -21,7 +20,7 @@ A saved view is a named set of filters, sort and columns. The first view is alwa
 
 ## Filters
 
-- Filters are buttons that open a `Popover` for choosing a value: Status, Flow, Trigger, Time range.
+- Filters are buttons inside `FilterBar`. A filter with one value from a short list opens a `Menu` with a `MenuRadioGroup`; a filter that needs search or several values opens a `Popover`: Status, Flow, Trigger, Time range.
 - A filter with a value shows it in the button: "Status: Failed, Slow".
 - The bar shows "Clear filters" once any is active.
 - Filters live in the URL, so a filtered list can be shared and the back button works.
@@ -31,7 +30,8 @@ A saved view is a named set of filters, sort and columns. The first view is alwa
 
 ## Rows
 
-- **Row click opens a side sheet** with the object's detail, so the list stays in place. The URL keeps the open row. A row also has a real link on its main cell for new-tab and keyboard use.
+- **Row click opens a side sheet** with the object's detail, so the list stays in place: `DataTable onRowOpen` with `activeRowId` marking the open row, and a `Sheet`. The URL keeps the open row. Give rows a real link (`rowHref`) when the detail is also a page, so new-tab and middle-click work.
+- Sort only columns people compare: give them `sortValue`, or `sortable` with `sortMode="server"` when the API sorts.
 - Show the identifier in mono beside the name (`run_8f3a1c`).
 - Status is a `Badge` with text, in its own column.
 - Right-align numbers and durations; use tabular figures.
@@ -40,7 +40,7 @@ A saved view is a named set of filters, sort and columns. The first view is alwa
 
 ## Selection and bulk actions
 
-A checkbox column appears on selection. When rows are selected, a bar replaces the filters: "2 selected", the actions (Run again, Export), and Clear selection. Bulk actions follow [destructive actions](/patterns/destructive-actions) rules. Say how many rows will change.
+Pass `selectable` and `bulkActions` to `DataTable`. When rows are selected, its bar appears above the table: "2 selected", the actions (Run again, Export), and Clear selection. The filters stay where they are. Bulk actions follow [destructive actions](/patterns/destructive-actions) rules. Say how many rows will change.
 
 ## Pagination or infinite scroll
 
@@ -48,14 +48,11 @@ Use `Pagination` with a count ("1 to 7 of 43") for data people compare or return
 
 ## Empty, loading and error states
 
-- **Loading:** show skeleton rows with the final row height, not a spinner over an empty table.
-- **First use:** an `EmptyState` that says what the table is for, with the action that fills it.
+- **Loading:** `DataTable loading` shows skeleton rows at the final row height, not a spinner over an empty table.
+- **First use:** `DataTable empty` with an `EmptyState` that says what the table is for, with the action that fills it.
 - **No results:** keep the filters bar visible, say that nothing matches, and offer "Clear filters".
 - **Error:** an inline `Alert` above the table with a Retry action, keeping the filters.
 
 See [empty states](/patterns/empty-states) and [loading and errors](/patterns/loading-and-errors).
 
-<Callout tone="info" title="Table component">
-  Field does not ship a data table yet. Build tables from the product's own markup using the
-  `size.row` token and the colour tokens until one is added.
-</Callout>
+<Example component="data-table" name="selection" />

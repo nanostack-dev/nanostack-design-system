@@ -147,8 +147,8 @@
     display: inline-grid;
     place-items: center;
     flex-shrink: 0;
-    inline-size: var(--ns-size-control-xs);
-    block-size: var(--ns-size-control-xs);
+    inline-size: var(--ns-size-control-sm);
+    block-size: var(--ns-size-control-sm);
     padding: 0;
     border: 0;
     border-radius: var(--ns-radius-sm);

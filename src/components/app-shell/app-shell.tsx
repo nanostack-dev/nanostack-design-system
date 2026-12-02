@@ -92,7 +92,7 @@ export function AppShell({
           {sidebar}
         </ShellContext.Provider>
         <div className="ns-app-shell-toggle">
-          <Tooltip content={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="right">
+          <Tooltip content={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="inline-end">
             <IconButton
               icon={<SidebarSimple />}
               label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
@@ -195,7 +195,7 @@ export function SidebarItem({ href, children, icon, active = false, count }: Sid
   return (
     <li>
       {collapsed ? (
-        <Tooltip content={children} side="right">
+        <Tooltip content={children} side="inline-end">
           {link}
         </Tooltip>
       ) : (

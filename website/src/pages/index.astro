@@ -3,6 +3,7 @@ import Docs from '../layouts/Docs.astro';
 import HomeShowcase from '../components/HomeShowcase.tsx';
 import { components } from '../lib/registry';
 import pkg from '@repo/package.json';
+import { url } from '../lib/url';
 
 const principles = [
   { title: 'Closed by design', text: 'Components take typed props only. No className, no style, no deep imports: a screen built with Field looks like Field.' },
@@ -11,10 +12,10 @@ const principles = [
   { title: 'Written for people and agents', text: 'The site and llms.txt come from the same source, and the package ships the docs that match its version.' },
 ];
 const sections = [
-  { href: '/get-started/installation', title: 'Get started', text: 'Install the package, wrap the app, add the ESLint plugin.' },
-  { href: '/foundations/color', title: 'Foundations', text: 'Colour, type, spacing, density, motion and voice.' },
-  { href: '/components', title: 'Components', text: `${components.length} components with live examples and props.` },
-  { href: '/patterns/page-templates', title: 'Patterns', text: 'Page templates, containers, forms, tables and destructive actions.' },
+  { href: url('/get-started/installation'), title: 'Get started', text: 'Install the package, wrap the app, add the ESLint plugin.' },
+  { href: url('/foundations/color'), title: 'Foundations', text: 'Colour, type, spacing, density, motion and voice.' },
+  { href: url('/components'), title: 'Components', text: `${components.length} components with live examples and props.` },
+  { href: url('/patterns/page-templates'), title: 'Patterns', text: 'Page templates, containers, forms, tables and destructive actions.' },
 ];
 ---
 <Docs title="Nanostack Field" description="Nanostack's design system: tokens, React components, patterns and docs for people and agents." wide>
@@ -27,8 +28,8 @@ const sections = [
         quiet surfaces, so the data stays in front.
       </p>
       <div class="home-actions">
-        <a class="home-button" data-primary href="/get-started/installation">Get started</a>
-        <a class="home-button" href="/components">Browse components</a>
+        <a class="home-button" data-primary href={url('/get-started/installation')}>Get started</a>
+        <a class="home-button" href={url('/components')}>Browse components</a>
       </div>
     </section>
 
@@ -64,7 +65,7 @@ const sections = [
       <div>
         <h2>For agents</h2>
         <p>
-          Every page has a Markdown twin. Point an agent at <a href="/llms.txt">/llms.txt</a>, or at the copy installed with the
+          Every page has a Markdown twin. Point an agent at <a href={url('/llms.txt')}>/llms.txt</a>, or at the copy installed with the
           package, so it reads the docs for the version the product uses.
         </p>
       </div>

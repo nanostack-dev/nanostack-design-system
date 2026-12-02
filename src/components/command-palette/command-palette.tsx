@@ -73,6 +73,29 @@ export interface CommandPaletteProps extends NoStyleProps {
   emptyMessage?: ReactNode;
 }
 
+function isMacPlatform() {
+  if (typeof navigator === 'undefined') return false;
+  const platform =
+    (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
+    navigator.platform ??
+    '';
+  return /mac|iphone|ipad|ipod/i.test(platform);
+}
+
+/** True while another modal layer (a dialog, a sheet, a confirmation) is open. */
+function anotherModalIsOpen() {
+  return (
+    document.querySelector(
+      [
+        '[role="dialog"][aria-modal="true"]',
+        'dialog[open]:modal',
+        '.ns-dialog[data-open]',
+        '.ns-sheet[data-modal][data-open]',
+      ].join(','),
+    ) !== null
+  );
+}
+
 function matches(item: CommandItem, query: string) {
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return true;
@@ -103,15 +126,21 @@ export function CommandPalette({
   };
 
   const toggle = useRef(() => setOpen(!open));
+  const openRef = useRef(open);
   useEffect(() => {
     toggle.current = () => setOpen(!open);
+    openRef.current = open;
   });
 
   useEffect(() => {
     if (!shortcut) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== 'k' || event.altKey || event.shiftKey) return;
-      if (!(event.metaKey || event.ctrlKey)) return;
+      if (event.defaultPrevented || event.isComposing) return;
+      if (event.code !== 'KeyK' || event.altKey || event.shiftKey) return;
+      const mac = isMacPlatform();
+      if (mac ? !event.metaKey || event.ctrlKey : !event.ctrlKey || event.metaKey) return;
+      // The palette itself is a modal dialog: only block opening over someone else's.
+      if (!openRef.current && anotherModalIsOpen()) return;
       event.preventDefault();
       toggle.current();
     };

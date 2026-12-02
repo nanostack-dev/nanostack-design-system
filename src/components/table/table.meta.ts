@@ -31,7 +31,8 @@ export default defineMeta({
   accessibility: [
     'Every table has a caption, visible or not, so screen readers can name it.',
     'Header cells have a scope; use scope="row" for the cell that names its row.',
-    'A selected row sets aria-selected as well as its background.',
+    'A highlighted row (selected) changes only its background; a plain table has no selection semantics, so carry the state in a checkbox or text in the row.',
+    'Identifiers and numbers stay on one line and the table scrolls sideways in its frame.',
   ],
   content: [
     'Column headers are short nouns in sentence case. Units go in the header ("Duration (ms)") or in every cell, not both.',

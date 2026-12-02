@@ -1,0 +1,10 @@
+---
+// Markdown links in content pages are written site-absolute (/patterns/forms); this adds
+// the base path the site is served under.
+import type { HTMLAttributes } from 'astro/types';
+import { url } from '../lib/url';
+
+type Props = HTMLAttributes<'a'>;
+const { href, ...rest } = Astro.props;
+---
+<a href={typeof href === 'string' ? url(href) : href} {...rest}><slot /></a>

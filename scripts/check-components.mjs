@@ -4,6 +4,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import {
+  createProgram,
+  moduleSpecifiers,
+  openProps,
+  portalsWithoutContainer,
+} from './checks/components.mjs';
+
 const root = new URL('../', import.meta.url).pathname;
 const dir = join(root, 'src/components');
 const CATEGORIES = [
@@ -22,6 +29,7 @@ const HEADINGS = ['Variants', 'States', 'Behaviour', 'Composition', 'Best practi
 const NEEDS_WORST_CASE = new Set(['forms', 'data-display', 'navigation', 'app-structure']);
 const EXAMPLE_IMPORTS = new Set(['@nanostackorg/design-system', '@phosphor-icons/react', 'react']);
 
+const program = createProgram(root);
 const slugs = readdirSync(dir, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
@@ -106,11 +114,11 @@ for (const slug of slugs) {
     fail(slug, `${meta.category} components need examples/worst-case.tsx`);
   for (const name of exampleFiles) {
     const source = read(`examples/${name}.tsx`);
-    for (const [, from] of source.matchAll(/from\s+'([^']+)'/g)) {
+    for (const from of moduleSpecifiers(source, `${slug}/examples/${name}.tsx`)) {
       if (!EXAMPLE_IMPORTS.has(from))
         fail(
           slug,
-          `examples/${name}.tsx imports "${from}"; examples import only ${[...EXAMPLE_IMPORTS].join(', ')}`,
+          `examples/${name}.tsx loads "${from}"; examples import only ${[...EXAMPLE_IMPORTS].join(', ')}`,
         );
     }
     if (!/export default function Example\(\)/.test(source))
@@ -155,8 +163,12 @@ for (const slug of slugs) {
       fail(slug, 'inline styles only for private custom properties (--_name)');
     if (/@base-ui\/react['"]/.test(tsx))
       fail(slug, "import Base UI parts by path: '@base-ui/react/dialog'");
-    if (slug !== 'box' && /className\?:\s*string/.test(tsx))
-      fail(slug, 'components do not accept className');
+    for (const problem of portalsWithoutContainer(tsx, `${slug}.tsx`))
+      fail(slug, `${problem}; portal into container={usePortalContainer()}`);
+    if (slug !== 'box') {
+      for (const problem of openProps(program, join(folder, 'index.ts'), meta.exports ?? []))
+        fail(slug, problem);
+    }
   }
   if (existsSync(join(folder, `${slug}.test.tsx`)) && !/\btest\(/.test(read(`${slug}.test.tsx`)))
     fail(slug, 'the test file has no test');

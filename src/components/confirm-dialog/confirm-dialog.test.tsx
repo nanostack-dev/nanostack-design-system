@@ -68,3 +68,50 @@ test('stays open while the action runs', async () => {
   await expect.element(screen.getByRole('alertdialog')).toBeVisible();
   finish();
 });
+
+test('keeps the dialog open and shows the error when the action rejects', async () => {
+  const onError = vi.fn();
+  const failure = new Error('Key is still used by 2 monitors');
+  const screen = await render(
+    <DesignSystemProvider>
+      <ConfirmDialog
+        open
+        title="Revoke key?"
+        description="Calls fail at once."
+        confirmLabel="Revoke key"
+        onConfirm={() => Promise.reject(failure)}
+        onError={onError}
+      />
+    </DesignSystemProvider>,
+  );
+  await screen.getByRole('button', { name: 'Revoke key' }).click();
+  await expect
+    .element(screen.getByRole('alert'))
+    .toHaveTextContent('Key is still used by 2 monitors');
+  expect(onError).toHaveBeenCalledWith(failure);
+  await expect.element(screen.getByRole('alertdialog')).toBeVisible();
+  await expect
+    .element(screen.getByRole('button', { name: 'Revoke key' }))
+    .not.toHaveAttribute('aria-busy', 'true');
+});
+
+test('awaits any thenable before closing', async () => {
+  let finish = () => {};
+  const thenable = { then: (resolve: () => void) => void (finish = resolve) };
+  const screen = await render(
+    <DesignSystemProvider>
+      <ConfirmDialog
+        trigger={<Button>Revoke</Button>}
+        title="Revoke key?"
+        description="Calls fail at once."
+        confirmLabel="Revoke key"
+        onConfirm={() => thenable as unknown as PromiseLike<void>}
+      />
+    </DesignSystemProvider>,
+  );
+  await screen.getByRole('button', { name: 'Revoke', exact: true }).click();
+  await screen.getByRole('button', { name: 'Revoke key' }).click();
+  await expect.element(screen.getByRole('alertdialog')).toBeVisible();
+  finish();
+  await expect.element(screen.getByRole('alertdialog')).not.toBeInTheDocument();
+});

@@ -12,6 +12,10 @@ Use `sm` in dense rows such as a list of monitors.
 
 A Switch saves as soon as it changes, so show the result in the screen (a paused badge, a toast) and handle a failed save by turning it back. If the setting is saved with a Save button, use a Checkbox.
 
+## Composition
+
+One rule for the accessible name: a switch is named by its own `label`, or, inside a `Field` and without a `label`, by the `Field` label. Give a switch its own `label` when it stands alone. Put it in a `Field` when you need that field's description or error, and then leave `label` off the switch so the `Field` label is the one visible, accessible label. Never give both: the own label wins as the name and the `Field` label becomes a second, unnamed caption.
+
 ## Best practices
 
 <DoDont

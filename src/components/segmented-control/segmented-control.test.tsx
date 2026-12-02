@@ -1,3 +1,4 @@
+import { createRef } from 'react';
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
@@ -89,4 +90,29 @@ test('icon-only items are named by their label and disabled items cannot be pres
   );
   await expect.element(screen.getByRole('button', { name: 'Board' })).toBeVisible();
   await expect.element(screen.getByRole('button', { name: 'Graph' })).toBeDisabled();
+});
+
+test('passes ref, id, onBlur and aria-describedby to the group', async () => {
+  const ref = createRef<HTMLDivElement>();
+  const onBlur = vi.fn();
+  const screen = await render(
+    <>
+      <SegmentedControl
+        ref={ref}
+        id="range"
+        label="Time range"
+        items={ranges}
+        aria-describedby="hint"
+        onBlur={onBlur}
+      />
+      <p id="hint">External hint.</p>
+    </>,
+  );
+  const group = screen.getByRole('group', { name: 'Time range' });
+  await expect.element(group).toHaveAttribute('id', 'range');
+  expect(ref.current).toBe(group.element());
+  await expect.element(group).toHaveAccessibleDescription('External hint.');
+  await userEvent.tab();
+  await userEvent.tab();
+  expect(onBlur).toHaveBeenCalled();
 });

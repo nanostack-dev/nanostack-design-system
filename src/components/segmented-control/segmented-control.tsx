@@ -2,7 +2,7 @@ import { Toggle as BaseToggle } from '@base-ui/react/toggle';
 import { ToggleGroup as BaseToggleGroup } from '@base-ui/react/toggle-group';
 import { useState, type ReactNode } from 'react';
 
-import type { NoStyleProps, Width } from '../../lib/types';
+import type { ControlProps, NoStyleProps, Width } from '../../lib/types';
 
 interface SegmentedControlItemBase {
   /** Identifies the item. Reported by `onValueChange`. */
@@ -33,7 +33,8 @@ export type SegmentedControlItem = SegmentedControlItemBase &
       }
   );
 
-export interface SegmentedControlProps extends NoStyleProps {
+export interface SegmentedControlProps
+  extends NoStyleProps, Omit<ControlProps<HTMLDivElement>, 'name'> {
   /** Names the group for screen readers: "View mode", "Time range". */
   label: string;
   /** The items, two to five, in order. */
@@ -71,11 +72,13 @@ export function SegmentedControl({
   size = 'md',
   width = 'auto',
   disabled,
+  ...control
 }: SegmentedControlProps) {
   const [inner, setInner] = useState(defaultValue ?? items[0]?.value);
   const current = value ?? inner;
   return (
     <BaseToggleGroup
+      {...control}
       className="ns-segmented-control"
       data-size={size}
       data-width={width}

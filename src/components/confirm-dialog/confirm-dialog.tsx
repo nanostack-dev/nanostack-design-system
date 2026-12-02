@@ -3,6 +3,7 @@ import { useId, useState, type ReactElement, type ReactNode } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
 import { usePortalContainer } from '../../provider/provider';
+import { Alert } from '../alert/alert';
 import { Button } from '../button/button';
 
 export interface ConfirmDialogProps extends NoStyleProps {
@@ -26,7 +27,12 @@ export interface ConfirmDialogProps extends NoStyleProps {
    * Runs the action. Return a promise to keep the dialog open with a busy button until it settles;
    * the dialog closes when it resolves and stays open when it rejects.
    */
-  onConfirm: () => void | Promise<void>;
+  onConfirm: () => void | PromiseLike<void>;
+  /**
+   * Called with the error when `onConfirm` throws or rejects. The dialog stays open and shows the
+   * error message; use this to report it to your logging.
+   */
+  onError?: (error: unknown) => void;
   /**
    * Asks people to type this text, usually the object's name, before the action is allowed.
    * Use it only when a lot is lost.
@@ -50,6 +56,7 @@ export function ConfirmDialog({
   cancelLabel = 'Cancel',
   tone = 'critical',
   onConfirm,
+  onError,
   confirmationText,
   trigger,
   children,
@@ -60,28 +67,35 @@ export function ConfirmDialog({
   const [openState, setOpenState] = useState(false);
   const [busy, setBusy] = useState(false);
   const [typed, setTyped] = useState('');
+  const [error, setError] = useState<string | null>(null);
   const inputId = useId();
   const open = openProp ?? openState;
 
   const setOpen = (next: boolean) => {
     if (busy && !next) return;
-    if (!next) setTyped('');
+    if (!next) {
+      setTyped('');
+      setError(null);
+    }
     setOpenState(next);
     onOpenChange?.(next);
   };
 
   const confirm = async () => {
+    setError(null);
+    setBusy(true);
     try {
-      const result = onConfirm();
-      if (result instanceof Promise) {
-        setBusy(true);
-        await result;
-      }
+      await onConfirm();
+    } catch (caught) {
       setBusy(false);
-      setOpen(false);
-    } catch {
-      setBusy(false);
+      setError(
+        caught instanceof Error && caught.message ? caught.message : 'The action did not complete.',
+      );
+      onError?.(caught);
+      return;
     }
+    setBusy(false);
+    setOpen(false);
   };
 
   const blocked = confirmationText !== undefined && typed !== confirmationText;
@@ -101,9 +115,10 @@ export function ConfirmDialog({
                 </AlertDialog.Description>
               </div>
             </div>
-            {children || confirmationText !== undefined ? (
+            {children || confirmationText !== undefined || error ? (
               <div className="ns-dialog-body">
                 {children}
+                {error ? <Alert tone="critical" live="assertive" title={error} /> : null}
                 {confirmationText !== undefined ? (
                   <div className="ns-confirm-dialog-type">
                     <label htmlFor={inputId} className="ns-field-label">

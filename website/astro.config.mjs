@@ -6,12 +6,18 @@ import { defineConfig } from 'astro/config';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 
+// GitHub Pages serves the site under the repository name.
+const base = '/nanostack-design-system';
+
 export default defineConfig({
-  site: 'https://design.nanostack.dev',
+  site: 'https://nanostack-dev.github.io',
+  base,
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [react(), mdx()],
-  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' } } },
+  markdown: {
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' } },
+  },
   vite: {
     resolve: {
       alias: {
