@@ -31,3 +31,15 @@ The tag must be `v` plus the exact package version, the commit must be on `origi
 ## Every CI check fails with `start engine: new client: context deadline exceeded`
 
 Seen on 2026-11-17: a fresh `registry.dagger.io/engine:v1.0.0-beta.27` container exits at once. CI pins engine `v1.0.0-beta.24` (`engineVersion` in `.dagger/modules/designsystem/dagger-module.toml` and the `setup-dagger` SHA in `.github/workflows/ci.yml`). Move forward only to an engine whose fresh start works: `docker run --rm --privileged registry.dagger.io/engine:<version>` must stay up.
+
+## `pnpm docs:api` takes minutes
+
+Seen on 2026-12-02: building the props JSON took over ten minutes, because `react-docgen-typescript` built a new TypeScript program for each component file. `scripts/docs/api.mjs` now parses every component in one `parse` call (about 20 seconds). Keep it that way when changing the script.
+
+## `dagger check` fails in a git worktree
+
+Seen on 2026-12-02: in a linked worktree with `extensions.worktreeConfig`, Dagger stops at `core.repositoryformatversion does not support extension: worktreeconfig` before running any check. Run the checks from the primary checkout, or run the underlying `pnpm` scripts directly; CI is unaffected.
+
+## The website works locally but its links 404 on GitHub Pages
+
+Pages serves the site under `/nanostack-design-system`. A hand-written root-absolute `href` in a page or component skips that base. Use `url()` from `website/src/lib/url.ts` in `.astro` and `.tsx` files; Markdown links in content pages go through `BaseLink` automatically. Check the built site with `grep -rho 'href="/[^"]*"' website/dist | grep -v '^href="/nanostack-design-system'`.

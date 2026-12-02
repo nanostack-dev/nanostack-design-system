@@ -12,7 +12,7 @@ A rebuild of the system as **Field** ([ADR 0005](docs/adr/0005-rebuild-as-field.
 - Docs are generated from each component's metadata, guidance, examples and TypeScript props. The website replaces Storybook. The package ships `llms/` for agents.
 - New `@nanostackorg/design-system/eslint` plugin: no style props on components, no internal classes, no deep imports.
 - `layers.css` fixes the cascade-layer order for products that also use Tailwind: import it before `tailwindcss`.
-- Contrast `system` follows the operating system's increased-contrast setting; forced-colours mode keeps every selected, checked and highlighted state visible.
+- Contrast `system` follows the operating system's increased-contrast setting; forced-colours mode keeps checked, selected and highlighted states visible with a system-colour fill or outline.
 - Removed: the glass material, the four palettes and the theme picker, Storybook, the shadcn upstream tracking, the 0.4 token names.
 
 Upgrade: follow [the 1.0 migration guide](docs/migration/1.0.md). Replace the Tailwind `@source` setup with `import '@nanostackorg/design-system/fonts.css'` and `import '@nanostackorg/design-system/styles.css'`, then migrate screen by screen.

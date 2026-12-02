@@ -34,7 +34,7 @@ export const SCALES = {
     hue: 70,
     chroma: 0.016,
     light: [0.62, 0.53, 0.49],
-    dark: [0.58, 0.66, 0.76],
+    dark: [0.58, 0.71, 0.76],
     flatChroma: true,
   },
   // Accent: actions, selection, focus and links.

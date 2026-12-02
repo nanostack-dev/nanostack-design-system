@@ -5,7 +5,7 @@
   "scripts": {
     "prepare:docs": "node scripts/prepare.mjs",
     "dev": "node scripts/prepare.mjs && astro dev",
-    "build": "node scripts/prepare.mjs && astro build && pagefind --site dist",
+    "build": "node scripts/prepare.mjs && astro build && pagefind --site dist && node scripts/postbuild.mjs",
     "preview": "astro preview"
   },
   "dependencies": {

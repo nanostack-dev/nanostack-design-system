@@ -8,11 +8,12 @@
     .ns-sidebar-item[aria-current='page'],
     .ns-tab[data-active],
     .ns-table-row[data-selected],
-    .ns-table-row[data-active] {
+    .ns-table-row[data-active],
+    .ns-tab-list[data-links] .ns-tab[aria-current='page'] {
       outline: 2px solid Highlight;
       outline-offset: -2px;
     }
-    .ns-switch,
+    .ns-switch-track,
     .ns-progress-track,
     .ns-skeleton,
     .ns-button[data-variant='solid'],
@@ -21,9 +22,15 @@
       outline: 1px solid CanvasText;
       outline-offset: -1px;
     }
-    .ns-switch[data-checked] .ns-switch-thumb,
+    /* Checked boxes, radios and switches keep their system-colour fill. */
+    .ns-checkbox-box[data-checked],
+    .ns-checkbox-box[data-indeterminate],
+    .ns-radio-button[data-checked] .ns-radio-indicator,
+    .ns-switch-track[data-checked] .ns-switch-thumb,
     .ns-progress-indicator {
+      forced-color-adjust: none;
       background: Highlight;
+      color: HighlightText;
     }
   }
 }

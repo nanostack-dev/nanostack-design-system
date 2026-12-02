@@ -193,7 +193,7 @@
     --ns-color-bg-backdrop: oklch(0 0 0 / 0.6);
     --ns-color-fg-default: oklch(0.95 0.013 70);
     --ns-color-fg-muted: oklch(0.76 0.016 70);
-    --ns-color-fg-subtle: oklch(0.66 0.015 70);
+    --ns-color-fg-subtle: oklch(0.71 0.015 70);
     --ns-color-fg-disabled: oklch(0.46 0.014 70);
     --ns-color-fg-inverse: oklch(0.175 0.01 70);
     --ns-color-fg-link: oklch(0.81 0.156 322);
@@ -267,7 +267,7 @@
       --ns-color-bg-backdrop: oklch(0 0 0 / 0.6);
       --ns-color-fg-default: oklch(0.95 0.013 70);
       --ns-color-fg-muted: oklch(0.76 0.016 70);
-      --ns-color-fg-subtle: oklch(0.66 0.015 70);
+      --ns-color-fg-subtle: oklch(0.71 0.015 70);
       --ns-color-fg-disabled: oklch(0.46 0.014 70);
       --ns-color-fg-inverse: oklch(0.175 0.01 70);
       --ns-color-fg-link: oklch(0.81 0.156 322);

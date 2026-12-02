@@ -6,12 +6,10 @@ export default function Example() {
       <Spinner size="sm" />
       <Spinner size="md" />
       <Spinner size="lg" />
-      <Text tone="muted">
-        <Inline gap={2} align="center">
-          <Spinner size="sm" label="" />
-          Refreshing monitors
-        </Inline>
-      </Text>
+      <Inline gap={2} align="center">
+        <Spinner size="sm" label="" />
+        <Text tone="muted">Refreshing monitors</Text>
+      </Inline>
     </Inline>
   );
 }
