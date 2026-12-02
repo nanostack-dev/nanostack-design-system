@@ -1,0 +1,30 @@
+---
+title: Icons
+description: Phosphor, regular weight, three sizes, always decorative next to a text label.
+order: 7
+---
+
+Icons are [Phosphor](https://phosphoricons.com) from `@phosphor-icons/react`. They support the label; they never replace it.
+
+## Rules
+
+- **Regular weight.** Use `bold` for a small icon that must hold up (a menu chevron) and `fill` for an active state (a play button, a selected star). Do not mix weights in one group.
+- **Three sizes**, from tokens: 14 px (`size.icon.sm`, in small controls and badges), 16 px (`size.icon.md`, the default) and 20 px (`size.icon.lg`, in empty states and large controls). Components size icons through CSS, so you pass the element and nothing else.
+- **Always `aria-hidden`**, and always beside a text label. The system sets this for icons passed to `icon`, `leading` and `trailing`.
+- **Icon-only buttons** use `IconButton` with a required `label`, which becomes the accessible name and the tooltip.
+- **Colour** comes from the text around the icon. Do not colour an icon on its own, except status icons, which use the status tone.
+
+<TokenTable prefix="size.icon" />
+
+```tsx
+import { Play, Trash } from '@phosphor-icons/react';
+
+<Button leading={<Play weight="fill" />}>Run flow</Button>
+<IconButton icon={<Trash />} label="Delete run" tone="critical" />
+```
+
+## Choosing an icon
+
+Pick the one metaphor per concept and keep it everywhere: a trash can always means delete, a plus always means create. Do not use an icon that needs a legend. If you cannot say what it means in one word, use text.
+
+Echopoint objects keep a stable icon, such as a flow, a monitor and an API key, so a person recognises them across the sidebar, the list and the page header.

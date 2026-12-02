@@ -1,17 +1,18 @@
-node_modules/
-dist/
-site/
-coverage/
-playwright-report/
-test-results/
-.ui-craft/
-worktrees/
-*.tgz
-storybook-static/
-debug-storybook.log
-*storybook.log
 
 # Developer-only Claude settings
+*.tgz
+*storybook.log
+.ui-craft/
+.vitest-attachments/
 /.claude/settings.local.json
 __screenshots__/
+coverage/
+debug-storybook.log
+dist/
 generated/
+node_modules/
+playwright-report/
+site/
+storybook-static/
+test-results/
+worktrees/

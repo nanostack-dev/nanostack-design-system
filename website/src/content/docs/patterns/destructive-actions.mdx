@@ -1,0 +1,56 @@
+---
+title: Destructive actions
+description: Undo first, confirm when it cannot be undone, and ask for the name only when a lot is lost.
+order: 6
+---
+
+The more a person can lose, the more friction we add, and the friction matches the loss. Prefer undo to asking.
+
+| Situation                          | Pattern                             | Example                                                      |
+| ---------------------------------- | ----------------------------------- | ------------------------------------------------------------ |
+| Reversible, low cost               | Do it, then a toast with Undo       | Archive a run, remove a filter from a saved view             |
+| Cannot be undone                   | Confirm dialog                      | Delete an API key                                            |
+| Cannot be undone and a lot is lost | Confirm dialog with type-to-confirm | Delete a flow with its runs and monitors, delete a workspace |
+
+## Undo first
+
+If the action can be reversed, do not ask. Do it, say what happened, and offer Undo for several seconds: "Monitor paused. Undo". Undo restores the exact previous state. Undo toasts need an announcement for screen readers, and must not time out while focused.
+
+## Confirm dialog
+
+Use `ConfirmDialog` when the action cannot be undone.
+
+- Title: the verb and the object, as a question: "Delete Checkout webhook?".
+- Description: what will be lost, with numbers: "This deletes the flow, its 1,284 runs and 2 monitors. You cannot undo this."
+- Confirm button: repeats the action in the critical tone: "Delete flow". Never "OK" or "Yes".
+- Cancel is the default focus. The dialog does not close on a click outside while a request is in flight.
+
+<Example component="confirm-dialog" name="default" />
+
+## Type to confirm
+
+Ask for the name only when a lot is lost: a flow with its history, a workspace, anything that deletes other objects with it. The person types the object's name, and the button stays disabled until it matches. The cost is the point. Do not use it for a single API key.
+
+<Example component="confirm-dialog" name="type-to-confirm" />
+
+## Wording
+
+<DoDont
+  do="Delete Checkout webhook? This deletes the flow, its 1,284 runs and 2 monitors. You cannot undo this."
+  dont="Are you sure you want to delete this item?"
+/>
+
+- Name the object. Say what goes with it.
+- Use the verb that matches the effect: Delete removes for good. Archive, Pause and Disable can be undone, so they get an undo toast.
+- Never use the critical tone on a button that does not destroy anything.
+- The destructive control itself is quiet (a menu item or ghost button) until the dialog, where the confirm button becomes critical solid.
+
+## Placement
+
+Keep destructive actions apart from the primary action. On a Settings page, put them in their own section at the end, titled "Delete flow" with a description of the consequence.
+
+## Async confirmation
+
+When the delete takes time, the confirm button shows a spinner and the dialog stays open until the server answers. If it fails, show the error in the dialog and keep it open.
+
+<Example component="confirm-dialog" name="async" />

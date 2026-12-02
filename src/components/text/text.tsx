@@ -2,14 +2,26 @@ import type { ElementType, ReactNode, Ref } from 'react';
 
 import type { DomProps, NoStyleProps } from '../../lib/types';
 
-export type TextTone = 'default' | 'muted' | 'subtle' | 'accent' | 'critical' | 'success' | 'warning' | 'info';
+export type TextTone =
+  'default' | 'muted' | 'subtle' | 'accent' | 'critical' | 'success' | 'warning' | 'info';
 
 export interface TextProps extends NoStyleProps, DomProps {
   /**
    * Element to render. Use `p` for paragraphs, `span` inside other text.
    * @default 'p'
    */
-  as?: 'p' | 'span' | 'div' | 'label' | 'strong' | 'em' | 'small' | 'dd' | 'dt' | 'figcaption' | 'time';
+  as?:
+    | 'p'
+    | 'span'
+    | 'div'
+    | 'label'
+    | 'strong'
+    | 'em'
+    | 'small'
+    | 'dd'
+    | 'dt'
+    | 'figcaption'
+    | 'time';
   /**
    * Font size: xs 12, sm 13, md 14, lg 16 px. Defaults to md, or to the size of the
    * surrounding Text when nested.

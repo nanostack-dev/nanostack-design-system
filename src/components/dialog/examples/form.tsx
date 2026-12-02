@@ -29,7 +29,10 @@ export default function Example() {
       }
     >
       <Stack gap={5}>
-        <Field label="Name" description="Shown in the audit log next to every call made with the key.">
+        <Field
+          label="Name"
+          description="Shown in the audit log next to every call made with the key."
+        >
           <Input required placeholder="ci-production" />
         </Field>
         <Field label="Expires after" optional>

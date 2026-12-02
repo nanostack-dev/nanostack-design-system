@@ -1,0 +1,28 @@
+## Variants
+
+<Example name="rich" />
+
+Add `description` to tell similar options apart, such as workspaces with the same name in different organizations.
+
+<Example name="async" />
+
+For lists that live on a server, turn `clientFilter` off, search in `onInputValueChange`, and pass the results as `items`. Keep the selected option in `items` while results load.
+
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+Typing filters the options by their label, ignoring case and accents. Choosing an option puts its label in the input. Typing again after a choice searches again, and leaving the field without choosing restores the selected label.
+
+## Best practices
+
+<DoDont
+  do="Use a Combobox once a list is long enough that people would scroll to find an item."
+  dont="Use a Combobox for four environments; a Select is faster."
+/>
+<DoDont
+  do="Write an empty message that names the thing: No workspaces match."
+  dont="Leave the generic No results."
+/>

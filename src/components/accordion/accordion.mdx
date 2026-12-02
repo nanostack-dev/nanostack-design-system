@@ -1,0 +1,26 @@
+## Behaviour
+
+By default opening an item closes the others, so only one panel is open. Set `multiple` when people compare sections.
+
+<Example name="multiple" />
+
+Control the open items with `value` and `onValueChange` when the page must open one itself, for instance to reveal the step that failed.
+
+<Example name="controlled" />
+
+## Composition
+
+Add a `description` to tell people what is inside before they open it. A disabled item stays visible with its title.
+
+<Example name="descriptions" />
+
+## Best practices
+
+<DoDont
+  do="Keep the important content outside the accordion and hide only the detail."
+  dont="Hide the main settings of a page behind items nobody opens."
+/>
+<DoDont
+  do="Use at most about eight items and name each by its content."
+  dont="Nest an accordion in an accordion."
+/>

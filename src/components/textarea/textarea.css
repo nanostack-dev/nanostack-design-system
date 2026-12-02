@@ -1,0 +1,31 @@
+@layer ns.components {
+  /* The box, its states and the native element come from .ns-control in styles/control.css. */
+  .ns-control.ns-textarea {
+    --_line: var(--ns-font-line-height-md);
+
+    align-items: stretch;
+    block-size: auto;
+    padding-block: var(--ns-space-2);
+
+    &[data-size='sm'] {
+      --_line: var(--ns-font-line-height-sm);
+    }
+    &[data-size='lg'] {
+      --_line: var(--ns-font-line-height-lg);
+    }
+    &[data-mono] {
+      font-family: var(--ns-font-family-mono);
+    }
+  }
+  .ns-textarea-input {
+    block-size: auto;
+    min-block-size: calc(var(--_rows, 3) * var(--_line));
+    max-block-size: calc(var(--_max-rows) * var(--_line));
+    line-height: var(--_line);
+    font-family: inherit;
+    field-sizing: content;
+    resize: vertical;
+    overflow-y: auto;
+    text-overflow: clip;
+  }
+}

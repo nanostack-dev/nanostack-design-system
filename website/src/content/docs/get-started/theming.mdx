@@ -1,0 +1,64 @@
+---
+title: Theming
+description: Choose a theme, contrast and density, and use tokens in product CSS.
+order: 2
+---
+
+Field has one visual language and no palette picker. Products choose three independent settings on the provider. Everything else is tokens.
+
+## Theme, contrast and density
+
+```tsx
+<DesignSystemProvider theme="system" contrast="standard" density="comfortable">
+  <App />
+</DesignSystemProvider>
+```
+
+| Setting    | Values                    | Default       | Attribute on `.ns-root` |
+| ---------- | ------------------------- | ------------- | ----------------------- |
+| `theme`    | `light`, `dark`, `system` | `light`       | `data-ns-theme`         |
+| `contrast` | `standard`, `more`        | `standard`    | `data-ns-contrast`      |
+| `density`  | `comfortable`, `compact`  | `comfortable` | `data-ns-density`       |
+
+- `system` follows the operating system's light or dark setting.
+- `more` is the higher-contrast theme. It darkens secondary text and strengthens borders in both light and dark. Offer it as a user setting.
+- `compact` lowers control and row heights. See [density](/foundations/density).
+
+The four themes (light, dark, light higher contrast, dark higher contrast) are all tested in CI: every example renders in each with axe, and every contrast pair is checked.
+
+Changing the provider props at run time is supported. Store the user's choice in your own settings; the system stores nothing.
+
+## Use tokens in product CSS
+
+Components read semantic tokens, and so should your CSS. Tokens are CSS custom properties named `--ns-*`, defined on `.ns-root`.
+
+```css
+.run-summary {
+  background: var(--ns-color-bg-surface);
+  border-radius: var(--ns-radius-lg);
+  box-shadow: var(--ns-shadow-sm);
+  padding: var(--ns-space-4);
+  color: var(--ns-color-fg-muted);
+}
+```
+
+Rules:
+
+- Use semantic tokens (`--ns-color-bg-surface`), never primitive scales (`--ns-color-stone-3`). Only semantic tokens change between themes.
+- Never write a raw colour, pixel size or shadow. A missing token is a [token proposal](/get-started/contributing), not a literal.
+- Never write a `dark:` variant or a media query for the theme. The tokens already switch.
+
+## Tailwind
+
+Products that use Tailwind v4 can import the generated theme, which maps tokens to utilities.
+
+```css
+@import 'tailwindcss';
+@import '@nanostackorg/design-system/tailwind.css';
+```
+
+This is for product layout and your own elements only. System components are never restyled with utilities: they do not accept `className`. Use `Box` for the rare surface that needs custom styling.
+
+## Read tokens in code
+
+`@nanostackorg/design-system/tokens.json` lists every token with its CSS variable, light and dark value, and description. The [token tables](/foundations/color) on these pages are generated from it.

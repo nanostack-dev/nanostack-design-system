@@ -1,6 +1,13 @@
 import { SlidersHorizontal } from '@phosphor-icons/react';
 
-import { Button, Menu, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuSeparator } from '@nanostackorg/design-system';
+import {
+  Button,
+  Menu,
+  MenuCheckboxItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+} from '@nanostackorg/design-system';
 
 export default function Example() {
   return (

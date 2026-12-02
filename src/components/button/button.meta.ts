@@ -5,7 +5,8 @@ export default defineMeta({
   slug: 'button',
   category: 'actions',
   status: 'beta',
-  description: 'Starts an action: saves, runs, creates, deletes. ButtonLink looks the same and navigates.',
+  description:
+    'Starts an action: saves, runs, creates, deletes. ButtonLink looks the same and navigates.',
   whenToUse: [
     'The person starts an action on this page: Save flow, Run flow, Invite member.',
     'Navigation that should look like an action, such as "Create monitor" leading to the create page: use ButtonLink.',
@@ -19,8 +20,18 @@ export default defineMeta({
   exports: ['Button', 'ButtonLink', 'IconButton'],
   examples: [
     { file: 'default', title: 'Default' },
-    { file: 'variants', title: 'Variants', description: 'One solid accent button per view; outline for the rest; ghost in toolbars and tables.' },
-    { file: 'tones', title: 'Tones', description: 'Critical for destructive actions. Neutral solid is for dark toolbars and inverse surfaces.' },
+    {
+      file: 'variants',
+      title: 'Variants',
+      description:
+        'One solid accent button per view; outline for the rest; ghost in toolbars and tables.',
+    },
+    {
+      file: 'tones',
+      title: 'Tones',
+      description:
+        'Critical for destructive actions. Neutral solid is for dark toolbars and inverse surfaces.',
+    },
     { file: 'sizes', title: 'Sizes' },
     { file: 'icons', title: 'With icons' },
     { file: 'states', title: 'Loading and disabled' },

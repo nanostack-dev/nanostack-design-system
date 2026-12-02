@@ -10,12 +10,21 @@ import { join } from 'node:path';
 import { contrast } from '../lib/oklch.mjs';
 import { cssVar, flatten, index, read, resolve, root } from './lib.mjs';
 
-const prim = index(read('tokens/primitives/color.tokens.json'), read('tokens/primitives/dimension.tokens.json'));
+const prim = index(
+  read('tokens/primitives/color.tokens.json'),
+  read('tokens/primitives/dimension.tokens.json'),
+);
 const themes = {
   light: [read('tokens/semantic/light.tokens.json')],
   dark: [read('tokens/semantic/dark.tokens.json')],
-  'light-contrast': [read('tokens/semantic/light.tokens.json'), read('tokens/semantic/light-contrast.tokens.json')],
-  'dark-contrast': [read('tokens/semantic/dark.tokens.json'), read('tokens/semantic/dark-contrast.tokens.json')],
+  'light-contrast': [
+    read('tokens/semantic/light.tokens.json'),
+    read('tokens/semantic/light-contrast.tokens.json'),
+  ],
+  'dark-contrast': [
+    read('tokens/semantic/dark.tokens.json'),
+    read('tokens/semantic/dark-contrast.tokens.json'),
+  ],
 };
 const { pairs } = read('tokens/contrast.json');
 let failures = 0;
@@ -41,7 +50,9 @@ const RAW_OK = new Set(['color.bg.backdrop', 'color.border.card']);
 for (const file of ['light', 'dark', 'light-contrast', 'dark-contrast']) {
   for (const t of flatten(read(`tokens/semantic/${file}.tokens.json`))) {
     if (t.type === 'color' && typeof t.value !== 'string' && !RAW_OK.has(t.path.join('.'))) {
-      console.error(`raw colour in tokens/semantic/${file}.tokens.json: ${t.path.join('.')} must alias a primitive`);
+      console.error(
+        `raw colour in tokens/semantic/${file}.tokens.json: ${t.path.join('.')} must alias a primitive`,
+      );
       failures++;
     }
   }
@@ -49,7 +60,9 @@ for (const file of ['light', 'dark', 'light-contrast', 'dark-contrast']) {
 
 const names = [
   ...flatten(read('tokens/primitives/dimension.tokens.json')),
-  ...['base', 'light', 'comfortable'].flatMap((f) => flatten(read(`tokens/semantic/${f}.tokens.json`))),
+  ...['base', 'light', 'comfortable'].flatMap((f) =>
+    flatten(read(`tokens/semantic/${f}.tokens.json`)),
+  ),
 ]
   .map((t) => cssVar(t.path))
   .sort();
@@ -62,8 +75,12 @@ if (process.argv.includes('--update')) {
   const locked = readFileSync(lockFile, 'utf8').trim().split('\n');
   const removed = locked.filter((n) => !names.includes(n));
   const added = names.filter((n) => !locked.includes(n));
-  for (const n of removed) console.error(`removed token ${n}: a breaking change. Deprecate it first (docs/technical/versioning.md).`);
-  for (const n of added) console.error(`new token ${n}: run pnpm check:tokens --update and document it.`);
+  for (const n of removed)
+    console.error(
+      `removed token ${n}: a breaking change. Deprecate it first (docs/technical/versioning.md).`,
+    );
+  for (const n of added)
+    console.error(`new token ${n}: run pnpm check:tokens --update and document it.`);
   failures += removed.length + added.length;
 }
 
@@ -71,4 +88,6 @@ if (failures) {
   console.error(`${failures} token problem(s)`);
   process.exit(1);
 }
-console.log(`tokens ok: ${pairs.length} contrast pairs in ${Object.keys(themes).length} themes, ${names.length} public names`);
+console.log(
+  `tokens ok: ${pairs.length} contrast pairs in ${Object.keys(themes).length} themes, ${names.length} public names`,
+);

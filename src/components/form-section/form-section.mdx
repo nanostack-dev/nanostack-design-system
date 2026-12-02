@@ -1,0 +1,28 @@
+## Variants
+
+A create page stacks sections and ends with one `FormActions` bar. Nothing saves until the primary button is pressed.
+
+<Example name="create-page" />
+
+An existing object is edited in its Settings tab. The tab reuses the create form split into sections, and each section saves on its own through its `footer`, so one change never forces people to save unrelated fields.
+
+<Example name="settings" />
+
+## Behaviour
+
+Above 768 px the title and explanation take the first third and the fields the rest, up to the form width of 640 px. Below 768 px the section becomes one column. The breakpoint follows the width of the section, not the window, so it also works in a narrow panel.
+
+## Best practices
+
+<DoDont
+  do="Create things on a page of their own URL, in sections, with Cancel and the primary button in FormActions."
+  dont="Put a long create form in a dialog or a sheet."
+/>
+<DoDont
+  do="Give each Settings section its own Save button."
+  dont="Add one Save button at the bottom of a settings page that covers every section."
+/>
+<DoDont
+  do="Keep fields within 640 px, even on a wide screen."
+  dont="Stretch inputs across the whole page."
+/>

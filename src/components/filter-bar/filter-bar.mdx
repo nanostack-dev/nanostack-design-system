@@ -1,0 +1,14 @@
+## Composition
+
+Put the search first, then filters in the order people use them, then view options at the end. Each filter is a `Button` that opens a `Popover` or a `Menu`; its label shows the current value. Keep the filters in the URL so a filtered list can be shared.
+
+## Best practices
+
+<DoDont
+  do="Show the value in the filter button: Status: Failed."
+  dont="Show a filter count badge and hide what is filtered."
+/>
+<DoDont
+  do="Apply filters at once and keep the table in place."
+  dont="Put an Apply button on the bar."
+/>

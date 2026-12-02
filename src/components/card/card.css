@@ -1,0 +1,132 @@
+@layer ns.components {
+  .ns-card {
+    --_pad: var(--ns-space-5);
+    --_edge: var(--ns-space-5);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border: 1px solid var(--ns-color-border-card);
+    border-radius: var(--ns-radius-lg);
+    background: var(--ns-color-bg-surface);
+    box-shadow: var(--ns-shadow-sm);
+    color: var(--ns-color-fg-default);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+
+    &[data-padding='none'] {
+      --_pad: 0;
+      --_edge: var(--ns-space-4);
+    }
+    &[data-padding='sm'] {
+      --_pad: var(--ns-space-3);
+      --_edge: var(--ns-space-3);
+    }
+    &[data-padding='lg'] {
+      --_pad: var(--ns-space-8);
+      --_edge: var(--ns-space-8);
+    }
+
+    /* The lifted shadow fades in on its own layer, so only opacity and transform animate. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * 1px);
+      border-radius: inherit;
+      box-shadow: var(--ns-shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--ns-duration-base) var(--ns-easing-out);
+    }
+
+    &[data-interactive] {
+      transition: transform var(--ns-duration-base) var(--ns-easing-out);
+    }
+    @media (hover: hover) {
+      &[data-interactive]:hover {
+        transform: translateY(calc(-1 * 1px));
+      }
+      &[data-interactive]:hover::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  .ns-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ns-space-3);
+    padding: var(--_edge) var(--_edge) 0;
+  }
+  .ns-card[data-padding='none'] .ns-card-header {
+    padding-block-end: var(--_edge);
+    border-block-end: 1px solid var(--ns-color-border-subtle);
+  }
+  .ns-card-heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--ns-space-0-5);
+    min-inline-size: 0;
+  }
+  .ns-card-description {
+    margin: 0;
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+  .ns-card-actions {
+    position: relative;
+    z-index: var(--ns-z-base);
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--ns-space-2);
+  }
+  .ns-card-body {
+    min-inline-size: 0;
+    padding: var(--_pad);
+    overflow-wrap: anywhere;
+  }
+  .ns-card-header + .ns-card-body {
+    padding-block-start: var(--ns-space-4);
+  }
+  .ns-card[data-padding='none'] .ns-card-header + .ns-card-body {
+    padding-block-start: 0;
+  }
+  .ns-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ns-space-2);
+    padding: var(--ns-space-3) var(--_edge);
+    border-block-start: 1px solid var(--ns-color-border-subtle);
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+  }
+
+  .ns-card-link {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    /* One link, stretched over the whole card; the ring is drawn on the card's edge. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(-1 * 1px);
+      border-radius: inherit;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+    &:focus-visible::after {
+      outline: var(--ns-focus-width) solid var(--ns-color-border-focus);
+      outline-offset: var(--ns-focus-offset);
+      border-radius: var(--ns-radius-lg);
+    }
+  }
+}

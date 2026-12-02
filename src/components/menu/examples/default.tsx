@@ -4,7 +4,12 @@ import { IconButton, Menu, MenuItem, MenuSeparator } from '@nanostackorg/design-
 
 export default function Example() {
   return (
-    <Menu trigger={<IconButton icon={<DotsThree weight="bold" />} label="Flow actions" variant="outline" />} align="end">
+    <Menu
+      trigger={
+        <IconButton icon={<DotsThree weight="bold" />} label="Flow actions" variant="outline" />
+      }
+      align="end"
+    >
       <MenuItem icon={<PencilSimple />} hint="R">
         Rename
       </MenuItem>

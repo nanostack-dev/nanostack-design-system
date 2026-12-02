@@ -1,0 +1,72 @@
+---
+title: Content and voice
+description: Plain, specific, sentence-case writing for buttons, messages, numbers and Nanostack's own words.
+order: 9
+---
+
+The voice is calm, direct and precise. We talk to a capable developer who is busy. We say what happened and what to do next.
+
+## Principles
+
+- **Sentence case.** Capitalise the first word and proper names: "Create API key", "Checkout webhook".
+- **Short.** Cut every word that does not change the meaning. Prefer one sentence.
+- **Specific.** Name the object and the number: "Delete Checkout webhook?" not "Delete this item?".
+- **Active.** "Stripe never sent the webhook", not "The webhook was not received".
+- **No filler.** No "please", "simply", "just", "oops", exclamation marks or emoji.
+
+## Buttons
+
+Start with a verb and name the object: "Create monitor", "Run flow", "Save view". A button says what happens, so avoid "OK", "Yes" and "Submit". In a dialog, the confirm button repeats the action ("Delete flow"), and the dismiss button is "Cancel".
+
+<DoDont do="Create API key" dont="Submit" />
+
+## Errors
+
+An error says what went wrong and how to fix it, near the cause. Never blame the person, never show a raw code alone.
+
+<DoDont
+  do="The Slack channel was not found. Choose a channel the Echopoint app has joined."
+  dont="Error 404: invalid input."
+/>
+
+For a failed request that the person cannot fix, say what is happening and what they can do next: "We could not load runs. Try again, or check the status page."
+
+## Empty states
+
+Say what the area is for and give the first action: "No monitors yet. A monitor runs a flow on a schedule and alerts you when it fails." Button: "Create monitor".
+
+## Numbers, dates and time
+
+- Use thousands separators: 1,284 runs. Use digits for numbers, even below ten.
+- Durations: `212 ms`, `1.84 s`, `2 min 10 s`. Keep a space before the unit.
+- Relative time for recent events ("4 min ago"), absolute with the time zone for anything older or exact (`14:07:12`, Feb 28). Show the exact value in a tooltip.
+- Use a 24-hour clock, and show the time zone when it matters.
+- Percentages have no space: `99.9%`.
+- Show `Never` or an em dash for an absent value, not `null` or blank.
+- Identifiers and paths go in Geist Mono: `run_8f3a1c`, `/v1/payment_intents`.
+
+## Words to use and avoid
+
+| Use               | Avoid                                                           |
+| ----------------- | --------------------------------------------------------------- |
+| Delete            | Remove, trash, destroy (unless it detaches rather than deletes) |
+| Create            | Add new, make                                                   |
+| Sign in, sign out | Log in, log out                                                 |
+| Workspace         | Project, team, account                                          |
+| Failed            | Errored, broken                                                 |
+| Cancel            | Dismiss, never mind                                             |
+| Save              | Apply, commit                                                   |
+
+## Nanostack vocabulary
+
+Use each product's own terms exactly and consistently. In Echopoint:
+
+- **Flow:** a sequence of steps that calls an API and asserts the result.
+- **Run:** one execution of a flow, with a result and a duration.
+- **Monitor:** a flow that runs on a schedule and alerts on failure.
+- **Webhook:** an incoming request a flow waits for.
+- **API key:** a credential for the CLI, the GitHub Action and scripts.
+- **Workspace:** the space that holds flows, monitors, variables and keys.
+- **Runner:** the process that executes runs.
+
+The canonical vocabulary lives in each product's `CONTEXT.md`. Do not invent synonyms in the interface.

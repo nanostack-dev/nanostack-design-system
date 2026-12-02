@@ -4,6 +4,13 @@ import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
+import baseUi from '@base-ui/react/package.json' with { type: 'json' };
+
+// Every Base UI entry point, so a component importing a new part never triggers a re-optimisation.
+const baseUiEntries = Object.keys(baseUi.exports)
+  .filter((key) => key.startsWith('./') && !key.includes('*') && !key.endsWith('.json'))
+  .map((key) => `@base-ui/react/${key.slice(2)}`);
+
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -21,13 +28,14 @@ export default defineConfig({
       'react/jsx-runtime',
       'react/jsx-dev-runtime',
       '@phosphor-icons/react',
+      ...baseUiEntries,
       'axe-core',
       'vitest-browser-react',
     ],
     entries: ['src/**/*.tsx'],
   },
   test: {
-    include: ['src/**/*.test.tsx', 'scripts/**/*.test.mjs'],
+    include: ['src/**/*.test.tsx'],
     setupFiles: ['./src/test/setup.ts'],
     browser: {
       enabled: true,

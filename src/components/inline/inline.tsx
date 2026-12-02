@@ -34,7 +34,15 @@ export interface InlineProps extends NoStyleProps, DomProps {
 }
 
 /** Places children in a row with even gaps, wrapping when needed. */
-export function Inline({ gap = 2, align = 'center', justify = 'start', wrap = true, as: Element = 'div', children, ...rest }: InlineProps) {
+export function Inline({
+  gap = 2,
+  align = 'center',
+  justify = 'start',
+  wrap = true,
+  as: Element = 'div',
+  children,
+  ...rest
+}: InlineProps) {
   return (
     <Element
       {...rest}

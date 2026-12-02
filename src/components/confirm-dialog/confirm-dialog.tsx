@@ -96,7 +96,9 @@ export function ConfirmDialog({
             <div className="ns-dialog-header">
               <div className="ns-dialog-heading">
                 <AlertDialog.Title className="ns-dialog-title">{title}</AlertDialog.Title>
-                <AlertDialog.Description className="ns-dialog-description">{description}</AlertDialog.Description>
+                <AlertDialog.Description className="ns-dialog-description">
+                  {description}
+                </AlertDialog.Description>
               </div>
             </div>
             {children || confirmationText !== undefined ? (
@@ -105,7 +107,8 @@ export function ConfirmDialog({
                 {confirmationText !== undefined ? (
                   <div className="ns-confirm-dialog-type">
                     <label htmlFor={inputId} className="ns-field-label">
-                      Type <strong className="ns-confirm-dialog-text">{confirmationText}</strong> to confirm
+                      Type <strong className="ns-confirm-dialog-text">{confirmationText}</strong> to
+                      confirm
                     </label>
                     <span className="ns-control" data-size="md" data-width="fill">
                       <input
@@ -123,7 +126,13 @@ export function ConfirmDialog({
             ) : null}
             <div className="ns-dialog-footer">
               <AlertDialog.Close render={<Button disabled={busy}>{cancelLabel}</Button>} />
-              <Button variant="solid" tone={tone} loading={busy} disabled={blocked} onClick={confirm}>
+              <Button
+                variant="solid"
+                tone={tone}
+                loading={busy}
+                disabled={blocked}
+                onClick={confirm}
+              >
                 {confirmLabel}
               </Button>
             </div>

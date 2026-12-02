@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.0-beta.0
+
+A rebuild of the system as **Field** ([ADR 0005](docs/adr/0005-rebuild-as-field.md)). Every component, token and class name changed.
+
+- New visual language: warm stone neutrals, a plum accent, soft shadows, Instrument Sans and Geist Mono. Light and dark themes with higher-contrast variants (`data-ns-contrast="more"`), comfortable and compact density.
+- Tokens are W3C DTCG JSON in `tokens/`, with generated OKLCH scales, contrast pairs checked in four themes and a names lock. CSS variables are `--ns-*`.
+- Components are built on Base UI and styled by plain CSS in cascade layers. The package ships one compiled `styles.css`; products need no Tailwind. `tailwind.css` is an optional theme for product code.
+- 50 components, among them `DataTable`, `Sheet`, `ConfirmDialog`, `AppShell`, `PageHeader`, `FormSection`, `FilterBar` and `useToast`.
+- The closed API stays. Tone `brand` is now `accent`; sizes are `sm`, `md`, `lg`; spacing props take token scale keys (`1` = 4 px, `4` = 16 px).
+- Docs are generated from each component's metadata, guidance, examples and TypeScript props. The website replaces Storybook. The package ships `llms/` for agents.
+- New `@nanostackorg/design-system/eslint` plugin: no style props on components, no internal classes, no deep imports.
+- Removed: the glass material, the four palettes and the theme picker, Storybook, the shadcn upstream tracking, the 0.4 token names.
+
+Upgrade: follow [the 1.0 migration guide](docs/migration/1.0.md). Replace the Tailwind `@source` setup with `import '@nanostackorg/design-system/fonts.css'` and `import '@nanostackorg/design-system/styles.css'`, then migrate screen by screen.
+
 ## 0.4.2
 
 - A level 1 `PageHeaderTitle` is `text-3xl` (1.875rem), one step above a level 1 `Heading`. A level 2 title does not change.

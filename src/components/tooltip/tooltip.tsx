@@ -26,7 +26,12 @@ export function Tooltip({ content, children, shortcut, side = 'top' }: TooltipPr
     <BaseTooltip.Root>
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal container={container}>
-        <BaseTooltip.Positioner className="ns-tooltip-positioner" side={side} sideOffset={6} collisionPadding={8}>
+        <BaseTooltip.Positioner
+          className="ns-tooltip-positioner"
+          side={side}
+          sideOffset={6}
+          collisionPadding={8}
+        >
           <BaseTooltip.Popup className="ns-tooltip">
             {content}
             {shortcut ? <span className="ns-tooltip-shortcut">{shortcut}</span> : null}

@@ -88,7 +88,13 @@ export function Tab({ value, children, icon, count, href, disabled }: TabProps) 
   );
   if (href) {
     return (
-      <BaseTabs.Tab className="ns-tab ns-focus-ring" value={value} disabled={disabled} nativeButton={false} render={<Link href={href} />}>
+      <BaseTabs.Tab
+        className="ns-tab ns-focus-ring"
+        value={value}
+        disabled={disabled}
+        nativeButton={false}
+        render={<Link href={href} />}
+      >
         {content}
       </BaseTabs.Tab>
     );

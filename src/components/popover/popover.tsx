@@ -36,15 +36,35 @@ export interface PopoverProps extends NoStyleProps {
 }
 
 /** A floating panel anchored to a trigger, for choosing or editing a value in place. */
-export function Popover({ trigger, title, children, size = 'md', side = 'bottom', align = 'start', open, onOpenChange }: PopoverProps) {
+export function Popover({
+  trigger,
+  title,
+  children,
+  size = 'md',
+  side = 'bottom',
+  align = 'start',
+  open,
+  onOpenChange,
+}: PopoverProps) {
   const container = usePortalContainer();
   return (
-    <BasePopover.Root open={open} onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}>
+    <BasePopover.Root
+      open={open}
+      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
+    >
       <BasePopover.Trigger render={trigger} />
       <BasePopover.Portal container={container}>
-        <BasePopover.Positioner className="ns-popup-positioner" side={side} align={align} sideOffset={6} collisionPadding={8}>
+        <BasePopover.Positioner
+          className="ns-popup-positioner"
+          side={side}
+          align={align}
+          sideOffset={6}
+          collisionPadding={8}
+        >
           <BasePopover.Popup className="ns-popup ns-popover" data-size={size}>
-            {title ? <BasePopover.Title className="ns-popover-title">{title}</BasePopover.Title> : null}
+            {title ? (
+              <BasePopover.Title className="ns-popover-title">{title}</BasePopover.Title>
+            ) : null}
             {children}
           </BasePopover.Popup>
         </BasePopover.Positioner>

@@ -1,44 +1,29 @@
 # Motion
 
-The design system owns component motion. Products own navigation, first-run sequences and animations that explain product meaning. Components use CSS transitions and Base UI's starting/ending states so a reversal can retarget the current state.
+The design system owns component motion; products own navigation transitions and animations that explain product meaning. Components animate `transform` and `opacity` with CSS transitions on Base UI's `data-starting-style` and `data-ending-style`, so an interrupted animation retargets from where it is.
 
-## Timing and frequency
+## Tokens
 
-| Use                                           | Token                       | Default | Allowed range |
-| --------------------------------------------- | --------------------------- | ------- | ------------- |
-| Control feedback                              | `--motion-duration-micro`   | 120 ms  | 100–150 ms    |
-| Tooltip, dropdown, popover, disclosure, toast | `--motion-duration-ui`      | 180 ms  | 150–250 ms    |
-| Dialog, sheet, drawer                         | `--motion-duration-modal`   | 240 ms  | 200–300 ms    |
-| Product page transition                       | `--motion-duration-page`    | 350 ms  | 300–400 ms    |
-| Reduced motion                                | `--motion-duration-reduced` | 120 ms  | Opacity only  |
+| Token                                                                       | Value                             | Use                                          |
+| --------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------- |
+| `--ns-duration-instant`                                                     | 0 ms                              | Changes driven by the keyboard               |
+| `--ns-duration-fast`                                                        | 120 ms                            | Hover, press, small popovers, tooltips       |
+| `--ns-duration-base`                                                        | 180 ms                            | Menus, selects, tabs indicator, sidebar fold |
+| `--ns-duration-slow`                                                        | 260 ms                            | Dialogs, sheets, the backdrop                |
+| `--ns-duration-slower`                                                      | 400 ms                            | Toasts entering and stacking                 |
+| `--ns-duration-spin`, `--ns-duration-spin-reduced`, `--ns-duration-shimmer` | 700, 1600, 1600 ms                | Loops: spinner, skeleton                     |
+| `--ns-easing-out`                                                           | `cubic-bezier(0.23, 1, 0.32, 1)`  | Entering and responding; the default         |
+| `--ns-easing-in-out`                                                        | `cubic-bezier(0.77, 0, 0.175, 1)` | Moving something already on screen           |
+| `--ns-easing-drawer`                                                        | `cubic-bezier(0.32, 0.72, 0, 1)`  | Sheets and the mobile navigation drawer      |
 
-Routine UI stays below 300 ms. Entrances use `--ease-out`; drawers use `--ease-drawer`. Disclosures use the measured panel height and `--ease-in-out`, a deliberate layout exception. Reduced motion changes the height immediately and fades opacity only. Drawer dragging stays under Base UI's direct pointer control; settling takes at most the modal budget.
+## Rules
 
-At 100+ encounters per day, omit motion. Response tabs, command palettes and their backdrops, live progress and sidebar layout already update immediately. Occasional tasks use standard motion. Reserve extra delight for rare, first-time experiences owned by the product. Never animate keyboard-initiated actions, including modified shortcuts.
+- Popovers, menus and tooltips scale from `var(--transform-origin)` (from 0.96, never from 0) and fade.
+- Dialogs scale from the centre; sheets and drawers slide from their edge.
+- Buttons press to `scale(0.98)`.
+- Hover effects are wrapped in `@media (hover: hover)`.
+- Nothing animates layout properties, except the accordion panel height, which Base UI measures.
 
-## Provider policy
+## Reduced motion
 
-```tsx
-<DesignSystemProvider linkComponent={RouterLink}>
-  <App />
-</DesignSystemProvider>
-
-// An editor's repeated controls and pickers:
-<DesignSystemProvider motion="none">
-  <Editor />
-</DesignSystemProvider>
-```
-
-`motion="auto"` is the default and follows `prefers-reduced-motion`. `motion="reduced"` removes animated travel and scale, keeping a 120 ms opacity cue. `motion="none"` makes changes immediate. An omitted preference inherits the nearest provider; an explicit nested preference affects only that subtree, including its React portals. `auto` cannot override a device's reduced-motion preference. No wrapper element or product CSS is needed.
-
-Input observers are shared per document, registered in capture phase before component handlers, reference counted and removed when their last component/provider unmounts. Portals use the same document's keyboard/pointer policy. A keydown makes UI changes immediate; the next pointerdown restores the selected motion budget. Standalone library triggers/controls also register the observer. The private `data-ns-*` attributes are implementation details.
-
-Reduced motion retains final geometry, including dialog centering and a switch's checked position, while removing interpolation of position, scale, size and shadow. Loading feedback remains visible and named; continuous decorative spinning and pulsing stop. Tooltip groups use Base UI's instant state to skip repeated entrances.
-
-Do not delay removal of sensitive inputs with an exit animation. Products that conditionally replace credentials or forms should remove the outgoing interactive content immediately. Do not add stagger to everyday work or animate incoming live data.
-
-## Examples and verification
-
-The [Foundations/Motion stories](https://nanostack-dev.github.io/nanostack-design-system/?path=/docs/foundations-motion--docs) demonstrate pointer surfaces, keyboard/pointer switching, reduced motion, frequent use, rapid reversal, live controls, toast feedback, nested providers, immediate sidebar navigation and hostile long content. Play tests run in both themes with the catalog. The responsive motion command exercises the built Storybook in mobile, tablet and desktop Chromium, in both themes and with normal and reduced device motion.
-
-Run `pnpm build-storybook && pnpm test:motion`. Add `-- --review` to the motion command for local screenshots and native-size videos under ignored `.ui-craft/motion-review/`. It uses an owned ephemeral HTTP port and closes the server and browser on completion. See [testing](../development/testing.md).
+`base.css` sets every `--ns-duration-*` used for transitions to 0 ms under `prefers-reduced-motion: reduce`, once, so components need no media query of their own. Loops keep running slower (`--ns-duration-spin-reduced`) so loading stays visible.

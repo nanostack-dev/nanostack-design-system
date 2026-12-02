@@ -1,0 +1,26 @@
+## Variants
+
+The tone is the state of the task: `accent` while it runs, `success` when it ends well, `warning` or `critical` when it stalls or fails. `neutral` suits a bar that is not the focus of the page.
+
+<Example name="tones" />
+
+## Behaviour
+
+Pass `value={null}` when the total is unknown. The bar moves continuously and announces no number. Switch to a real value as soon as you know it.
+
+<Example name="indeterminate" />
+
+Show the unit people care about with `valueLabel`. Screen readers read the same text.
+
+<Example name="value-label" />
+
+## Best practices
+
+<DoDont
+  do="Keep the label visible and say which task is running."
+  dont="Show an unlabelled bar and rely on the surrounding layout."
+/>
+<DoDont
+  do="Update the bar at least every few seconds."
+  dont="Leave a bar at 99% with no message."
+/>

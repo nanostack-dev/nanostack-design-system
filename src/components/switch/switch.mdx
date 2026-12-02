@@ -1,0 +1,24 @@
+## Variants
+
+<Example name="sizes" />
+
+Use `sm` in dense rows such as a list of monitors.
+
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+A Switch saves as soon as it changes, so show the result in the screen (a paused badge, a toast) and handle a failed save by turning it back. If the setting is saved with a Save button, use a Checkbox.
+
+## Best practices
+
+<DoDont
+  do="Label the setting by what it does: Send alerts."
+  dont="Label it with its state: Alerts on."
+/>
+<DoDont
+  do="Use a Switch for one setting that applies immediately."
+  dont="Use a Switch in a form that needs a Save button."
+/>

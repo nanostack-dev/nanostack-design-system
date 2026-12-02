@@ -14,9 +14,15 @@ export default defineMeta({
   exports: ['Stack'],
   examples: [
     { file: 'default', title: 'Default' },
-    { file: 'nesting', title: 'Nested gaps', description: 'Wider gaps between groups, tighter gaps inside them.' },
+    {
+      file: 'nesting',
+      title: 'Nested gaps',
+      description: 'Wider gaps between groups, tighter gaps inside them.',
+    },
   ],
-  accessibility: ['Adds no semantics. Use as="ul" or as="ol" for a list of items, with each child an li.'],
+  accessibility: [
+    'Adds no semantics. Use as="ul" or as="ol" for a list of items, with each child an li.',
+  ],
   related: ['inline', 'grid', 'box'],
   since: '1.0.0',
 });

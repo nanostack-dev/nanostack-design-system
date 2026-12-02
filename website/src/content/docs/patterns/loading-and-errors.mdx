@@ -1,0 +1,61 @@
+---
+title: Loading and errors
+description: Skeletons, spinners and progress for waiting, and alerts and toasts for failing.
+order: 7
+---
+
+## Loading
+
+| Waiting for                                        | Use                                                                      | Why                                          |
+| -------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------- |
+| A page or a region whose layout is known           | `Skeleton` in the final shape                                            | No layout shift, and it shows what is coming |
+| An action the person triggered (Save, Run flow)    | A `Spinner` inside the button, which stays the same size and is disabled | Keeps the focus and the label                |
+| A job with a known fraction (an import, an export) | `Progress` with a label and, if known, the count                         | Shows how far and how long                   |
+| A job of unknown length in a region                | `Spinner` with a text label                                              | Says what is waiting                         |
+
+<Example component="skeleton" name="default" />
+
+Rules:
+
+- Do not show a spinner for less than about 300 ms. Delay it, so fast responses do not flash.
+- Keep the page's frame (header, tabs, filters) on screen and load only what changes.
+- Never block the whole page with a spinner.
+- Give indeterminate spinners an accessible name ("Loading runs").
+
+<Example component="progress" name="default" />
+
+## Errors
+
+Pick where an error appears from who can fix it and where.
+
+| Error                                             | Show                                                 | Example                                    |
+| ------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------ |
+| A field is invalid                                | Message under the field                              | "Enter an email address like ops@acme.dev" |
+| The page or a region could not load               | Inline `Alert` with Retry, in place                  | "We could not load runs."                  |
+| An action failed and needs a decision             | Inline `Alert` near the action                       | "The Slack channel was not found."         |
+| Something succeeded or a background task finished | Toast                                                | "Run started"                              |
+| Something failed in the background                | Toast with a link to detail, and a persistent record | "Monitor Checkout health failed"           |
+
+An error that needs action is never only a toast: it disappears and cannot be re-read.
+
+<Example component="alert" name="default" />
+
+## Writing an error
+
+Say what happened, why when known, and what to do. Offer the action in the alert: "Try again", "Reconnect Slack".
+
+<DoDont
+  do="We could not save the monitor because its flow was deleted. Choose another flow and save again."
+  dont="Something went wrong."
+/>
+
+## Retry
+
+- Retry the same request with the same input, and keep what the person entered.
+- Show progress on the retry button, not on the whole page.
+- After repeated failures, say so and link to the status page or support, rather than looping.
+- Do not retry non-idempotent actions on your own.
+
+## Offline and partial data
+
+If part of the page loads and part fails, show what you have and put the alert in the region that failed. Never replace a good page with an error because a secondary request failed.

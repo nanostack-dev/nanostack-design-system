@@ -11,7 +11,9 @@ export default function Example() {
           title={`A ${size} dialog`}
           footer={<DialogClose>Close</DialogClose>}
         >
-          <Text tone="muted">sm fits a message, md up to three fields, lg a preview or a short table.</Text>
+          <Text tone="muted">
+            sm fits a message, md up to three fields, lg a preview or a short table.
+          </Text>
         </Dialog>
       ))}
     </Inline>

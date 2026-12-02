@@ -120,6 +120,10 @@
 --ns-shadow-md
 --ns-shadow-sm
 --ns-shadow-xs
+--ns-size-column-lg
+--ns-size-column-md
+--ns-size-column-sm
+--ns-size-column-xs
 --ns-size-container-lg
 --ns-size-container-md
 --ns-size-container-sm
@@ -140,7 +144,11 @@
 --ns-size-popover-min
 --ns-size-popover-sm
 --ns-size-row
+--ns-size-sidebar-md
+--ns-size-sidebar-rail
+--ns-size-toast
 --ns-size-tooltip-max
+--ns-size-topbar
 --ns-space-0
 --ns-space-0-5
 --ns-space-1

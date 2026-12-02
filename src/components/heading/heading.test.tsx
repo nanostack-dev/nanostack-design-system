@@ -9,5 +9,7 @@ test('keeps the level while changing the size', async () => {
       Delete flow?
     </Heading>,
   );
-  await expect.element(screen.getByRole('heading', { level: 2, name: 'Delete flow?' })).toHaveAttribute('data-size', '3');
+  await expect
+    .element(screen.getByRole('heading', { level: 2, name: 'Delete flow?' }))
+    .toHaveAttribute('data-size', '3');
 });

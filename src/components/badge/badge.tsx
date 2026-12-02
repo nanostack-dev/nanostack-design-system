@@ -31,7 +31,15 @@ export interface BadgeProps extends NoStyleProps {
 }
 
 /** A short, non-interactive label for status or a category. */
-export function Badge({ tone = 'neutral', variant = 'soft', size = 'md', dot = false, icon, children, ...rest }: BadgeProps) {
+export function Badge({
+  tone = 'neutral',
+  variant = 'soft',
+  size = 'md',
+  dot = false,
+  icon,
+  children,
+  ...rest
+}: BadgeProps) {
   return (
     <span {...rest} className="ns-badge" data-tone={tone} data-variant={variant} data-size={size}>
       {dot ? <span className="ns-badge-dot" aria-hidden="true" /> : null}

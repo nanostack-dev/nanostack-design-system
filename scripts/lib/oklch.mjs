@@ -37,7 +37,11 @@ export function toHex([L, C, H]) {
   return (
     '#' +
     oklchToLinearSrgb(L, C, H)
-      .map((x) => Math.round(encode(x) * 255).toString(16).padStart(2, '0'))
+      .map((x) =>
+        Math.round(encode(x) * 255)
+          .toString(16)
+          .padStart(2, '0'),
+      )
       .join('')
   );
 }

@@ -1,0 +1,63 @@
+---
+title: Contributing
+description: How to add a component, a variant or a token to Field.
+order: 4
+---
+
+The system stays small on purpose. Reuse before you add, and add only what a second product needs.
+
+## The bar
+
+| Change        | Needs                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------ |
+| New variant   | Two real product uses that no existing variant covers.                                                       |
+| New component | A use case no component covers, a second product that would use it unchanged, and the full component folder. |
+| New token     | A semantic role no token covers, used in at least two components or products, with a description.            |
+
+Product meaning stays in the product: an HTTP method badge or a flow step is a product component built from system parts.
+
+## Add a component
+
+```bash
+pnpm new:component data-table
+```
+
+The scaffold creates the folder from `templates/component/` and runs `pnpm sync`, which updates `src/index.ts` and `src/styles/components.css`. Never edit those two by hand and never copy another folder.
+
+Then fill in each part of the folder:
+
+- `<slug>.tsx`: closed props, every prop documented with JSDoc and `@default`.
+- `<slug>.css`: tokens only, in `@layer ns.components`, with states from Base UI attributes.
+- `<slug>.meta.ts`: description, when to use, when not to use, accessibility, content rules, related components.
+- `<slug>.mdx`: guidance under the fixed headings (Variants, States, Behaviour, Composition, Best practices).
+- `examples/`: a `default` example and one file per variant, state or scenario, with real Nanostack content and a `worst-case` for components that show user content.
+- `<slug>.test.tsx`: keyboard path, ARIA names and roles, every callback.
+
+The full rules are in the [component contract](https://github.com/nanostack-dev/nanostack-design-system/blob/main/docs/technical/component-contract.md).
+
+## Checks
+
+```bash
+pnpm check:components
+pnpm check:css
+pnpm vitest run src/components/data-table
+pnpm vitest run src/test/examples.test.tsx -t "data-table/"
+pnpm check
+```
+
+`pnpm check` runs everything: lint, tokens, CSS, components, types, props docs, tests and build. Examples run with axe in all four themes, so a contrast or labelling problem fails there.
+
+## Propose a token
+
+Token names are locked in `tokens/names.lock`, so a rename is a breaking change. To add one:
+
+1. Edit the source in `tokens/primitives/` or `tokens/semantic/`. Colour scales come from `scripts/tokens/palette.config.mjs`.
+2. Write a description that says where the token is used.
+3. Run `pnpm tokens`, then `pnpm check:tokens --update` to extend the names lock.
+4. If it is a colour pair that must be readable, add it to `tokens/contrast.json`.
+
+Never add a token for one component's private need. Use a private `--_name` property inside the component.
+
+## Review
+
+A pull request is ready when the checks pass and you have looked at the new examples in light, dark and higher contrast. Describe what product screen needs the change. Reviewers look first at whether the change belongs in the system, then at the API, then at the CSS.

@@ -1,0 +1,55 @@
+---
+title: Navigation
+description: The app sidebar, breadcrumbs, tabs as links and the command palette.
+order: 8
+---
+
+People should always know where they are, how they got there and how to go elsewhere. Navigation is made of links with URLs, so the back button, new tabs and sharing all work.
+
+## App shell and sidebar
+
+The app has a left sidebar and a main area. The sidebar holds the workspace switcher at the top, the product's sections (Flows, Runs, Monitors, Variables), a settings area, and the user menu at the bottom.
+
+- Group at most about seven items. Put the rest behind Settings.
+- Mark the current section with the selected background and `aria-current="page"`. Do not use plum for the whole row.
+- Each item has an icon and a text label. Do not show icons alone.
+- The sidebar folds to an icon rail in the editor and on small screens. Rail items show a tooltip with the label.
+- Links render through the provider's `linkComponent`, so they work with your router.
+
+<Callout tone="info" title="App shell component">
+  Field does not ship an app shell or a sidebar yet. Build it with `Link`, `Menu`, `Tooltip` and the
+  `color.bg.subtle` token for the sidebar ground.
+</Callout>
+
+## Breadcrumbs
+
+Use `Breadcrumb` above the page title on pages deeper than one level: Flows, Checkout webhook, Runs. Each part is a link except the current page. Skip it on top-level pages. Truncate long middle parts, never the current one.
+
+<Example component="breadcrumb" name="default" />
+
+## Tabs
+
+`Tabs` show sibling views of one object. Each tab is a link with its own URL, so a tab can be shared and reloaded.
+
+- At most six.
+- Never steps of a process, and never in a dialog.
+- Use a noun for each tab ("Overview", "Runs", "Monitors", "Settings").
+- The active tab shows by URL, not by local state.
+- A count in the label is allowed when it is useful and cheap.
+
+## Command palette
+
+Press ⌘K (Ctrl+K elsewhere) to open a palette that goes anywhere and runs any action: jump to a flow by name, create a monitor, switch workspace, toggle theme. It is for people who know what they want.
+
+- Show the shortcut in the interface with `Kbd`, in the sidebar's search field and in menu items.
+- Everything in the palette is reachable another way. It is an accelerator.
+- Recent items first, then results grouped by type. Show the type of each result.
+- Escape closes it, and focus returns to where it was.
+
+<Example component="kbd" name="default" />
+
+## Page links
+
+- Links to other pages use `Link`. Links that act (delete, run) are buttons.
+- A link's text says where it goes. Links that open a new tab say so.
+- Return to the list after you create or delete from it, with a toast to confirm.

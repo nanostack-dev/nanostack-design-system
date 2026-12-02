@@ -24,7 +24,13 @@ export interface GridProps extends NoStyleProps, DomProps {
 }
 
 /** Lays children out in equal columns. Responsive by default. */
-export function Grid({ columns = { min: 240 }, gap = 4, as: Element = 'div', children, ...rest }: GridProps) {
+export function Grid({
+  columns = { min: 240 },
+  gap = 4,
+  as: Element = 'div',
+  children,
+  ...rest
+}: GridProps) {
   const fixed = typeof columns === 'number';
   const style = {
     '--_gap': spaceVar(gap),

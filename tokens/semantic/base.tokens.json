@@ -112,6 +112,62 @@
           "unit": "px"
         }
       }
+    },
+    "toast": {
+      "$description": "Toast width.",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
+    },
+    "column": {
+      "$description": "Table column widths.",
+      "xs": {
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "sm": {
+        "$value": {
+          "value": 120,
+          "unit": "px"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 180,
+          "unit": "px"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 280,
+          "unit": "px"
+        }
+      }
+    },
+    "sidebar": {
+      "$description": "App shell sidebar widths.",
+      "md": {
+        "$value": {
+          "value": 248,
+          "unit": "px"
+        }
+      },
+      "rail": {
+        "$value": {
+          "value": 56,
+          "unit": "px"
+        }
+      }
+    },
+    "topbar": {
+      "$description": "Height of the app shell top bar on small screens.",
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      }
     }
   },
   "focus": {

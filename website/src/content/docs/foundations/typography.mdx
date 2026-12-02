@@ -1,0 +1,55 @@
+---
+title: Typography
+description: Instrument Sans for the interface, Geist Mono for identifiers, on a 12 to 36 px scale.
+order: 2
+---
+
+## Typefaces
+
+- **Instrument Sans** (`--ns-font-family-sans`) is every piece of interface text.
+- **Geist Mono** (`--ns-font-family-mono`) is for code, identifiers, request paths, headers and measurements: `run_8f3a1c`, `POST /v1/payment_intents`, `212 ms`.
+
+Load both with `@nanostackorg/design-system/fonts.css`. Never add a third family.
+
+<TokenTable prefix="font.family" />
+
+## Scale
+
+<TokenTable prefix="font.size" />
+
+| Size        | Use                                              |
+| ----------- | ------------------------------------------------ |
+| `xs` 12 px  | Badges, keyboard hints, captions, table metadata |
+| `sm` 13 px  | Dense tables, secondary labels, compact controls |
+| `md` 14 px  | Body text, controls, table cells. The default    |
+| `lg` 16 px  | Reading text, large controls, dialog titles      |
+| `xl` 18 px  | Section headings                                 |
+| `2xl` 20 px | Page section titles                              |
+| `3xl` 24 px | Page titles                                      |
+| `4xl` 30 px | Marketing and empty-state hero                   |
+| `5xl` 36 px | Display, one per screen at most                  |
+
+Each size has a matching `--ns-font-line-height-*` token. Components set both together, so use `Heading` and `Text` instead of picking sizes yourself.
+
+## Weights
+
+<TokenTable prefix="font.weight" />
+
+Body is regular. Labels, table headers and buttons are medium. Headings are semibold. Use bold sparingly. Do not use more than two weights in one component.
+
+## Tracking
+
+<TokenTable prefix="font.tracking" />
+
+Headings from 18 to 24 px tighten slightly; 30 px and up tighten more. Body text is never tracked.
+
+## Numbers
+
+Numbers that line up, such as durations, counts, prices and run totals in a table, use tabular figures so columns align and live values do not jitter. Right-align numeric table columns.
+
+## Case and length
+
+- Sentence case everywhere: "Create API key", never "Create API Key".
+- No all-caps labels. Use size and weight to separate.
+- Keep reading text under 68 characters per line (`--ns-layout-reading-width`).
+- Truncate long names with an ellipsis and a tooltip; never wrap an identifier in the middle of a table cell.

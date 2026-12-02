@@ -1,0 +1,61 @@
+---
+title: Tables and filters
+description: How lists of runs, flows and monitors are filtered, selected, opened and paged.
+order: 4
+---
+
+Tables are where most work happens. The runs table is the reference.
+
+## Anatomy
+
+1. Header: title, description, the primary action and secondary actions such as Export CSV.
+2. Saved views, such as All runs, Needs attention, Scheduled and Manual, as a `SegmentedControl` or tabs, with a "Save view" action.
+3. The filters bar.
+4. A selection bar, when rows are selected.
+5. The table.
+6. Pagination or an end-of-list marker.
+
+## Saved views
+
+A saved view is a named set of filters, sort and columns. The first view is always "All". A view has its own URL. Show a count only when it is cheap and meaningful ("Needs attention 43").
+
+## Filters
+
+- Filters are buttons that open a `Popover` for choosing a value: Status, Flow, Trigger, Time range.
+- A filter with a value shows it in the button: "Status: Failed, Slow".
+- The bar shows "Clear filters" once any is active.
+- Filters live in the URL, so a filtered list can be shared and the back button works.
+- Free-text search sits at the start of the bar and filters as you type, with a short delay.
+
+<Example component="popover" name="apply" />
+
+## Rows
+
+- **Row click opens a side sheet** with the object's detail, so the list stays in place. The URL keeps the open row. A row also has a real link on its main cell for new-tab and keyboard use.
+- Show the identifier in mono beside the name (`run_8f3a1c`).
+- Status is a `Badge` with text, in its own column.
+- Right-align numbers and durations; use tabular figures.
+- Truncate long names and give the full value in a tooltip.
+- Row actions go in a `Menu` behind an `IconButton` labelled for the row ("More actions for run_8f3a1c").
+
+## Selection and bulk actions
+
+A checkbox column appears on selection. When rows are selected, a bar replaces the filters: "2 selected", the actions (Run again, Export), and Clear selection. Bulk actions follow [destructive actions](/patterns/destructive-actions) rules. Say how many rows will change.
+
+## Pagination or infinite scroll
+
+Use `Pagination` with a count ("1 to 7 of 43") for data people compare or return to, such as runs and audit logs. Use incremental loading ("Load more") for feeds with no total. Do not use infinite scroll for anything with a footer or that people need to reach the end of.
+
+## Empty, loading and error states
+
+- **Loading:** show skeleton rows with the final row height, not a spinner over an empty table.
+- **First use:** an `EmptyState` that says what the table is for, with the action that fills it.
+- **No results:** keep the filters bar visible, say that nothing matches, and offer "Clear filters".
+- **Error:** an inline `Alert` above the table with a Retry action, keeping the filters.
+
+See [empty states](/patterns/empty-states) and [loading and errors](/patterns/loading-and-errors).
+
+<Callout tone="info" title="Table component">
+  Field does not ship a data table yet. Build tables from the product's own markup using the
+  `size.row` token and the colour tokens until one is added.
+</Callout>

@@ -32,7 +32,9 @@ export interface FieldProps extends NoStyleProps {
   /** Field name for form submission and validation. */
   name?: string;
   /** Custom validation. Return an error message, or nothing when the value is valid. */
-  validate?: (value: unknown) => string | string[] | null | void | Promise<string | string[] | null | void>;
+  validate?: (
+    value: unknown,
+  ) => string | string[] | null | void | Promise<string | string[] | null | void>;
   /**
    * When validation runs.
    * @default 'onSubmit'
@@ -56,12 +58,21 @@ export function Field({
 }: FieldProps) {
   const invalid = error !== undefined && error !== null && error !== false;
   return (
-    <BaseField.Root {...rest} className="ns-field" disabled={disabled} invalid={invalid || undefined}>
+    <BaseField.Root
+      {...rest}
+      className="ns-field"
+      disabled={disabled}
+      invalid={invalid || undefined}
+    >
       <BaseField.Label className={labelHidden ? 'ns-visually-hidden' : 'ns-field-label'}>
         {label}
         {optional ? <span className="ns-field-optional"> (optional)</span> : null}
       </BaseField.Label>
-      {description ? <BaseField.Description className="ns-field-description">{description}</BaseField.Description> : null}
+      {description ? (
+        <BaseField.Description className="ns-field-description">
+          {description}
+        </BaseField.Description>
+      ) : null}
       {children}
       {invalid ? (
         <BaseField.Error className="ns-field-error" match>

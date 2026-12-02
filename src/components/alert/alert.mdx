@@ -1,0 +1,26 @@
+## Variants
+
+Tone follows the meaning of the message: `info` for neutral news, `success` for a finished state, `warning` for something that needs attention soon, `critical` for something broken now.
+
+<Example name="tones" />
+
+## Behaviour
+
+Add an `action` for the one thing that fixes the situation, and `onDismiss` when the message can be put away. The alert never removes itself: the parent drops it on `onDismiss`.
+
+<Example name="actions" />
+
+An alert present when the page loads is read with the page. One that appears after the person acts needs to be announced: set `live="assertive"` for a critical or warning message, and leave the default for the rest.
+
+<Example name="live" />
+
+## Best practices
+
+<DoDont
+  do="Keep one alert per cause, placed above the content it concerns."
+  dont="Stack four alerts at the top of a page."
+/>
+<DoDont
+  do='Say what to do: "Add a signing secret to resume deliveries."'
+  dont='Only say what is wrong: "Error."'
+/>

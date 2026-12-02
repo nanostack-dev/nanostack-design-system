@@ -6,7 +6,9 @@ export default defineMeta({
   category: 'data-display',
   status: 'beta',
   description: 'A key figure with its label and, optionally, its change over a period.',
-  whenToUse: ['The two to four numbers at the top of an overview: success rate, p95 duration, runs today.'],
+  whenToUse: [
+    'The two to four numbers at the top of an overview: success rate, p95 duration, runs today.',
+  ],
   whenNotToUse: [
     { text: 'Several attributes of one object.', use: 'description-list' },
     { text: 'A number inside a table.', use: 'table' },

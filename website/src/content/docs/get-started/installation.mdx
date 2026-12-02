@@ -14,12 +14,14 @@ React 19 is a peer dependency. The package ships compiled CSS, so the product ne
 
 ## Load the styles and fonts
 
-Import both stylesheets once, at the entry of the app:
+Import both stylesheets once, at the entry of the app. Fonts are Instrument Sans and Geist Mono, self-hosted by the package.
 
 ```tsx
 import '@nanostackorg/design-system/fonts.css';
 import '@nanostackorg/design-system/styles.css';
 ```
+
+All component CSS sits in the `ns.components` cascade layer, so your own unlayered CSS always wins over it. You should rarely need that: components are closed, and the way to change a look is a token.
 
 ## Wrap the app
 
@@ -36,8 +38,27 @@ export function App() {
 }
 ```
 
-The provider sets the theme, contrast and density, gives popups a themed portal, and renders every link through your router.
+The provider sets the theme, contrast and density, gives popups a themed portal, and renders every link through your router. Mount it once. Dialogs, menus and sheets portal inside it, which is how they get the right tokens.
 
-## Build a screen
+## Route links through your router
+
+`Button href`, `Link`, `Breadcrumb` and navigation items never import a router. They render the component you pass as `linkComponent`. The component must accept `href` and a `ref`. Without it, links are plain `<a>` elements and cause full page loads.
+
+## Build a first screen
 
 <Example component="field" name="default" />
+
+Compose screens from layout primitives (`Stack`, `Inline`, `Grid`) and components. Spacing is a prop on the primitive, never a margin. Read [page templates](/patterns/page-templates) before building a full page.
+
+## Lint your product code
+
+The package exports an ESLint plugin that enforces the closed API in product code.
+
+```js
+// eslint.config.js
+import nanostack from '@nanostackorg/design-system/eslint';
+
+export default [nanostack.configs.recommended];
+```
+
+Run it in CI with the rest of your lint. See [for agents](/get-started/for-agents) for the other checks.

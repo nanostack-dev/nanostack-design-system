@@ -1,0 +1,37 @@
+---
+title: Radius and elevation
+description: Rounder as surfaces get larger, and shadows that define cards in light but borders in dark.
+order: 4
+---
+
+## Radius
+
+<TokenTable prefix="radius" />
+
+The rule: the larger the surface, the rounder the corner, and an inner element is never rounder than its container.
+
+| Token      | Applies to                              |
+| ---------- | --------------------------------------- |
+| `xs` 4 px  | Checkboxes, inline code, keyboard keys  |
+| `sm` 6 px  | Menu items, small controls, tooltips    |
+| `md` 10 px | Buttons, inputs, selects                |
+| `lg` 14 px | Cards, popovers, dialogs, sheets        |
+| `xl` 20 px | Large feature surfaces and empty states |
+| `full`     | Badges, avatars, switches               |
+| `none`     | Table cells and full-bleed panels       |
+
+## Elevation
+
+Field defines surfaces with soft, warm shadows in light themes. In dark themes shadows barely show, so `color.border.card` draws the edge instead. You write neither: `Card` and the popups pick the right one.
+
+<TokenTable prefix="shadow" />
+
+| Level | Shadow      | Used by                            |
+| ----- | ----------- | ---------------------------------- |
+| 0     | none        | Canvas, table rows, inline content |
+| 1     | `shadow.xs` | Buttons, inputs, segmented thumbs  |
+| 2     | `shadow.sm` | Cards                              |
+| 3     | `shadow.md` | Popovers, menus, selects, toasts   |
+| 4     | `shadow.lg` | Dialogs and sheets                 |
+
+Higher means closer to the user, and only things that float or can be dismissed go above level 2. Do not stack a shadowed card inside a shadowed card; divide inside a card with a border (`color.border.subtle`). Stacking order is controlled by the `z` tokens, never by a raw `z-index`.

@@ -19,5 +19,7 @@ export type DividerProps = ClosedProps<'div', DividerOwnProps>;
 
 /** A line that separates groups of content. */
 export function Divider({ orientation = 'horizontal', weight = 'subtle', ...rest }: DividerProps) {
-  return <Separator {...rest} orientation={orientation} className="ns-divider" data-weight={weight} />;
+  return (
+    <Separator {...rest} orientation={orientation} className="ns-divider" data-weight={weight} />
+  );
 }

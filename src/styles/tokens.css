@@ -89,6 +89,14 @@
     --ns-size-popover-md: 320px;
     --ns-size-popover-lg: 400px;
     --ns-size-tooltip-max: 280px;
+    --ns-size-toast: 360px;
+    --ns-size-column-xs: 64px;
+    --ns-size-column-sm: 120px;
+    --ns-size-column-md: 180px;
+    --ns-size-column-lg: 280px;
+    --ns-size-sidebar-md: 248px;
+    --ns-size-sidebar-rail: 56px;
+    --ns-size-topbar: 52px;
     --ns-focus-width: 2px;
     --ns-focus-offset: 2px;
     --ns-layout-form-width: 640px;

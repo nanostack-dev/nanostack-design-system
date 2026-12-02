@@ -2,21 +2,28 @@
 import type { ComponentCategory, ComponentMeta } from '@repo/src/lib/meta.ts';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
-const metaModules = import.meta.glob<{ default: ComponentMeta }>('../../../src/components/*/*.meta.ts', { eager: true });
+const metaModules = import.meta.glob<{ default: ComponentMeta }>(
+  '../../../src/components/*/*.meta.ts',
+  { eager: true },
+);
 const exampleSources = import.meta.glob<string>('../../../src/components/*/examples/*.tsx', {
   eager: true,
   query: '?raw',
   import: 'default',
 });
-const guidanceModules = import.meta.glob<{ Content: AstroComponentFactory; getHeadings: () => Heading[] }>(
-  '../../../src/components/*/*.mdx',
-);
+const guidanceModules = import.meta.glob<{
+  Content: AstroComponentFactory;
+  getHeadings: () => Heading[];
+}>('../../../src/components/*/*.mdx');
 const guidanceSources = import.meta.glob<string>('../../../src/components/*/*.mdx', {
   eager: true,
   query: '?raw',
   import: 'default',
 });
-const apiModules = import.meta.glob<ComponentApi>('../../../generated/api/*.json', { eager: true, import: 'default' });
+const apiModules = import.meta.glob<ComponentApi>('../../../generated/api/*.json', {
+  eager: true,
+  import: 'default',
+});
 
 export interface Heading {
   depth: number;
@@ -35,7 +42,12 @@ export interface PropDoc {
 
 export interface ComponentApi {
   slug: string;
-  components: Array<{ name: string; description: string; props: PropDoc[]; inheritedCount: number }>;
+  components: Array<{
+    name: string;
+    description: string;
+    props: PropDoc[];
+    inheritedCount: number;
+  }>;
 }
 
 export const CATEGORY_ORDER: Array<[ComponentCategory, string]> = [

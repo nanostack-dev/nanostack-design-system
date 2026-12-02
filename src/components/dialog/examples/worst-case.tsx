@@ -1,6 +1,10 @@
 import { Button, Dialog, DialogClose, Stack, Text } from '@nanostackorg/design-system';
 
-const steps = Array.from({ length: 24 }, (_, index) => `Step ${index + 1}: assert response status is 200 and body.data.object.status equals "succeeded"`);
+const steps = Array.from(
+  { length: 24 },
+  (_, index) =>
+    `Step ${index + 1}: assert response status is 200 and body.data.object.status equals "succeeded"`,
+);
 
 export default function Example() {
   return (

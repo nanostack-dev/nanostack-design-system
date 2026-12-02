@@ -2,9 +2,12 @@
 import { DesignSystemProvider, type Contrast, type Density } from '@nanostackorg/design-system';
 import { useEffect, useState, type ComponentType } from 'react';
 
-const modules = import.meta.glob<{ default: ComponentType }>('../../../src/components/*/examples/*.tsx', {
-  eager: true,
-});
+const modules = import.meta.glob<{ default: ComponentType }>(
+  '../../../src/components/*/examples/*.tsx',
+  {
+    eager: true,
+  },
+);
 
 interface SiteSettings {
   theme: 'light' | 'dark';
@@ -27,7 +30,10 @@ function useSiteSettings(): SiteSettings {
     const update = () => setSettings(readSettings());
     update();
     const observer = new MutationObserver(update);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-resolved-theme', 'data-ns-contrast'] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-resolved-theme', 'data-ns-contrast'],
+    });
     return () => observer.disconnect();
   }, []);
   return settings;

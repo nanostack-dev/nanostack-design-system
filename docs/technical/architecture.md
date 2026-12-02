@@ -1,27 +1,41 @@
 # Architecture
 
-This repository publishes a React library and a Storybook site. Applications own routing, data, copy and product-specific visuals; the library owns reusable UI, layout and tokens. [ADR 0001](../adr/0001-own-shadcn-with-a-closed-api.md) records the trade-off behind the current closed API.
+This repository publishes one React package, `@nanostackorg/design-system`, and builds its documentation website from the same source. Products own routing, data, copy and product-specific components; the package owns tokens, reusable components, layout primitives and their documentation. [ADR 0005](../adr/0005-rebuild-as-field.md) records why it is built this way.
 
-| Area                                | Responsibility                                                                           |
-| ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| `src/components/<name>`             | Owned shadcn-origin component, closed public barrel and usage stories                    |
-| `src/layout`                        | Box and spacing/layout primitives                                                        |
-| `src/blocks`                        | Product-independent compositions of public components                                    |
-| `src/provider`                      | Router link adapter, tooltip provider, motion and material context                       |
-| `src/styles.css`                    | Semantic tokens (palette tokens in a generated region), Tailwind mapping and base styles |
-| `upstream/ui`, `upstream/lock.json` | Untouched shadcn snapshots used as three-way merge bases                                 |
-| `scripts`                           | Library packaging, styles, consumer verification and upstream updates                    |
+## Source to outputs
+
+```
+tokens/*.tokens.json ──pnpm tokens──▶ src/styles/tokens.css, src/styles/tailwind.css, src/tokens/tokens.json
+src/components/<slug>/                 implementation, CSS, meta, MDX guidance, examples, tests
+   ├─ pnpm sync ─────────────────────▶ src/index.ts, src/styles/components.css
+   ├─ scripts/docs/api.mjs ──────────▶ generated/api/<slug>.json   (props from the TypeScript source)
+   └─ scripts/docs/llms.mjs ─────────▶ generated/llms/              (Markdown for agents)
+scripts/build.mjs ───────────────────▶ dist/  (ES modules, .d.ts, styles.css, fonts.css, tailwind.css, tokens.json, llms/, eslint/)
+website/ (Astro) ────────────────────▶ the documentation site, rendering the same metadata, guidance, examples and props
+```
+
+| Area                     | Responsibility                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens/`                | DTCG sources: primitives (generated OKLCH scales, dimensions), semantic themes (light, dark, two higher-contrast overrides), density (comfortable, compact), contrast pairs, the names lock |
+| `src/components/<slug>/` | One component and everything about it; [the contract](component-contract.md)                                                                                                                |
+| `src/styles/`            | `base.css` (scoped element defaults, focus ring, reduced motion), `control.css` and `popup.css` (shared looks), generated token CSS                                                         |
+| `src/provider/`          | `DesignSystemProvider`: theme, contrast and density attributes on `.ns-root`, the router link adapter, the portal container, the tooltip delay group and the toast region                   |
+| `src/lib/`               | Shared prop types (`ClosedProps`, `DomProps`, the vocabulary), `cx`, the metadata schema                                                                                                    |
+| `src/eslint/`            | The ESLint plugin for products: no style props on components, no internal classes, no deep imports                                                                                          |
+| `src/test/`              | The example suite: every example rendered in four themes and checked with axe                                                                                                               |
+| `scripts/`               | Token build and checks, `check-css`, `check-components`, docs generation, `new-component`, package build and test                                                                           |
+| `website/`               | Astro site: foundations, components, patterns, tokens, `llms.txt`                                                                                                                           |
 
 ## Public boundary
 
-Public components accept typed variants, content, behavior, accessibility attributes and refs. They reject `className` and `style`; the packed-package test checks every export. Box is the open building primitive for a product component's implementation. Pages compose the public API and request missing reusable variations here.
+The package has one JavaScript entry (`.`) plus `styles.css`, `fonts.css`, `tailwind.css`, `tokens.json`, `eslint` and `llms/*`. Components accept typed props; `className` and `style` are typed `never`. `Box` is the open primitive for product components that need a look no component gives, with tokens only.
 
-Owned components can import internal parts by their source path. Blocks, layout and stories consume public barrels as products do. [package.json](../../package.json) owns exported paths, peer versions and packed files; upstream snapshots are neither built nor exported.
+Styles are plain CSS in cascade layers `ns.tokens`, `ns.base` and `ns.components`, compiled into one `styles.css` by Lightning CSS. Element defaults are scoped to `.ns-root` and `.ns-portal`, so the stylesheet never restyles a page it is not mounted in. Components carry `ns-<slug>` classes and `data-*` attributes for variants and states. Products need no Tailwind; `tailwind.css` is an optional theme that maps the tokens for product code.
 
-The [DesignSystemProvider](../../src/provider/design-system-provider.tsx) supplies a router link adapter, tooltip context, the motion policy and the surface [material](material.md) (`solid` or `glass`). It defaults to ordinary anchors, allowing consumers without a router. ThemeProvider supplies theme selection separately: the `dark` class selects dark tokens, and `data-ns-palette` and `data-ns-contrast` select the colour theme and contrast level ([theming](theming.md)). Consumers import library CSS after Tailwind and point Tailwind's `@source` at the installed `dist` output.
+Behaviour comes from Base UI. Popups portal into the provider's `.ns-portal` element, inside the themed root, so they inherit theme and density. Links render through the provider's `linkComponent`, so the package never imports a router.
 
 ## Build and verification
 
-The library build emits JavaScript, declarations and CSS under `dist`. Package verification installs the packed output into a consumer fixture, checks exported APIs and builds consumer Tailwind output. [Vitest](../../vitest.config.ts) runs every Storybook story in Chromium for both light and dark themes; accessibility violations fail.
+`pnpm build` writes the props JSON and the Markdown docs, then builds ES modules (one per source file), declarations, the compiled stylesheet and copies the token outputs. `pnpm test:package` packs the tarball and checks every export, that `styles.css` holds every component, that `llms/` covers every component, and runs the ESLint plugin tests. Vitest runs component tests and the example suite in Chromium.
 
-Storybook Pages is a separate publication triggered from `main`. npm release requires an explicit tag, workflow dispatch, matching package version, changelog and trusted publishing. See [publishing](../runbooks/deployment.md).
+The website renders the package from source through a Vite alias, so the site always shows the current code. It is a separate output from npm; see [publishing](../runbooks/deployment.md).

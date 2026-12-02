@@ -40,8 +40,12 @@
     font-weight: var(--ns-font-weight-medium);
     font-variant-numeric: tabular-nums;
 
-    &[data-trend='positive'] { color: var(--ns-color-success-text); }
-    &[data-trend='negative'] { color: var(--ns-color-critical-text); }
+    &[data-trend='positive'] {
+      color: var(--ns-color-success-text);
+    }
+    &[data-trend='negative'] {
+      color: var(--ns-color-critical-text);
+    }
   }
   .ns-stat-description {
     margin: 0;

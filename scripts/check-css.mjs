@@ -5,7 +5,9 @@ import { join, relative } from 'node:path';
 
 const root = new URL('../', import.meta.url).pathname;
 const tokens = JSON.parse(readFileSync(join(root, 'src/tokens/tokens.json'), 'utf8')).tokens;
-const breakpoints = new Set(tokens.filter((token) => token.name.startsWith('breakpoint.')).map((token) => token.values.all));
+const breakpoints = new Set(
+  tokens.filter((token) => token.name.startsWith('breakpoint.')).map((token) => token.values.all),
+);
 
 const files = [
   join(root, 'src/styles/base.css'),
@@ -15,14 +17,22 @@ const files = [
     .filter((entry) => entry.isDirectory())
     .flatMap((entry) => {
       const dir = join(root, 'src/components', entry.name);
-      return readdirSync(dir).filter((name) => name.endsWith('.css')).map((name) => join(dir, name));
+      return readdirSync(dir)
+        .filter((name) => name.endsWith('.css'))
+        .map((name) => join(dir, name));
     }),
 ];
 
 const RULES = [
   [/#[0-9a-fA-F]{3,8}\b/, 'raw hex colour; use a --ns-color-* token'],
-  [/\b(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/, 'raw colour function; use a --ns-color-* token'],
-  [/\b(?!0px)(?:\d*\.)?\d+(px)\b/, 'raw pixel value; use a token (only 0, 1px and 2px hairlines are allowed)'],
+  [
+    /\b(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/,
+    'raw colour function; use a --ns-color-* token',
+  ],
+  [
+    /\b(?!0px)(?:\d*\.)?\d+(px)\b/,
+    'raw pixel value; use a token (only 0, 1px and 2px hairlines are allowed)',
+  ],
   [/\b(?:\d*\.)?\d+(rem|pt)\b/, 'raw length; use a token'],
   [/\b(?!100d?v[hw])(?:\d*\.)?\d+d?v[hw]\b/, 'viewport length other than 100vw/100vh/100dvh'],
   [/\b(?:\d*\.\d+|[1-9]\d*)m?s\b/, 'raw duration; use --ns-duration-*'],
@@ -43,12 +53,17 @@ for (const file of files) {
   if (isComponent && !/^\s*(\/\*[\s\S]*?\*\/\s*)?@layer ns\.components\s*\{/.test(source)) {
     problems.push(`${rel}: wrap the file in @layer ns.components { … }`);
   }
-  const lines = source.replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' ')).split('\n');
+  const lines = source
+    .replace(/\/\*[\s\S]*?\*\//g, (comment) => comment.replace(/[^\n]/g, ' '))
+    .split('\n');
   lines.forEach((line, index) => {
     const where = `${rel}:${index + 1}`;
     if (/@(media|container)\b/.test(line)) {
       for (const [, value] of line.matchAll(/(\d+px)/g)) {
-        if (!breakpoints.has(value)) problems.push(`${where}: ${value} in a media query is not a breakpoint token (${[...breakpoints].join(', ')})`);
+        if (!breakpoints.has(value))
+          problems.push(
+            `${where}: ${value} in a media query is not a breakpoint token (${[...breakpoints].join(', ')})`,
+          );
       }
       return;
     }
@@ -56,7 +71,9 @@ for (const file of files) {
       const match = pattern.exec(line);
       if (!match) continue;
       if (message.startsWith('raw pixel') && ALLOWED_PX.has(match[0])) {
-        const others = [...line.matchAll(/\b(?:\d*\.)?\d+px\b/g)].filter((m) => !ALLOWED_PX.has(m[0]));
+        const others = [...line.matchAll(/\b(?:\d*\.)?\d+px\b/g)].filter(
+          (m) => !ALLOWED_PX.has(m[0]),
+        );
         if (!others.length) continue;
       }
       problems.push(`${where}: ${message}\n    ${line.trim()}`);

@@ -1,0 +1,22 @@
+## Behaviour
+
+With more than `maxItems` (4) items the middle ones collapse into a "…" menu. The first item and the last two stay visible, so people keep the section and the parent.
+
+<Example name="collapsed" />
+
+Names longer than a few words are cut with an ellipsis and keep their full text in a tooltip.
+
+## Composition
+
+Pass the breadcrumb to `PageHeader` so it sits above the title.
+
+## Best practices
+
+<DoDont
+  do="End with the current page as plain text."
+  dont="Link the last item to the page you are already on."
+/>
+<DoDont
+  do="Keep it to the real hierarchy: workspace, section, object."
+  dont="Use it as history of the pages visited."
+/>

@@ -1,0 +1,22 @@
+## Behaviour
+
+Mount one palette, with the shortcut on, near the root of the app, and pass every command at once. The palette closes before it runs a command, so a command can navigate or open a dialog. The search matches every word against the label, the hint and the keywords, in any order.
+
+Turn `shortcut` off for a second palette or for a palette inside a page; only one listener should own ⌘K.
+
+<Example name="worst-case" />
+
+## Composition
+
+Show the shortcut on the trigger with `Kbd`, as the default example does, so people learn it. Build the groups from what the app knows: recent items first, then actions, then pages.
+
+## Best practices
+
+<DoDont
+  do="Offer every page and the main action of each, so the palette can replace the sidebar."
+  dont="Put actions in the palette that exist nowhere else in the interface."
+/>
+<DoDont
+  do="Keep labels short and add synonyms as keywords."
+  dont="Write sentences as labels to make them easier to find."
+/>

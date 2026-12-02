@@ -11,13 +11,20 @@ export default defineMeta({
     'Inside a control that is busy, such as a loading button or a refreshing table header.',
   ],
   whenNotToUse: [
-    { text: 'Loading the content of a page or a card: show the shape of the content.', use: 'skeleton' },
+    {
+      text: 'Loading the content of a page or a card: show the shape of the content.',
+      use: 'skeleton',
+    },
     { text: 'Work with a known length, such as an upload.', use: 'progress' },
   ],
   exports: ['Spinner'],
   examples: [
     { file: 'default', title: 'Default' },
-    { file: 'sizes', title: 'Sizes', description: 'The spinner inherits the text colour around it.' },
+    {
+      file: 'sizes',
+      title: 'Sizes',
+      description: 'The spinner inherits the text colour around it.',
+    },
   ],
   accessibility: [
     'Has role status and the label "Loading", so screen readers announce it once.',

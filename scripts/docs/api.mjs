@@ -27,7 +27,9 @@ const slugs = readdirSync(componentsDir, { withFileTypes: true })
 
 const problems = [];
 const isOwn = (prop) =>
-  (prop.declarations ?? [prop.parent]).some((declaration) => declaration?.fileName && !declaration.fileName.includes('node_modules'));
+  (prop.declarations ?? [prop.parent]).some(
+    (declaration) => declaration?.fileName && !declaration.fileName.includes('node_modules'),
+  );
 
 // className and style exist only to be refused; they are documented once on the website.
 const HIDDEN = new Set(['className', 'style', 'ref', 'key']);
@@ -45,7 +47,8 @@ for (const slug of slugs) {
         inherited += 1;
         continue;
       }
-      if (!prop.description?.trim()) problems.push(`${relative(root, file)}: ${component.displayName}.${name} has no JSDoc`);
+      if (!prop.description?.trim())
+        problems.push(`${relative(root, file)}: ${component.displayName}.${name} has no JSDoc`);
       own.push({
         name,
         type: prop.type?.raw ?? prop.type?.name ?? 'unknown',
@@ -63,11 +66,17 @@ for (const slug of slugs) {
       inheritedCount: inherited,
     };
   });
-  if (!check) writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({ slug, components }, null, 2) + '\n');
+  if (!check)
+    writeFileSync(
+      join(outDir, `${slug}.json`),
+      JSON.stringify({ slug, components }, null, 2) + '\n',
+    );
 }
 
 if (problems.length) {
   console.error(`docs:api: ${problems.length} undocumented props\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`docs:api: ${slugs.length} components ${check ? 'checked' : 'written to generated/api'}`);
+console.log(
+  `docs:api: ${slugs.length} components ${check ? 'checked' : 'written to generated/api'}`,
+);

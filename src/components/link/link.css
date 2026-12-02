@@ -1,0 +1,36 @@
+@layer ns.components {
+  .ns-link {
+    --_fg: var(--ns-color-fg-link);
+    --_fg-hover: var(--ns-color-accent-solid-hover);
+
+    border-radius: var(--ns-radius-xs);
+    color: var(--_fg);
+    font-weight: var(--ns-font-weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    transition: color var(--ns-duration-fast) var(--ns-easing-out);
+
+    &[data-tone='muted'] {
+      --_fg: var(--ns-color-fg-muted);
+      --_fg-hover: var(--ns-color-fg-default);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--_fg-hover);
+      }
+    }
+  }
+  .ns-link-icon {
+    display: inline-block;
+    margin-inline-start: 0.15em;
+    vertical-align: -0.1em;
+
+    & svg {
+      inline-size: 0.9em;
+      block-size: 0.9em;
+    }
+  }
+}

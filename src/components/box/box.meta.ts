@@ -5,7 +5,8 @@ export default defineMeta({
   slug: 'box',
   category: 'layout',
   status: 'beta',
-  description: 'A plain element with token-based padding, background, border, radius and width; the one open component.',
+  description:
+    'A plain element with token-based padding, background, border, radius and width; the one open component.',
   whenToUse: [
     'Giving a region a surface, padding or a maximum width when no component does.',
     'Inside a product component file that needs a look no component gives. Box accepts className there, with tokens only.',

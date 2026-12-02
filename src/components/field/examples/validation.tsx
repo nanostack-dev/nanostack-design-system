@@ -8,7 +8,9 @@ export default function Example() {
           label="Alert email"
           validationMode="onBlur"
           validate={(value) =>
-            typeof value === 'string' && value.endsWith('@example.com') ? 'Use a mailbox your team reads.' : null
+            typeof value === 'string' && value.endsWith('@example.com')
+              ? 'Use a mailbox your team reads.'
+              : null
           }
         >
           <Input type="email" required defaultValue="ops@example.com" />

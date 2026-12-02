@@ -6,7 +6,9 @@ import { describe, expect, test } from 'vitest';
 
 import { renderInTheme, THEMES } from './render';
 
-const modules = import.meta.glob<{ default: ComponentType }>('../components/*/examples/*.tsx', { eager: true });
+const modules = import.meta.glob<{ default: ComponentType }>('../components/*/examples/*.tsx', {
+  eager: true,
+});
 
 const examples = Object.entries(modules).map(([path, module]) => {
   const [, slug, file] = /components\/([^/]+)\/examples\/([^/]+)\.tsx$/.exec(path) ?? [];
@@ -27,7 +29,9 @@ async function violations(node: Element) {
   return result.violations.map(
     (violation) =>
       `${violation.id}: ${violation.help}\n` +
-      violation.nodes.map((node) => `  ${node.target.join(' ')} ${node.failureSummary ?? ''}`).join('\n'),
+      violation.nodes
+        .map((node) => `  ${node.target.join(' ')} ${node.failureSummary ?? ''}`)
+        .join('\n'),
   );
 }
 

@@ -13,8 +13,16 @@ export default defineMeta({
   ],
   exports: ['Grid'],
   examples: [
-    { file: 'default', title: 'Fit columns', description: 'As many columns as fit, each at least 240 px.' },
-    { file: 'fixed', title: 'Fixed columns', description: 'Fixed columns become one column below 640 px.' },
+    {
+      file: 'default',
+      title: 'Fit columns',
+      description: 'As many columns as fit, each at least 240 px.',
+    },
+    {
+      file: 'fixed',
+      title: 'Fixed columns',
+      description: 'Fixed columns become one column below 640 px.',
+    },
   ],
   accessibility: ['Adds no semantics. Visual order is source order: never reorder cells with CSS.'],
   related: ['stack', 'inline', 'card'],

@@ -6,8 +6,7 @@ import type { NoStyleProps, Size, Width } from '../../lib/types';
 type BaseInputProps = ComponentPropsWithRef<typeof BaseInput>;
 
 export interface InputProps
-  extends NoStyleProps,
-    Omit<BaseInputProps, 'className' | 'style' | 'render' | 'size'> {
+  extends NoStyleProps, Omit<BaseInputProps, 'className' | 'style' | 'render' | 'size'> {
   /**
    * Height and text size. Follows the density of the provider.
    * @default 'md'
@@ -31,7 +30,10 @@ export function Input({ size = 'md', width = 'fill', leading, trailing, ...rest 
   return (
     <span className="ns-control ns-input" data-size={size} data-width={width}>
       {leading ? (
-        <span className="ns-control-adornment" aria-hidden={typeof leading === 'string' ? undefined : true}>
+        <span
+          className="ns-control-adornment"
+          aria-hidden={typeof leading === 'string' ? undefined : true}
+        >
           {leading}
         </span>
       ) : null}

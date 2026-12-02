@@ -5,7 +5,20 @@
 // Change a value here, then run `pnpm tokens` and `pnpm check:tokens`.
 
 /** Lightness per step for light themes; steps 9-11 come from each scale. */
-export const LIGHT_L = [0.99, 0.975, 0.955, 0.935, 0.912, 0.885, 0.84, 0.76, null, null, null, 0.27];
+export const LIGHT_L = [
+  0.99,
+  0.975,
+  0.955,
+  0.935,
+  0.912,
+  0.885,
+  0.84,
+  0.76,
+  null,
+  null,
+  null,
+  0.27,
+];
 /** Lightness per step for dark themes; steps 9-11 come from each scale. */
 export const DARK_L = [0.175, 0.198, 0.235, 0.262, 0.29, 0.325, 0.38, 0.46, null, null, null, 0.95];
 /** Share of the scale's peak chroma at each step. */
@@ -17,7 +30,13 @@ export const CHROMA_CURVE = [0.06, 0.12, 0.22, 0.32, 0.42, 0.52, 0.66, 0.82, 1, 
  */
 export const SCALES = {
   // Warm neutral: the ground, surfaces, borders and text of the Field theme.
-  stone: { hue: 70, chroma: 0.016, light: [0.62, 0.53, 0.49], dark: [0.58, 0.66, 0.76], flatChroma: true },
+  stone: {
+    hue: 70,
+    chroma: 0.016,
+    light: [0.62, 0.53, 0.49],
+    dark: [0.58, 0.66, 0.76],
+    flatChroma: true,
+  },
   // Accent: actions, selection, focus and links.
   plum: { hue: 322, chroma: 0.17, light: [0.49, 0.44, 0.47], dark: [0.68, 0.73, 0.81] },
   // Status.

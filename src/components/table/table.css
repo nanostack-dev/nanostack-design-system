@@ -1,0 +1,107 @@
+@layer ns.components {
+  .ns-table-scroll {
+    inline-size: 100%;
+    overflow: auto;
+    border: 1px solid var(--ns-color-border-card);
+    border-radius: var(--ns-radius-lg);
+    background: var(--ns-color-bg-surface);
+    box-shadow: var(--ns-shadow-xs);
+  }
+  .ns-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+    color: var(--ns-color-fg-default);
+
+    &[data-layout='fixed'] {
+      table-layout: fixed;
+    }
+  }
+  .ns-table-caption {
+    padding: var(--ns-space-3) var(--ns-space-4);
+    color: var(--ns-color-fg-default);
+    font-weight: var(--ns-font-weight-semibold);
+    text-align: start;
+    caption-side: top;
+  }
+  .ns-table-head,
+  .ns-table-cell {
+    padding-inline: var(--ns-space-4);
+    border-block-end: 1px solid var(--ns-color-border-subtle);
+    text-align: start;
+    vertical-align: middle;
+
+    &[data-align='end'] {
+      text-align: end;
+    }
+    &[data-align='center'] {
+      text-align: center;
+    }
+    &[data-mono] {
+      font-family: var(--ns-font-family-mono);
+      font-size: 0.93em;
+    }
+    &[data-truncate] {
+      max-inline-size: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
+  .ns-table-head {
+    position: relative;
+    block-size: var(--ns-size-control-lg);
+    background: var(--ns-color-bg-subtle);
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    font-weight: var(--ns-font-weight-medium);
+    white-space: nowrap;
+
+    &[data-width='xs'] {
+      inline-size: var(--ns-size-column-xs);
+    }
+    &[data-width='sm'] {
+      inline-size: var(--ns-size-column-sm);
+    }
+    &[data-width='md'] {
+      inline-size: var(--ns-size-column-md);
+    }
+    &[data-width='lg'] {
+      inline-size: var(--ns-size-column-lg);
+    }
+  }
+  .ns-table-scroll[data-sticky] {
+    max-block-size: 100%;
+  }
+  .ns-table-scroll[data-sticky] .ns-table-head {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--ns-z-sticky);
+  }
+  .ns-table-cell {
+    block-size: var(--ns-size-row);
+    padding-block: var(--ns-space-2);
+    overflow-wrap: anywhere;
+
+    &[data-numeric] {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  .ns-table-row {
+    transition: background-color var(--ns-duration-fast) var(--ns-easing-out);
+
+    &[data-selected] {
+      background: var(--ns-color-bg-selected);
+    }
+  }
+  .ns-table-body .ns-table-row:last-child > * {
+    border-block-end: 0;
+  }
+  .ns-table-footer .ns-table-cell {
+    border-block-start: 1px solid var(--ns-color-border-default);
+    border-block-end: 0;
+    font-weight: var(--ns-font-weight-semibold);
+  }
+}

@@ -29,7 +29,10 @@ export const CATEGORY_TITLES = {
 
 export function componentSlugs() {
   return readdirSync(componentsDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(componentsDir, entry.name, `${entry.name}.meta.ts`)))
+    .filter(
+      (entry) =>
+        entry.isDirectory() && existsSync(join(componentsDir, entry.name, `${entry.name}.meta.ts`)),
+    )
     .map((entry) => entry.name)
     .sort();
 }
@@ -63,9 +66,13 @@ function attr(tag, name) {
 }
 
 export function tokenTable(prefix) {
-  const rows = tokens().filter((token) => token.name === prefix || token.name.startsWith(`${prefix}.`));
+  const rows = tokens().filter(
+    (token) => token.name === prefix || token.name.startsWith(`${prefix}.`),
+  );
   const themed = rows.some((token) => token.values.light);
-  const head = themed ? '| Token | CSS variable | Light | Dark | Use |\n| --- | --- | --- | --- | --- |' : '| Token | CSS variable | Value | Use |\n| --- | --- | --- | --- |';
+  const head = themed
+    ? '| Token | CSS variable | Light | Dark | Use |\n| --- | --- | --- | --- | --- |'
+    : '| Token | CSS variable | Value | Use |\n| --- | --- | --- | --- |';
   const body = rows
     .map((token) =>
       themed
@@ -86,8 +93,14 @@ export function mdxToMarkdown(source, { slug } = {}) {
       .replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
       // Drop site-only components first, so the code inserted below is never touched.
       .replace(/<[A-Z][A-Za-z]*\b[^>]*\/>/g, (tag) => (KNOWN.test(tag) ? tag : ''))
-      .replace(/<Callout[^>]*>([\s\S]*?)<\/Callout>/g, (_, body) => `> ${body.trim().replace(/\n/g, '\n> ')}`)
-      .replace(/<DoDont\s[^>]*\/>/g, (tag) => `- **Do:** ${attr(tag, 'do')}\n- **Don't:** ${attr(tag, 'dont')}`)
+      .replace(
+        /<Callout[^>]*>([\s\S]*?)<\/Callout>/g,
+        (_, body) => `> ${body.trim().replace(/\n/g, '\n> ')}`,
+      )
+      .replace(
+        /<DoDont\s[^>]*\/>/g,
+        (tag) => `- **Do:** ${attr(tag, 'do')}\n- **Don't:** ${attr(tag, 'dont')}`,
+      )
       .replace(/<TokenTable\s[^>]*\/>/g, (tag) => tokenTable(attr(tag, 'prefix')))
       .replace(/<Example\s[^>]*\/>/g, (tag) => {
         const name = attr(tag, 'name');
@@ -104,7 +117,9 @@ function propsMarkdown(api) {
     .map((component) => {
       const rows = component.props
         .map((prop) => {
-          const type = (prop.values?.length ? prop.values.join(' \\| ') : prop.type).replace(/\|/g, '\\|').replace(/\\\\\|/g, '\\|');
+          const type = (prop.values?.length ? prop.values.join(' \\| ') : prop.type)
+            .replace(/\|/g, '\\|')
+            .replace(/\\\\\|/g, '\\|');
           return `| \`${prop.name}\`${prop.required ? ' (required)' : ''} | \`${type}\` | ${prop.default ? `\`${prop.default}\`` : ''} | ${prop.description.replace(/\n+/g, ' ')} |`;
         })
         .join('\n');
@@ -126,19 +141,39 @@ export async function componentMarkdown(slug) {
     '```tsx\n' + exampleSource(slug, meta.examples[0]?.file ?? 'default') + '\n```',
     '## When to use\n\n' + meta.whenToUse.map((line) => `- ${line}`).join('\n'),
     '## When not to use\n\n' +
-      meta.whenNotToUse.map((item) => `- ${item.text}${item.use ? ` Use [${item.use}](${item.use}.md) instead.` : ''}`).join('\n'),
+      meta.whenNotToUse
+        .map(
+          (item) =>
+            `- ${item.text}${item.use ? ` Use [${item.use}](${item.use}.md) instead.` : ''}`,
+        )
+        .join('\n'),
   ];
   const guidance = mdxToMarkdown(guidanceSource(slug), { slug });
   if (guidance) parts.push(guidance);
-  const shown = new Set([meta.examples[0]?.file, ...[...guidanceSource(slug).matchAll(/<Example\s+name="([^"]+)"/g)].map((m) => m[1])]);
+  const shown = new Set([
+    meta.examples[0]?.file,
+    ...[...guidanceSource(slug).matchAll(/<Example\s+name="([^"]+)"/g)].map((m) => m[1]),
+  ]);
   const rest = meta.examples.filter((example) => !shown.has(example.file));
   if (rest.length) {
-    parts.push('## Examples\n\n' + rest.map((example) => `### ${example.title}\n\n${example.description ? `${example.description}\n\n` : ''}\`\`\`tsx\n${exampleSource(slug, example.file)}\n\`\`\``).join('\n\n'));
+    parts.push(
+      '## Examples\n\n' +
+        rest
+          .map(
+            (example) =>
+              `### ${example.title}\n\n${example.description ? `${example.description}\n\n` : ''}\`\`\`tsx\n${exampleSource(slug, example.file)}\n\`\`\``,
+          )
+          .join('\n\n'),
+    );
   }
-  if (meta.content?.length) parts.push('## Content\n\n' + meta.content.map((line) => `- ${line}`).join('\n'));
+  if (meta.content?.length)
+    parts.push('## Content\n\n' + meta.content.map((line) => `- ${line}`).join('\n'));
   parts.push('## Accessibility\n\n' + meta.accessibility.map((line) => `- ${line}`).join('\n'));
   parts.push('## Props\n\n' + propsMarkdown(api));
-  if (meta.related?.length) parts.push('## Related\n\n' + meta.related.map((related) => `- [${related}](${related}.md)`).join('\n'));
+  if (meta.related?.length)
+    parts.push(
+      '## Related\n\n' + meta.related.map((related) => `- [${related}](${related}.md)`).join('\n'),
+    );
   return parts.join('\n\n') + '\n';
 }
 
@@ -147,10 +182,13 @@ export function docPages() {
   for (const section of SECTIONS) {
     const dir = join(docsDir, section.id);
     if (!existsSync(dir)) continue;
-    for (const file of readdirSync(dir).filter((name) => name.endsWith('.mdx') || name.endsWith('.md'))) {
+    for (const file of readdirSync(dir).filter(
+      (name) => name.endsWith('.mdx') || name.endsWith('.md'),
+    )) {
       const source = readFileSync(join(dir, file), 'utf8');
       const front = /^---\n([\s\S]*?)\n---/.exec(source)?.[1] ?? '';
-      const field = (name) => new RegExp(`^${name}:\\s*(.*)$`, 'm').exec(front)?.[1]?.replace(/^['"]|['"]$/g, '');
+      const field = (name) =>
+        new RegExp(`^${name}:\\s*(.*)$`, 'm').exec(front)?.[1]?.replace(/^['"]|['"]$/g, '');
       pages.push({
         section: section.id,
         slug: file.replace(/\.mdx?$/, ''),
@@ -184,7 +222,8 @@ export async function llmsIndex({ base = '' } = {}) {
     const inSection = pages.filter((page) => page.section === section.id);
     if (!inSection.length) continue;
     lines.push(`## ${section.title}`, '');
-    for (const page of inSection) lines.push(`- [${page.title}](${base}/${page.path}.md): ${page.description}`);
+    for (const page of inSection)
+      lines.push(`- [${page.title}](${base}/${page.path}.md): ${page.description}`);
     lines.push('');
   }
   const metas = await Promise.all(componentSlugs().map(loadMeta));
@@ -192,15 +231,41 @@ export async function llmsIndex({ base = '' } = {}) {
     const inCategory = metas.filter((meta) => meta.category === category);
     if (!inCategory.length) continue;
     lines.push(`## Components: ${title}`, '');
-    for (const meta of inCategory) lines.push(`- [${meta.name}](${base}/components/${meta.slug}.md): ${meta.description}`);
+    for (const meta of inCategory)
+      lines.push(`- [${meta.name}](${base}/components/${meta.slug}.md): ${meta.description}`);
     lines.push('');
   }
-  lines.push('## Optional', '', `- [Design tokens](${base}/tokens.md): every public token with its light and dark value`, `- [Full documentation in one file](${base}/llms-full.txt)`, '');
+  lines.push(
+    '## Optional',
+    '',
+    `- [Design tokens](${base}/tokens.md): every public token with its light and dark value`,
+    `- [Full documentation in one file](${base}/llms-full.txt)`,
+    '',
+  );
   return lines.join('\n');
 }
 
 export function tokensMarkdown() {
-  const groups = ['color.bg', 'color.fg', 'color.border', 'color.accent', 'color.critical', 'color.success', 'color.warning', 'color.info', 'color.data', 'shadow', 'space', 'radius', 'font', 'size', 'duration', 'easing', 'layout', 'z'];
+  const groups = [
+    'color.bg',
+    'color.fg',
+    'color.border',
+    'color.accent',
+    'color.critical',
+    'color.success',
+    'color.warning',
+    'color.info',
+    'color.data',
+    'shadow',
+    'space',
+    'radius',
+    'font',
+    'size',
+    'duration',
+    'easing',
+    'layout',
+    'z',
+  ];
   return `# Design tokens\n\n> Every public token. Components read semantic tokens; products should too.\n\n${groups.map((group) => `## ${group}\n\n${tokenTable(group)}`).join('\n\n')}\n`;
 }
 

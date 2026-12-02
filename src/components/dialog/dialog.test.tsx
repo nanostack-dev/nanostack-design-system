@@ -48,7 +48,12 @@ test('submits the form from the footer', async () => {
   const onSubmit = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
   const screen = await render(
     <DesignSystemProvider>
-      <Dialog defaultOpen title="Create key" onSubmit={onSubmit} footer={<Button type="submit">Create key</Button>}>
+      <Dialog
+        defaultOpen
+        title="Create key"
+        onSubmit={onSubmit}
+        footer={<Button type="submit">Create key</Button>}
+      >
         <input aria-label="Name" defaultValue="ci" />
       </Dialog>
     </DesignSystemProvider>,

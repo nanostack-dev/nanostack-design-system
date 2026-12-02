@@ -15,7 +15,10 @@ export default function Example() {
         </>
       }
     >
-      <Text tone="muted">Update every service that verifies Checkout webhook signatures before the old secret expires.</Text>
+      <Text tone="muted">
+        Update every service that verifies Checkout webhook signatures before the old secret
+        expires.
+      </Text>
     </Dialog>
   );
 }

@@ -20,7 +20,12 @@ export interface HeadingProps extends NoStyleProps, DomProps {
 export function Heading({ level, size, truncate, children, ...rest }: HeadingProps) {
   const Element = `h${level}` as const;
   return (
-    <Element {...rest} className="ns-heading" data-size={size ?? level} data-truncate={truncate || undefined}>
+    <Element
+      {...rest}
+      className="ns-heading"
+      data-size={size ?? level}
+      data-truncate={truncate || undefined}
+    >
       {children}
     </Element>
   );

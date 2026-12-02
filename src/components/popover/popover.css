@@ -5,8 +5,12 @@
     inline-size: var(--_width);
     padding: var(--ns-space-4);
 
-    &[data-size='sm'] { --_width: var(--ns-size-popover-sm); }
-    &[data-size='lg'] { --_width: var(--ns-size-popover-lg); }
+    &[data-size='sm'] {
+      --_width: var(--ns-size-popover-sm);
+    }
+    &[data-size='lg'] {
+      --_width: var(--ns-size-popover-lg);
+    }
   }
   .ns-popover-title {
     margin: 0 0 var(--ns-space-3);

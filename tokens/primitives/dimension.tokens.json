@@ -21,19 +21,58 @@
   },
   "radius": {
     "$type": "dimension",
-    "none": { "$value": { "value": 0, "unit": "px" }, "$description": "Square corners: tables cells, full-bleed panels." },
-    "xs": { "$value": { "value": 4, "unit": "px" }, "$description": "Checkboxes, inline code, keyboard keys." },
-    "sm": { "$value": { "value": 6, "unit": "px" }, "$description": "Menu items, small controls, tooltips." },
+    "none": {
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "Square corners: tables cells, full-bleed panels."
+    },
+    "xs": {
+      "$value": { "value": 4, "unit": "px" },
+      "$description": "Checkboxes, inline code, keyboard keys."
+    },
+    "sm": {
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "Menu items, small controls, tooltips."
+    },
     "md": { "$value": { "value": 10, "unit": "px" }, "$description": "Buttons, inputs, selects." },
-    "lg": { "$value": { "value": 14, "unit": "px" }, "$description": "Cards, popovers, dialogs, sheets." },
-    "xl": { "$value": { "value": 20, "unit": "px" }, "$description": "Large feature surfaces and empty states." },
-    "full": { "$value": { "value": 9999, "unit": "px" }, "$description": "Pills: badges, avatars, switches." }
+    "lg": {
+      "$value": { "value": 14, "unit": "px" },
+      "$description": "Cards, popovers, dialogs, sheets."
+    },
+    "xl": {
+      "$value": { "value": 20, "unit": "px" },
+      "$description": "Large feature surfaces and empty states."
+    },
+    "full": {
+      "$value": { "value": 9999, "unit": "px" },
+      "$description": "Pills: badges, avatars, switches."
+    }
   },
   "font": {
     "family": {
       "$type": "fontFamily",
-      "sans": { "$value": ["Instrument Sans Variable", "Instrument Sans", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "sans-serif"], "$description": "Text and interface." },
-      "mono": { "$value": ["Geist Mono Variable", "Geist Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"], "$description": "Code, identifiers, request paths and measurements." }
+      "sans": {
+        "$value": [
+          "Instrument Sans Variable",
+          "Instrument Sans",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif"
+        ],
+        "$description": "Text and interface."
+      },
+      "mono": {
+        "$value": [
+          "Geist Mono Variable",
+          "Geist Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace"
+        ],
+        "$description": "Code, identifiers, request paths and measurements."
+      }
     },
     "weight": {
       "$type": "fontWeight",
@@ -68,25 +107,49 @@
     },
     "tracking": {
       "$type": "dimension",
-      "tight": { "$value": { "value": -0.01, "unit": "em" }, "$description": "Headings 18 to 24 px." },
-      "tighter": { "$value": { "value": -0.02, "unit": "em" }, "$description": "Headings 30 px and up." },
+      "tight": {
+        "$value": { "value": -0.01, "unit": "em" },
+        "$description": "Headings 18 to 24 px."
+      },
+      "tighter": {
+        "$value": { "value": -0.02, "unit": "em" },
+        "$description": "Headings 30 px and up."
+      },
       "normal": { "$value": { "value": 0, "unit": "em" } }
     }
   },
   "duration": {
     "$type": "duration",
-    "instant": { "$value": { "value": 0, "unit": "ms" }, "$description": "Keyboard-driven changes." },
-    "fast": { "$value": { "value": 120, "unit": "ms" }, "$description": "Hover, press, small popovers." },
+    "instant": {
+      "$value": { "value": 0, "unit": "ms" },
+      "$description": "Keyboard-driven changes."
+    },
+    "fast": {
+      "$value": { "value": 120, "unit": "ms" },
+      "$description": "Hover, press, small popovers."
+    },
     "base": { "$value": { "value": 180, "unit": "ms" }, "$description": "Menus, selects, tabs." },
     "slow": { "$value": { "value": 260, "unit": "ms" }, "$description": "Dialogs, sheets." },
     "slower": { "$value": { "value": 400, "unit": "ms" }, "$description": "Toasts entering." },
-    "spin": { "$value": { "value": 700, "unit": "ms" }, "$description": "One turn of a spinner. Not zeroed under reduced motion." },
-    "spin-reduced": { "$value": { "value": 1600, "unit": "ms" }, "$description": "One turn of a spinner under reduced motion." },
-    "shimmer": { "$value": { "value": 1600, "unit": "ms" }, "$description": "One pass of a skeleton shimmer." }
+    "spin": {
+      "$value": { "value": 700, "unit": "ms" },
+      "$description": "One turn of a spinner. Not zeroed under reduced motion."
+    },
+    "spin-reduced": {
+      "$value": { "value": 1600, "unit": "ms" },
+      "$description": "One turn of a spinner under reduced motion."
+    },
+    "shimmer": {
+      "$value": { "value": 1600, "unit": "ms" },
+      "$description": "One pass of a skeleton shimmer."
+    }
   },
   "easing": {
     "$type": "cubicBezier",
-    "out": { "$value": [0.23, 1, 0.32, 1], "$description": "Entering and responding. The default." },
+    "out": {
+      "$value": [0.23, 1, 0.32, 1],
+      "$description": "Entering and responding. The default."
+    },
     "in-out": { "$value": [0.77, 0, 0.175, 1], "$description": "Moving on screen." },
     "drawer": { "$value": [0.32, 0.72, 0, 1], "$description": "Sheets and drawers." }
   },

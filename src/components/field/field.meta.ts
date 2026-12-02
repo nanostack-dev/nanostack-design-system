@@ -5,8 +5,11 @@ export default defineMeta({
   slug: 'field',
   category: 'forms',
   status: 'beta',
-  description: 'Labels a form control and shows its help text and error; FieldGroup labels a set of controls.',
-  whenToUse: ['Around every Input, Textarea, Select, Combobox and single Switch or Checkbox in a form.'],
+  description:
+    'Labels a form control and shows its help text and error; FieldGroup labels a set of controls.',
+  whenToUse: [
+    'Around every Input, Textarea, Select, Combobox and single Switch or Checkbox in a form.',
+  ],
   whenNotToUse: [
     { text: 'A whole form section with a title and explanation.', use: 'form-section' },
   ],

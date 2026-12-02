@@ -24,7 +24,9 @@ export default defineMeta({
     'Leading icons are hidden from screen readers; leading text such as https:// is read.',
     'Focus shows on any focus, not only keyboard focus, because text entry needs a visible caret area.',
   ],
-  content: ['Placeholders show an example value ("https://hooks.acme.dev"), never the label or an instruction.'],
+  content: [
+    'Placeholders show an example value ("https://hooks.acme.dev"), never the label or an instruction.',
+  ],
   related: ['field', 'textarea', 'select'],
   since: '1.0.0',
   baseUi: 'input',

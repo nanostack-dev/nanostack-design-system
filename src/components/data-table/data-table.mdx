@@ -1,0 +1,30 @@
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+Pass `onRowOpen` to open a row in a `Sheet` without leaving the list; keep the open row in the URL so it can be shared, and pass its id as `activeRowId` to highlight it.
+
+<Example name="open-row" />
+
+With `selectable`, a bar above the table counts the selection and holds `bulkActions`. Selection survives sorting and paging; clear it after a bulk action runs.
+
+<Example name="selection" />
+
+Sorting is done on the rows you pass. When the server sorts and pages, set `sortMode="server"`, control `sort`, and fetch again in `onSortChange`.
+
+## Composition
+
+Put a `FilterBar` above the table and a `Pagination` in `footer`. The page header owns the primary action ("New flow"); the table never does.
+
+## Best practices
+
+<DoDont
+  do="Open rows in a sheet and keep people in the list."
+  dont="Put a row of action buttons in every row; use a menu in the last column."
+/>
+<DoDont
+  do="Show at most seven columns; move the rest to the sheet."
+  dont="Scroll a list page sideways."
+/>

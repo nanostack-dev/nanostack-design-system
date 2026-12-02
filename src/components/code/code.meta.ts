@@ -13,7 +13,9 @@ export default defineMeta({
   ],
   exports: ['Code'],
   examples: [{ file: 'default', title: 'Default' }],
-  accessibility: ['Screen readers read the text as written; spell out symbols that matter in the surrounding sentence.'],
+  accessibility: [
+    'Screen readers read the text as written; spell out symbols that matter in the surrounding sentence.',
+  ],
   related: ['code-block', 'kbd', 'text'],
   since: '1.0.0',
 });

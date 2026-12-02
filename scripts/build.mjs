@@ -8,7 +8,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { join } from 'node:path';
 
 import react from '@vitejs/plugin-react';
-import { bundle } from 'lightningcss';
+import { Features, bundle } from 'lightningcss';
 import { build } from 'vite';
 
 const root = new URL('../', import.meta.url).pathname;
@@ -25,7 +25,8 @@ execFileSync('node', [join(root, 'scripts/components/sync.mjs'), '--check'], { s
 rmSync(dist, { recursive: true, force: true });
 
 const entries = { index: join(root, 'src/index.ts') };
-if (existsSync(join(root, 'src/eslint/index.ts'))) entries['eslint/index'] = join(root, 'src/eslint/index.ts');
+if (existsSync(join(root, 'src/eslint/index.ts')))
+  entries['eslint/index'] = join(root, 'src/eslint/index.ts');
 
 await build({
   root,
@@ -46,18 +47,23 @@ await build({
   },
 });
 
-execFileSync(join(root, 'node_modules/.bin/tsc'), ['-p', join(root, 'tsconfig.build.json')], { stdio: 'inherit' });
+execFileSync(join(root, 'node_modules/.bin/tsc'), ['-p', join(root, 'tsconfig.build.json')], {
+  stdio: 'inherit',
+});
 
 const { code } = bundle({
   filename: join(root, 'src/styles/index.css'),
   minify: true,
   sourceMap: false,
-  // Baseline 2024: nesting, :has(), @layer, oklch and logical properties need no fallback.
+  // Baseline 2024: :has(), @layer, oklch and logical properties need no fallback. Nesting is
+  // compiled anyway, so products get flat selectors whatever their own CSS pipeline does.
   targets: { chrome: 120 << 16, safari: (17 << 16) | (2 << 8), firefox: 128 << 16 },
+  include: Features.Nesting,
 });
 writeFileSync(join(dist, 'styles.css'), code);
 
-for (const file of ['fonts.css', 'tailwind.css']) cpSync(join(root, 'src/styles', file), join(dist, file));
+for (const file of ['fonts.css', 'tailwind.css'])
+  cpSync(join(root, 'src/styles', file), join(dist, file));
 cpSync(join(root, 'src/tokens/tokens.json'), join(dist, 'tokens.json'));
 
 const llms = join(root, 'generated/llms');

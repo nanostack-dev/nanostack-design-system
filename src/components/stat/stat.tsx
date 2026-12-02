@@ -26,7 +26,15 @@ export interface StatProps extends NoStyleProps {
 }
 
 /** A key figure with its label and, optionally, its change. */
-export function Stat({ label, value, change, trend = 'neutral', description, size = 'md', ...rest }: StatProps) {
+export function Stat({
+  label,
+  value,
+  change,
+  trend = 'neutral',
+  description,
+  size = 'md',
+  ...rest
+}: StatProps) {
   return (
     <div {...rest} className="ns-stat" data-size={size}>
       <dl className="ns-stat-list">

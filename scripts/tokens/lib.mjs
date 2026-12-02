@@ -15,7 +15,13 @@ export function flatten(tree, prefix = [], inherited) {
     if (key.startsWith('$') || node === null || typeof node !== 'object') continue;
     const path = [...prefix, key];
     if ('$value' in node) {
-      out.push({ path, type: node.$type ?? type, value: node.$value, description: node.$description, deprecated: node.$deprecated });
+      out.push({
+        path,
+        type: node.$type ?? type,
+        value: node.$value,
+        description: node.$description,
+        deprecated: node.$deprecated,
+      });
     }
     out.push(...flatten(node, path, node.$type ?? type));
   }
@@ -66,7 +72,15 @@ export function toCss(type, v, map) {
     case 'duration':
       return dim(val);
     case 'fontFamily':
-      return val.map((f) => (/[\s-]/.test(f) && !f.startsWith('ui-') && !['sans-serif', 'monospace', 'system-ui', '-apple-system'].includes(f) ? `"${f}"` : f)).join(', ');
+      return val
+        .map((f) =>
+          /[\s-]/.test(f) &&
+          !f.startsWith('ui-') &&
+          !['sans-serif', 'monospace', 'system-ui', '-apple-system'].includes(f)
+            ? `"${f}"`
+            : f,
+        )
+        .join(', ');
     case 'fontWeight':
     case 'number':
       return String(val);
@@ -74,7 +88,10 @@ export function toCss(type, v, map) {
       return `cubic-bezier(${val.join(', ')})`;
     case 'shadow':
       return val
-        .map((s) => `${dim(s.offsetX)} ${dim(s.offsetY)} ${dim(s.blur)} ${dim(s.spread)} ${colorOf(resolve(s.color, map))}`)
+        .map(
+          (s) =>
+            `${dim(s.offsetX)} ${dim(s.offsetY)} ${dim(s.blur)} ${dim(s.spread)} ${colorOf(resolve(s.color, map))}`,
+        )
         .join(', ');
     default:
       throw new Error(`Unsupported token type ${type}`);

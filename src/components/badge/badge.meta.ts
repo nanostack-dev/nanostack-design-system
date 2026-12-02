@@ -6,7 +6,10 @@ export default defineMeta({
   category: 'feedback',
   status: 'beta',
   description: 'A short, non-interactive label for a status or a category.',
-  whenToUse: ['The status of an object (Active, Paused, Failing).', 'A count or a short category next to a title.'],
+  whenToUse: [
+    'The status of an object (Active, Paused, Failing).',
+    'A count or a short category next to a title.',
+  ],
   whenNotToUse: [
     { text: 'Something people click to filter or remove.', use: 'button' },
     { text: 'A message that needs a sentence.', use: 'alert' },

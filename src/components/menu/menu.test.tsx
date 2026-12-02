@@ -2,7 +2,13 @@ import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 
-import { Button, DesignSystemProvider, Menu, MenuCheckboxItem, MenuItem } from '@nanostackorg/design-system';
+import {
+  Button,
+  DesignSystemProvider,
+  Menu,
+  MenuCheckboxItem,
+  MenuItem,
+} from '@nanostackorg/design-system';
 
 test('opens from the keyboard, runs an item and closes', async () => {
   const onDuplicate = vi.fn();
@@ -34,5 +40,7 @@ test('a checkbox item reports its state and keeps the menu open', async () => {
   await screen.getByRole('button', { name: 'View' }).click();
   await screen.getByRole('menuitemcheckbox', { name: 'Show skipped steps' }).click();
   expect(onCheckedChange).toHaveBeenCalledWith(true);
-  await expect.element(screen.getByRole('menuitemcheckbox')).toHaveAttribute('aria-checked', 'true');
+  await expect
+    .element(screen.getByRole('menuitemcheckbox'))
+    .toHaveAttribute('aria-checked', 'true');
 });

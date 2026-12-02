@@ -1,6 +1,6 @@
 # 0001: Own the shadcn code and close the component API
 
-Status: accepted, 2026-09-28. Ships in 0.2.0.
+Status: accepted, 2026-09-28. Ships in 0.2.0. Points 1, 2 and 7 superseded by [0005](0005-rebuild-as-field.md) in 1.0.0-beta.0; the closed API (points 3–6) stands.
 
 ## Context
 

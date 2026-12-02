@@ -6,7 +6,10 @@ export default defineMeta({
   category: 'layout',
   status: 'beta',
   description: 'Places children in a row with even gaps and wraps them when space runs out.',
-  whenToUse: ['Button groups, badges, filter chips, a title next to its status.', 'A header with content at both ends: justify="between".'],
+  whenToUse: [
+    'Button groups, badges, filter chips, a title next to its status.',
+    'A header with content at both ends: justify="between".',
+  ],
   whenNotToUse: [
     { text: 'Placing items in a column.', use: 'stack' },
     { text: 'A grid of cards.', use: 'grid' },
@@ -16,7 +19,9 @@ export default defineMeta({
     { file: 'default', title: 'Default' },
     { file: 'between', title: 'Both ends' },
   ],
-  accessibility: ['Adds no semantics. Reading order follows source order, so keep the visual and source order the same.'],
+  accessibility: [
+    'Adds no semantics. Reading order follows source order, so keep the visual and source order the same.',
+  ],
   related: ['stack', 'grid'],
   since: '1.0.0',
 });

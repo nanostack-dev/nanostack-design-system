@@ -1,6 +1,14 @@
 import { ArrowSquareOut, CaretDown, FolderSimple, Play } from '@phosphor-icons/react';
 
-import { Button, Menu, MenuGroup, MenuItem, MenuLinkItem, MenuSeparator, MenuSubmenu } from '@nanostackorg/design-system';
+import {
+  Button,
+  Menu,
+  MenuGroup,
+  MenuItem,
+  MenuLinkItem,
+  MenuSeparator,
+  MenuSubmenu,
+} from '@nanostackorg/design-system';
 
 export default function Example() {
   return (

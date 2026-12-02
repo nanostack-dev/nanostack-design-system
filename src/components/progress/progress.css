@@ -1,0 +1,85 @@
+@layer ns.components {
+  .ns-progress {
+    --_fill: var(--ns-color-accent-solid);
+    --_height: var(--ns-space-2);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-2);
+    min-inline-size: 0;
+
+    &[data-size='sm'] {
+      --_height: var(--ns-space-1);
+    }
+    &[data-tone='neutral'] {
+      --_fill: var(--ns-color-fg-muted);
+    }
+    &[data-tone='success'] {
+      --_fill: var(--ns-color-success-solid);
+    }
+    &[data-tone='warning'] {
+      --_fill: var(--ns-color-warning-solid);
+    }
+    &[data-tone='critical'] {
+      --_fill: var(--ns-color-critical-solid);
+    }
+  }
+  .ns-progress-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ns-space-3);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+  }
+  .ns-progress-label {
+    min-inline-size: 0;
+    color: var(--ns-color-fg-default);
+    font-weight: var(--ns-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+  .ns-progress-value {
+    flex-shrink: 0;
+    color: var(--ns-color-fg-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  .ns-progress-track {
+    position: relative;
+    overflow: hidden;
+    block-size: var(--_height);
+    border-radius: var(--ns-radius-full);
+    background: var(--ns-color-border-default);
+  }
+  .ns-progress-indicator {
+    block-size: 100%;
+    border-radius: var(--ns-radius-full);
+    background: var(--_fill);
+    transition: inline-size var(--ns-duration-slow) var(--ns-easing-out);
+  }
+  /* Unknown total: a short bar travels across the track. Only transform moves. */
+  .ns-progress[data-indeterminate] .ns-progress-indicator,
+  .ns-progress-track[data-indeterminate] .ns-progress-indicator {
+    inline-size: 40%;
+    animation: ns-progress-travel var(--ns-duration-shimmer) var(--ns-easing-in-out) infinite;
+  }
+
+  /* Reduced motion keeps an unknown total visible without movement: a full, faded bar. */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-progress[data-indeterminate] .ns-progress-indicator,
+    .ns-progress-track[data-indeterminate] .ns-progress-indicator {
+      inline-size: 100%;
+      animation: none;
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes ns-progress-travel {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}

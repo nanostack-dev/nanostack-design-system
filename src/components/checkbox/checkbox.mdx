@@ -1,0 +1,26 @@
+## Variants
+
+<Example name="group" />
+
+A `CheckboxGroup` keeps the checked values as a list. Wrap it in a `FieldGroup` so the legend names the set.
+
+<Example name="select-all" />
+
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+A checkbox changes a value that is saved with the form, unlike a Switch, which applies at once. Use `indeterminate` for a parent that stands for a partly chosen list; give the group `allValues` and the parent `parent` and the group keeps them in sync.
+
+## Best practices
+
+<DoDont
+  do="Write labels that read true when ticked: Email me when a run fails."
+  dont="Write negative labels such as Do not send emails."
+/>
+<DoDont
+  do="Use labelHidden for the checkbox in a table row, with the row's name in the label."
+  dont="Leave a checkbox without any label."
+/>

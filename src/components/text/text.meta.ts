@@ -6,7 +6,9 @@ export default defineMeta({
   category: 'typography',
   status: 'beta',
   description: 'Body text with a size, colour role and weight from the type scale.',
-  whenToUse: ['Every paragraph, description, label and value outside a component that sets its own text.'],
+  whenToUse: [
+    'Every paragraph, description, label and value outside a component that sets its own text.',
+  ],
   whenNotToUse: [
     { text: 'Titles of pages and sections.', use: 'heading' },
     { text: 'A code identifier inside a sentence.', use: 'code' },

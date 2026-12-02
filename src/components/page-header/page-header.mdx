@@ -1,0 +1,26 @@
+## Behaviour
+
+On narrow screens the actions wrap under the title and the meta row wraps onto several lines. Keep the primary button last so it stays at the end of the group.
+
+## Composition
+
+A list page has a title, a description and one primary action. A detail page adds a breadcrumb, status and owner in `meta`, and link tabs for its sections (Overview, Runs, Settings).
+
+<Example name="detail" />
+
+Creating an object happens on its own page, with its own URL. Its header has the breadcrumb back to the list and no actions: Cancel and Create live in the sticky `FormActions` bar at the bottom of the form.
+
+<Example name="create" />
+
+Editing an existing object happens in its Settings tab, which reuses the create form split into `FormSection`s that save on their own.
+
+## Best practices
+
+<DoDont
+  do="Put one primary button in actions, after the secondary ones."
+  dont="Add two solid accent buttons, or a row of six buttons: move the rest into a menu."
+/>
+<DoDont
+  do="Use the page title for the name of the object."
+  dont='Repeat the breadcrumb in the title: "Flows / Checkout / Settings".'
+/>

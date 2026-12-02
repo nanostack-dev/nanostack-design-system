@@ -26,8 +26,12 @@
       transform var(--ns-duration-slow) var(--ns-easing-out),
       opacity var(--ns-duration-slow) var(--ns-easing-out);
 
-    &[data-size='sm'] { --_width: var(--ns-size-dialog-sm); }
-    &[data-size='lg'] { --_width: var(--ns-size-dialog-lg); }
+    &[data-size='sm'] {
+      --_width: var(--ns-size-dialog-sm);
+    }
+    &[data-size='lg'] {
+      --_width: var(--ns-size-dialog-lg);
+    }
 
     &[data-starting-style],
     &[data-ending-style] {

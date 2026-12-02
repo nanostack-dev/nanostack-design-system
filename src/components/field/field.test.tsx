@@ -21,5 +21,7 @@ test('marks optional fields in the label', async () => {
       <Input />
     </Field>,
   );
-  await expect.element(screen.getByRole('textbox', { name: 'Description (optional)' })).toBeInTheDocument();
+  await expect
+    .element(screen.getByRole('textbox', { name: 'Description (optional)' }))
+    .toBeInTheDocument();
 });

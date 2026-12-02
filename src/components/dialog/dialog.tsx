@@ -70,9 +70,15 @@ export function Dialog({
       <div className="ns-dialog-header">
         <div className="ns-dialog-heading">
           <BaseDialog.Title className="ns-dialog-title">{title}</BaseDialog.Title>
-          {description ? <BaseDialog.Description className="ns-dialog-description">{description}</BaseDialog.Description> : null}
+          {description ? (
+            <BaseDialog.Description className="ns-dialog-description">
+              {description}
+            </BaseDialog.Description>
+          ) : null}
         </div>
-        <BaseDialog.Close render={<IconButton icon={<X />} label="Close" size="sm" variant="ghost" />} />
+        <BaseDialog.Close
+          render={<IconButton icon={<X />} label="Close" size="sm" variant="ghost" />}
+        />
       </div>
       {children ? <div className="ns-dialog-body">{children}</div> : null}
       {footer ? <div className="ns-dialog-footer">{footer}</div> : null}

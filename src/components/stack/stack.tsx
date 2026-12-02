@@ -31,7 +31,14 @@ export interface StackProps extends NoStyleProps, DomProps {
 }
 
 /** Arranges children in a column with even gaps. Components have no margins; Stack spaces them. */
-export function Stack({ gap = 4, align = 'stretch', justify = 'start', as: Element = 'div', children, ...rest }: StackProps) {
+export function Stack({
+  gap = 4,
+  align = 'stretch',
+  justify = 'start',
+  as: Element = 'div',
+  children,
+  ...rest
+}: StackProps) {
   return (
     <Element
       {...rest}

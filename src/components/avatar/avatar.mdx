@@ -1,0 +1,28 @@
+## Variants
+
+Use `circle` for people and `square` for workspaces and organizations, so the two never look alike in a switcher. Sizes match controls: `xs` and `sm` in dense rows, `md` next to text, `lg` in headers.
+
+<Example name="sizes" />
+
+The colour comes from the name, so the same person has the same colour everywhere without any setup.
+
+## Behaviour
+
+Pass `src` for a picture. The initials show while it loads and stay if it fails.
+
+<Example name="images" />
+
+`AvatarGroup` overlaps the avatars and replaces everything past `max` with a count.
+
+<Example name="group" />
+
+## Best practices
+
+<DoDont
+  do="Pass the full name and let the component make the initials."
+  dont='Pass "MO" as the name; screen readers read it letter by letter.'
+/>
+<DoDont
+  do="Set decorative when the name is written beside the avatar."
+  dont="Repeat the name for screen readers in a table row that already shows it."
+/>

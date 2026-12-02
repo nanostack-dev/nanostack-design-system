@@ -11,7 +11,9 @@ test('calls onClick from the keyboard', async () => {
   await userEvent.keyboard('{Enter}');
   await userEvent.keyboard(' ');
   expect(onClick).toHaveBeenCalledTimes(2);
-  await expect.element(screen.getByRole('button', { name: 'Save flow' })).toHaveAttribute('type', 'button');
+  await expect
+    .element(screen.getByRole('button', { name: 'Save flow' }))
+    .toHaveAttribute('type', 'button');
 });
 
 test('a loading button stays focusable, is busy and ignores clicks', async () => {

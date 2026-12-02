@@ -1,0 +1,114 @@
+@layer ns.components {
+  .ns-skeleton {
+    --_w: 100%;
+    --_h: var(--ns-size-control-md);
+
+    position: relative;
+    display: block;
+    overflow: hidden;
+    inline-size: var(--_w);
+    block-size: var(--_h);
+    border-radius: var(--ns-radius-sm);
+    background: var(--ns-color-bg-subtle);
+
+    /* The shimmer is a soft highlight that slides across; only transform moves. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, var(--ns-color-bg-hover), transparent);
+      transform: translateX(-100%);
+      animation: ns-shimmer var(--ns-duration-shimmer) var(--ns-easing-in-out) infinite;
+    }
+
+    &[data-width='1/4'] {
+      --_w: 25%;
+    }
+    &[data-width='1/2'] {
+      --_w: 50%;
+    }
+    &[data-width='3/4'] {
+      --_w: 75%;
+    }
+
+    &[data-shape='text'] {
+      --_h: var(--ns-font-size-md);
+    }
+    &[data-shape='rect'] {
+      border-radius: var(--ns-radius-md);
+
+      &[data-height='sm'] {
+        --_h: var(--ns-size-control-md);
+      }
+      &[data-height='md'] {
+        --_h: var(--ns-space-16);
+      }
+      &[data-height='lg'] {
+        --_h: var(--ns-space-20);
+      }
+      &[data-height='xl'] {
+        --_h: calc(2 * var(--ns-space-20));
+      }
+    }
+    &[data-shape='circle'] {
+      --_d: var(--ns-size-control-md);
+
+      flex-shrink: 0;
+      inline-size: var(--_d);
+      block-size: var(--_d);
+      border-radius: var(--ns-radius-full);
+
+      &[data-size='xs'] {
+        --_d: var(--ns-size-control-xs);
+      }
+      &[data-size='sm'] {
+        --_d: var(--ns-size-control-sm);
+      }
+      &[data-size='lg'] {
+        --_d: var(--ns-size-control-lg);
+      }
+    }
+    &[data-last] {
+      --_w: 60%;
+    }
+  }
+
+  .ns-skeleton-lines {
+    --_w: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-2);
+    inline-size: var(--_w);
+
+    &[data-width='1/4'] {
+      --_w: 25%;
+    }
+    &[data-width='1/2'] {
+      --_w: 50%;
+    }
+    &[data-width='3/4'] {
+      --_w: 75%;
+    }
+
+    & > .ns-skeleton {
+      inline-size: 100%;
+    }
+    & > .ns-skeleton[data-last] {
+      inline-size: 60%;
+    }
+  }
+
+  /* The shimmer duration token is not zeroed globally, so the placeholder stands still here. */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-skeleton::after {
+      animation: none;
+    }
+  }
+
+  @keyframes ns-shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
+}

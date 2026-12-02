@@ -1,0 +1,10 @@
+@layer ns.components {
+  .ns-copy-button {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    &[data-copied] .ns-button {
+      color: var(--ns-color-success-text);
+    }
+  }
+}

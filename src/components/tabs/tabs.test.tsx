@@ -19,8 +19,12 @@ test('moves between tabs with the arrow keys and shows the panel', async () => {
   await expect.element(screen.getByRole('tablist', { name: 'Flow sections' })).toBeInTheDocument();
   await userEvent.tab();
   await userEvent.keyboard('{ArrowRight}{Enter}');
-  await expect.element(screen.getByRole('tab', { name: 'Runs' })).toHaveAttribute('aria-selected', 'true');
-  await expect.element(screen.getByRole('tabpanel', { name: 'Runs' })).toHaveTextContent('Runs panel');
+  await expect
+    .element(screen.getByRole('tab', { name: 'Runs' }))
+    .toHaveAttribute('aria-selected', 'true');
+  await expect
+    .element(screen.getByRole('tabpanel', { name: 'Runs' }))
+    .toHaveTextContent('Runs panel');
   expect(onValueChange).toHaveBeenCalledWith('runs');
 });
 
@@ -40,6 +44,10 @@ test('link tabs render through the provider link component', async () => {
       </Tabs>
     </DesignSystemProvider>,
   );
-  await expect.element(screen.getByRole('tab', { name: 'Runs' })).toHaveAttribute('href', '/flows/1/runs');
-  await expect.element(screen.getByRole('tab', { name: 'Runs' })).toHaveAttribute('data-router', '');
+  await expect
+    .element(screen.getByRole('tab', { name: 'Runs' }))
+    .toHaveAttribute('href', '/flows/1/runs');
+  await expect
+    .element(screen.getByRole('tab', { name: 'Runs' }))
+    .toHaveAttribute('data-router', '');
 });

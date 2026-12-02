@@ -28,13 +28,29 @@ export interface MenuProps extends NoStyleProps {
 }
 
 /** A list of actions or options that opens from a button. */
-export function Menu({ trigger, children, side = 'bottom', align = 'start', open, onOpenChange }: MenuProps) {
+export function Menu({
+  trigger,
+  children,
+  side = 'bottom',
+  align = 'start',
+  open,
+  onOpenChange,
+}: MenuProps) {
   const container = usePortalContainer();
   return (
-    <BaseMenu.Root open={open} onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}>
+    <BaseMenu.Root
+      open={open}
+      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
+    >
       <BaseMenu.Trigger render={trigger} />
       <BaseMenu.Portal container={container}>
-        <BaseMenu.Positioner className="ns-popup-positioner" side={side} align={align} sideOffset={6} collisionPadding={8}>
+        <BaseMenu.Positioner
+          className="ns-popup-positioner"
+          side={side}
+          align={align}
+          sideOffset={6}
+          collisionPadding={8}
+        >
           <BaseMenu.Popup className="ns-popup ns-menu">{children}</BaseMenu.Popup>
         </BaseMenu.Positioner>
       </BaseMenu.Portal>
@@ -89,9 +105,23 @@ export interface MenuItemProps extends NoStyleProps {
 }
 
 /** An action in a menu. */
-export function MenuItem({ children, onClick, icon, hint, tone = 'neutral', disabled, keepOpen = false }: MenuItemProps) {
+export function MenuItem({
+  children,
+  onClick,
+  icon,
+  hint,
+  tone = 'neutral',
+  disabled,
+  keepOpen = false,
+}: MenuItemProps) {
   return (
-    <BaseMenu.Item className="ns-popup-item" data-tone={tone} onClick={onClick} disabled={disabled} closeOnClick={!keepOpen}>
+    <BaseMenu.Item
+      className="ns-popup-item"
+      data-tone={tone}
+      onClick={onClick}
+      disabled={disabled}
+      closeOnClick={!keepOpen}
+    >
       <ItemContent icon={icon} hint={hint}>
         {children}
       </ItemContent>
@@ -142,7 +172,13 @@ export interface MenuCheckboxItemProps extends NoStyleProps {
 }
 
 /** An option in a menu that turns on and off. The menu stays open. */
-export function MenuCheckboxItem({ children, checked, defaultChecked, onCheckedChange, disabled }: MenuCheckboxItemProps) {
+export function MenuCheckboxItem({
+  children,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  disabled,
+}: MenuCheckboxItemProps) {
   return (
     <BaseMenu.CheckboxItem
       className="ns-popup-item"
@@ -176,7 +212,13 @@ export interface MenuRadioGroupProps extends NoStyleProps {
 }
 
 /** A set of options in a menu where one is selected. */
-export function MenuRadioGroup({ label, value, defaultValue, onValueChange, children }: MenuRadioGroupProps) {
+export function MenuRadioGroup({
+  label,
+  value,
+  defaultValue,
+  onValueChange,
+  children,
+}: MenuRadioGroupProps) {
   return (
     <BaseMenu.RadioGroup
       value={value}
@@ -204,7 +246,12 @@ export interface MenuRadioItemProps extends NoStyleProps {
 /** One option in a `MenuRadioGroup`. */
 export function MenuRadioItem({ value, children, disabled }: MenuRadioItemProps) {
   return (
-    <BaseMenu.RadioItem className="ns-popup-item" value={value} disabled={disabled} closeOnClick={false}>
+    <BaseMenu.RadioItem
+      className="ns-popup-item"
+      value={value}
+      disabled={disabled}
+      closeOnClick={false}
+    >
       <span className="ns-popup-item-indicator" aria-hidden="true">
         <BaseMenu.RadioItemIndicator>
           <Check weight="bold" />
@@ -262,7 +309,13 @@ export function MenuSubmenu({ label, icon, children, disabled }: MenuSubmenuProp
         </ItemContent>
       </BaseMenu.SubmenuTrigger>
       <BaseMenu.Portal container={container}>
-        <BaseMenu.Positioner className="ns-popup-positioner" side="right" align="start" sideOffset={2} alignOffset={-4}>
+        <BaseMenu.Positioner
+          className="ns-popup-positioner"
+          side="right"
+          align="start"
+          sideOffset={2}
+          alignOffset={-4}
+        >
           <BaseMenu.Popup className="ns-popup ns-menu">{children}</BaseMenu.Popup>
         </BaseMenu.Positioner>
       </BaseMenu.Portal>

@@ -10,6 +10,8 @@ import {
   type Ref,
 } from 'react';
 
+import { Toaster, ToastProvider } from '../components/toast/toast';
+
 export type ThemeName = 'light' | 'dark' | 'system';
 export type Contrast = 'standard' | 'more';
 export type Density = 'comfortable' | 'compact';
@@ -83,16 +85,19 @@ export function DesignSystemProvider({
     >
       <DirectionProvider direction={direction}>
         <BaseTooltip.Provider delay={500} closeDelay={0}>
-          <div
-            className="ns-root"
-            dir={direction}
-            data-ns-theme={theme}
-            data-ns-contrast={contrast}
-            data-ns-density={density}
-          >
-            {children}
-            <div className="ns-portal" ref={setPortalContainer} />
-          </div>
+          <ToastProvider>
+            <div
+              className="ns-root"
+              dir={direction}
+              data-ns-theme={theme}
+              data-ns-contrast={contrast}
+              data-ns-density={density}
+            >
+              {children}
+              <div className="ns-portal" ref={setPortalContainer} />
+              {portalContainer ? <Toaster container={portalContainer} /> : null}
+            </div>
+          </ToastProvider>
         </BaseTooltip.Provider>
       </DirectionProvider>
     </DesignSystemContext.Provider>
