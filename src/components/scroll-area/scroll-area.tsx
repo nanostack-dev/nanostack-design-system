@@ -1,10 +1,11 @@
 import { ScrollArea as BaseScrollArea } from '@base-ui/react/scroll-area';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
 
 export type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both';
 export type ScrollAreaMaxHeight = 'none' | 'sm' | 'md' | 'lg';
+export type ScrollAreaHeight = 'auto' | 'fill';
 
 export interface ScrollAreaProps extends NoStyleProps {
   /** Names the scrolling region for screen readers: "Run log", "Request headers". */
@@ -20,8 +21,25 @@ export interface ScrollAreaProps extends NoStyleProps {
    * @default 'none'
    */
   maxHeight?: ScrollAreaMaxHeight;
+  /**
+   * `fill` takes the height its parent gives it, such as the rest of a flex column or a grid row,
+   * and scrolls inside it: a side panel's list, a log under a toolbar. The parent must have a
+   * definite height. `auto` grows with the content.
+   * @default 'auto'
+   */
+  height?: ScrollAreaHeight;
+  /**
+   * Receives the scrolling element, for code that needs it: a virtualizer's scroll element, a
+   * scroll listener, `scrollTop`. Never style it.
+   */
+  viewportRef?: Ref<HTMLDivElement>;
   /** The scrolling content. */
   children: ReactNode;
+}
+
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) (ref as { current: T | null }).current = value;
 }
 
 /** A scroll container with thin overlay scrollbars that appear on hover and while scrolling. */
@@ -29,9 +47,16 @@ export function ScrollArea({
   label,
   orientation = 'vertical',
   maxHeight = 'none',
+  height = 'auto',
+  viewportRef: externalViewportRef,
   children,
 }: ScrollAreaProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
+  // Hands the scrolling element to the caller once it exists, and takes it back on unmount.
+  useEffect(() => {
+    assignRef(externalViewportRef, viewportRef.current);
+    return () => assignRef(externalViewportRef, null);
+  }, [externalViewportRef]);
   const contentRef = useRef<HTMLDivElement>(null);
   const [scrolls, setScrolls] = useState(false);
 
@@ -59,6 +84,7 @@ export function ScrollArea({
       className="ns-scroll-area"
       data-orientation={orientation}
       data-max-height={maxHeight}
+      data-height={height}
     >
       <BaseScrollArea.Viewport
         ref={viewportRef}

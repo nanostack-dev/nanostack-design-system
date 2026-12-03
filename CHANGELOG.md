@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ScrollArea` gains `height="fill"`, which fills a definite-height parent and scrolls inside it, and `viewportRef`, which hands the scrolling element to a virtualizer or scroll listener.
 - `FormSection` fills its parent instead of collapsing to zero width inside a parent that shrinks to fit. `check:css` now requires `inline-size` beside `container-type`.
 - Website: code blocks take their syntax colours from Field tokens, so they stay readable in dark and higher-contrast themes, and live examples follow the page's theme before they hydrate.
 
