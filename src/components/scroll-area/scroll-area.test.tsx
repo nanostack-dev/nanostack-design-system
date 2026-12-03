@@ -92,3 +92,23 @@ test('viewportRef receives the scrolling element', async () => {
   const region = screen.getByRole('region', { name: 'Run log' }).element();
   expect(scroller).toBe(region);
 });
+
+test('a vertical area keeps its width when a row is longer than it', async () => {
+  const long = 'wh_delivery_01HZX9K2M7Q4T8V6B3N5C1D0EFGH'.repeat(6);
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ width: 200 }}>
+        <ScrollArea label="Deliveries" maxHeight="sm">
+          <p style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            {long}
+          </p>
+          {steps.map((step) => (
+            <p key={step}>{step}</p>
+          ))}
+        </ScrollArea>
+      </div>
+    </DesignSystemProvider>,
+  );
+  const region = screen.getByRole('region', { name: 'Deliveries' }).element() as HTMLElement;
+  expect(region.scrollWidth).toBeLessThanOrEqual(region.clientWidth + 1);
+});

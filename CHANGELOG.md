@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A vertical `ScrollArea` keeps its container's width when a row is longer than it.
 - `Input` gains `mono`, for slugs, URLs and tokens.
 - Toasts are all announced politely. A critical toast no longer hides itself from assistive technology while its buttons stay focusable (axe `aria-hidden-focus`).
 - `ScrollArea` gains `height="fill"`, which fills a definite-height parent and scrolls inside it, and `viewportRef`, which hands the scrolling element to a virtualizer or scroll listener.
