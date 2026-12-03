@@ -9,6 +9,7 @@
 - `Checkbox` gains `readOnly`: it shows its state and blocks changes but stays in the Tab order, announced as read-only (`aria-readonly`). Use it for a value people must be able to reach but not change, such as a permission every owner has; `disabled` still removes the checkbox from the Tab order.
 - `SegmentedControl` text items gain `'aria-label'`, a spoken name for a short visible label: "24h" is read as "Last 24 hours" and shows it as a tooltip. Only icon-only items had a name of their own before.
 - `ScrollArea` `height="fill"` gives its content the viewport's height: a child with `height: 100%` reaches the bottom of the area, and taller content still scrolls. In a horizontal area the content is exactly the viewport's height, so a row of columns that each scroll on their own runs to the bottom without measuring the viewport in script.
+- `Select`, `Combobox` and `Menu` popups stay inside a phone screen. Their own width limits replaced the shared cap of the screen width less 16 px, so a list with long options ran off a 390 px screen.
 
 ## 1.0.0-beta.0
 

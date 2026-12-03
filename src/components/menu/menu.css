@@ -1,7 +1,7 @@
 @layer ns.components {
   /* Rows, groups and separators come from styles/popup.css. */
   .ns-menu {
-    max-inline-size: var(--ns-size-popover-md);
+    max-inline-size: min(var(--ns-size-popover-md), calc(100vw - var(--ns-space-4)));
   }
   .ns-menu .ns-popup-item[data-popup-open] {
     background: var(--ns-color-bg-hover);

@@ -3,7 +3,7 @@
 import axe from 'axe-core';
 import type { ReactNode } from 'react';
 import { describe, expect, test } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import {
   Button,
@@ -251,3 +251,63 @@ test('a Select opened inside a Dialog is on top of it', async () => {
   expect(hit).not.toBeNull();
   expect(element === hit || element.contains(hit)).toBe(true);
 });
+
+const longEnvironments = [
+  {
+    value: 'eu',
+    label: 'Production in eu-west-1 behind the regional load balancer',
+    description: 'Live traffic from every customer in the European Union and the United Kingdom',
+  },
+  { value: 'staging', label: 'Staging' },
+];
+
+const narrowPopups: {
+  name: string;
+  ui: ReactNode;
+  open: (screen: Screen) => Promise<void>;
+}[] = [
+  {
+    name: 'Select',
+    ui: (
+      <Field label="Environment">
+        <Select items={longEnvironments} />
+      </Field>
+    ),
+    open: (screen) => screen.getByRole('combobox', { name: 'Environment' }).click(),
+  },
+  {
+    name: 'Combobox',
+    ui: (
+      <Field label="Environment">
+        <Combobox items={longEnvironments} />
+      </Field>
+    ),
+    open: (screen) => screen.getByRole('combobox', { name: 'Environment' }).click(),
+  },
+  {
+    name: 'Menu',
+    ui: (
+      <Menu trigger={<Button>Actions</Button>}>
+        <MenuItem onClick={() => {}}>{longEnvironments[0]!.description}</MenuItem>
+      </Menu>
+    ),
+    open: (screen) => screen.getByRole('button', { name: 'Actions' }).click(),
+  },
+];
+
+for (const { name, ui, open } of narrowPopups) {
+  test(`a ${name} popup with long options stays inside a 320 px screen`, async () => {
+    try {
+      await page.viewport(320, 800);
+      const screen = await renderInTheme(ui);
+      await open(screen);
+      await settle();
+      const popup = document.querySelector('.ns-portal .ns-popup') as HTMLElement;
+      const rect = popup.getBoundingClientRect();
+      expect(rect.left).toBeGreaterThanOrEqual(0);
+      expect(rect.right).toBeLessThanOrEqual(320);
+    } finally {
+      await page.viewport(1024, 768);
+    }
+  });
+}
