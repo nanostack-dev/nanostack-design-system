@@ -61,5 +61,26 @@
     ["color.fg.subtle", "color.bg.raised", 4.5],
     ["color.accent.text", "color.bg.hover", 4.5],
     ["color.critical.text", "color.bg.hover", 4.5]
-  ]
+  ],
+  "more": {
+    "$description": "Checked in the two higher-contrast themes only. pairs: a stronger minimum than the base pairs above. stronger: the foreground must contrast more with the background than in the theme's standard variant, so data-ns-contrast=\"more\" never leaves a text or edge token where it was.",
+    "pairs": [
+      ["color.fg.muted", "color.bg.canvas", 7],
+      ["color.fg.muted", "color.bg.subtle", 7],
+      ["color.fg.muted", "color.bg.surface", 7],
+      ["color.fg.muted", "color.bg.raised", 7],
+      ["color.fg.muted", "color.bg.hover", 7],
+      ["color.fg.subtle", "color.bg.surface", 4.5]
+    ],
+    "stronger": [
+      ["color.fg.default", "color.bg.surface"],
+      ["color.fg.muted", "color.bg.surface"],
+      ["color.fg.subtle", "color.bg.surface"],
+      ["color.accent.solid", "color.bg.surface"],
+      ["color.accent.border", "color.accent.soft"],
+      ["color.accent.text", "color.bg.surface"],
+      ["color.border.control", "color.bg.surface"],
+      ["color.border.focus", "color.bg.surface"]
+    ]
+  }
 }

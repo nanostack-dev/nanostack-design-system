@@ -328,6 +328,8 @@
   }
 
   [data-ns-contrast='more'] {
+    --ns-color-fg-default: oklch(0 0 0);
+    --ns-color-fg-muted: oklch(0.27 0.013 70);
     --ns-color-fg-subtle: oklch(0.49 0.016 70);
     --ns-color-border-subtle: oklch(0.84 0.013 70);
     --ns-color-border-default: oklch(0.76 0.014 70);
@@ -336,6 +338,9 @@
     --ns-color-border-card: oklch(0.76 0.014 70);
     --ns-color-border-control-hover: oklch(0.27 0.013 70);
     --ns-color-border-focus: oklch(0.47 0.156 322);
+    --ns-color-accent-solid: oklch(0.44 0.17 322);
+    --ns-color-accent-solid-hover: oklch(0.27 0.085 322);
+    --ns-color-accent-border: oklch(0.76 0.139 322);
     --ns-color-accent-text: oklch(0.27 0.085 322);
     --ns-color-critical-text: oklch(0.27 0.1 27);
     --ns-color-success-text: oklch(0.27 0.064 158);
@@ -345,6 +350,8 @@
 
   [data-ns-theme='dark'][data-ns-contrast='more'],
   [data-ns-theme='dark'] [data-ns-contrast='more'] {
+    --ns-color-fg-default: oklch(1 0 0);
+    --ns-color-fg-muted: oklch(0.95 0.013 70);
     --ns-color-fg-subtle: oklch(0.76 0.016 70);
     --ns-color-border-subtle: oklch(0.38 0.013 70);
     --ns-color-border-default: oklch(0.46 0.014 70);
@@ -353,6 +360,9 @@
     --ns-color-border-card: oklch(0.46 0.014 70);
     --ns-color-border-control-hover: oklch(0.95 0.013 70);
     --ns-color-border-focus: oklch(0.81 0.156 322);
+    --ns-color-accent-solid: oklch(0.73 0.17 322);
+    --ns-color-accent-solid-hover: oklch(0.81 0.156 322);
+    --ns-color-accent-border: oklch(0.46 0.139 322);
     --ns-color-accent-text: oklch(0.95 0.04 322);
     --ns-color-critical-text: oklch(0.95 0.024 27);
     --ns-color-success-text: oklch(0.95 0.07 158);
@@ -362,6 +372,8 @@
 
   @media (prefers-color-scheme: dark) {
     [data-ns-theme='system'][data-ns-contrast='more'] {
+      --ns-color-fg-default: oklch(1 0 0);
+      --ns-color-fg-muted: oklch(0.95 0.013 70);
       --ns-color-fg-subtle: oklch(0.76 0.016 70);
       --ns-color-border-subtle: oklch(0.38 0.013 70);
       --ns-color-border-default: oklch(0.46 0.014 70);
@@ -370,6 +382,9 @@
       --ns-color-border-card: oklch(0.46 0.014 70);
       --ns-color-border-control-hover: oklch(0.95 0.013 70);
       --ns-color-border-focus: oklch(0.81 0.156 322);
+      --ns-color-accent-solid: oklch(0.73 0.17 322);
+      --ns-color-accent-solid-hover: oklch(0.81 0.156 322);
+      --ns-color-accent-border: oklch(0.46 0.139 322);
       --ns-color-accent-text: oklch(0.95 0.04 322);
       --ns-color-critical-text: oklch(0.95 0.024 27);
       --ns-color-success-text: oklch(0.95 0.07 158);

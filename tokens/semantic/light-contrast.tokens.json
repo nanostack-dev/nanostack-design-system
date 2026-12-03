@@ -3,6 +3,12 @@
   "color": {
     "$type": "color",
     "fg": {
+      "default": {
+        "$value": "{color.black}"
+      },
+      "muted": {
+        "$value": "{color.stone.12}"
+      },
       "subtle": {
         "$value": "{color.stone.11}"
       }
@@ -32,6 +38,15 @@
       }
     },
     "accent": {
+      "solid": {
+        "$value": "{color.plum.10}"
+      },
+      "solid-hover": {
+        "$value": "{color.plum.12}"
+      },
+      "border": {
+        "$value": "{color.plum.8}"
+      },
       "text": {
         "$value": "{color.plum.12}"
       }
