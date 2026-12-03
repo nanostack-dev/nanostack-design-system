@@ -66,7 +66,10 @@ function toBase(options: ToastOptions, close: (id: string) => void, closeId?: st
     type: tone,
     data: { tone },
     timeout: options.duration ?? (options.action ? 8000 : 5000),
-    priority: tone === 'critical' ? ('high' as const) : ('low' as const),
+    // Every toast is announced politely. Base UI's high priority hides the visible toast from
+    // assistive technology while its buttons stay focusable (axe: aria-hidden-focus), and an
+    // error that needs attention belongs in an inline Alert anyway.
+    priority: 'low' as const,
     actionProps: options.action
       ? {
           children: options.action.label,

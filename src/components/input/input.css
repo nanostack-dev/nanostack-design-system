@@ -3,4 +3,7 @@
   .ns-input .ns-control-input[type='number'] {
     font-variant-numeric: tabular-nums;
   }
+  .ns-input[data-mono] .ns-control-input {
+    font-family: var(--ns-font-family-mono);
+  }
 }

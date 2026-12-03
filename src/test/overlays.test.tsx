@@ -32,12 +32,21 @@ const environments = [
   { value: 'staging', label: 'Staging' },
 ];
 
-function ToastTrigger() {
+function ToastTrigger({ tone = 'success' }: { tone?: 'success' | 'critical' }) {
   const toast = useToast();
   return (
     <Button
       onClick={() =>
-        toast.show({ title: 'Monitor paused', description: 'Checkout webhook', tone: 'success' })
+        toast.show(
+          tone === 'critical'
+            ? {
+                title: 'Run failed',
+                description: 'Checkout webhook',
+                tone,
+                action: { label: 'Retry', onClick: () => {} },
+              }
+            : { title: 'Monitor paused', description: 'Checkout webhook', tone },
+        )
       }
     >
       Pause
@@ -150,6 +159,13 @@ const cases: Case[] = [
   {
     name: 'toast',
     ui: <ToastTrigger />,
+    open: async (screen) => {
+      await screen.getByRole('button', { name: 'Pause' }).click();
+    },
+  },
+  {
+    name: 'critical toast with an action',
+    ui: <ToastTrigger tone="critical" />,
     open: async (screen) => {
       await screen.getByRole('button', { name: 'Pause' }).click();
     },

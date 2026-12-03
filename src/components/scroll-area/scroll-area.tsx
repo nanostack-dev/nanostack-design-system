@@ -93,7 +93,13 @@ export function ScrollArea({
         aria-label={scrolls ? label : undefined}
         tabIndex={scrolls ? 0 : undefined}
       >
-        <BaseScrollArea.Content ref={contentRef} className="ns-scroll-area-content">
+        <BaseScrollArea.Content
+          ref={contentRef}
+          className="ns-scroll-area-content"
+          // Base UI sizes the content to fit its widest line. A vertical area must keep its
+          // container's width instead, or one truncated row widens the whole area.
+          style={horizontal ? undefined : { minWidth: 0 }}
+        >
           {children}
         </BaseScrollArea.Content>
       </BaseScrollArea.Viewport>

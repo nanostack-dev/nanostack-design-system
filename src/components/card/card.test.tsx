@@ -2,7 +2,13 @@ import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 
-import { Button, Card, DesignSystemProvider, IconButton } from '@nanostackorg/design-system';
+import {
+  Button,
+  Card,
+  DesignSystemProvider,
+  IconButton,
+  ScrollArea,
+} from '@nanostackorg/design-system';
 
 test('renders title as a heading, description, content and footer', async () => {
   const screen = await render(
@@ -81,4 +87,26 @@ test('footer content is reachable with the keyboard', async () => {
   await expect.element(screen.getByRole('button', { name: 'Edit variables' })).toHaveFocus();
   await userEvent.keyboard(' ');
   expect(onClick).toHaveBeenCalledTimes(1);
+});
+
+test('height fill gives the rest of a fixed-height parent to a filling scroll area', async () => {
+  const rows = Array.from({ length: 40 }, (_, index) => `Run ${index + 1}`);
+  const screen = await render(
+    <div style={{ height: 300 }}>
+      <Card title="Recent runs" height="fill" padding="none">
+        <ScrollArea label="Runs" height="fill">
+          {rows.map((row) => (
+            <p key={row}>{row}</p>
+          ))}
+        </ScrollArea>
+      </Card>
+    </div>,
+  );
+  const region = screen.getByRole('region', { name: 'Runs' }).element() as HTMLElement;
+  expect(region.clientHeight).toBeGreaterThan(100);
+  expect(region.scrollHeight).toBeGreaterThan(region.clientHeight);
+  const frame = region.closest('div[style]') as HTMLElement;
+  expect(region.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    frame.getBoundingClientRect().bottom + 1,
+  );
 });

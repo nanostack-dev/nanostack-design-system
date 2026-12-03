@@ -24,6 +24,13 @@ interface CardOwnProps {
    */
   padding?: 'none' | 'sm' | 'md' | 'lg';
   /**
+   * `fill` takes the height its parent gives it and passes the rest, after the header and footer,
+   * to its content: a panel whose list scrolls inside it (`ScrollArea height="fill"`). The
+   * parent needs a definite height. `auto` grows with the content.
+   * @default 'auto'
+   */
+  height?: 'auto' | 'fill';
+  /**
    * Element to render. `section` and `article` are landmarks-like groups named by the title;
    * use `div` for pure layout.
    * @default 'div'
@@ -52,6 +59,7 @@ export function Card({
   actions,
   footer,
   padding = 'md',
+  height = 'auto',
   as: Element = 'div',
   headingLevel = 3,
   href,
@@ -68,6 +76,7 @@ export function Card({
       className={cx('ns-card')}
       aria-labelledby={title !== undefined && Element !== 'div' ? titleId : undefined}
       data-padding={padding}
+      data-height={height === 'fill' ? 'fill' : undefined}
       data-interactive={linked || undefined}
     >
       {hasHeader ? (
