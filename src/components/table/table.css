@@ -1,5 +1,8 @@
 @layer ns.components {
   .ns-table-scroll {
+    /* The containing block for absolutely positioned content in cells, such as visually hidden
+       labels, so it scrolls with the table instead of widening the page. */
+    position: relative;
     inline-size: 100%;
     overflow: auto;
     border: 1px solid var(--ns-color-border-card);

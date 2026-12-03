@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Table`'s scroll frame contains absolutely positioned content in cells, such as visually hidden labels, so a wide table no longer widens the page on a phone.
 - `Card` gains `height="fill"`: it fills a definite-height parent and gives the rest to its content, so a `ScrollArea height="fill"` scrolls inside it.
 - A vertical `ScrollArea` keeps its container's width when a row is longer than it.
 - `Input` gains `mono`, for slugs, URLs and tokens.
