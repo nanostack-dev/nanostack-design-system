@@ -11,6 +11,7 @@
 - `ScrollArea` `height="fill"` gives its content the viewport's height: a child with `height: 100%` reaches the bottom of the area, and taller content still scrolls. In a horizontal area the content is exactly the viewport's height, so a row of columns that each scroll on their own runs to the bottom without measuring the viewport in script.
 - `Select`, `Combobox` and `Menu` popups stay inside a phone screen. Their own width limits replaced the shared cap of the screen width less 16 px, so a list with long options ran off a 390 px screen.
 - Higher contrast (`data-ns-contrast="more"`) strengthens `--ns-color-fg-muted`, `--ns-color-fg-default` and the accent. `fg-muted` was 6.3:1 in light and 5.8:1 on hover in dark, as in the standard themes; it is now step 12 of stone, at least 13:1 in light and 10.7:1 in dark on every background. `fg-default` becomes black in light (21:1 on surface) and white in dark (16.7:1). `accent-solid` moves a step (8.5:1 light, 6.5:1 dark on surface) with its hover, and `accent-border` a step too. `pnpm check:tokens` checks 7:1 for `fg-muted` in both higher-contrast themes and fails when a text, accent or edge override is not stronger than the standard theme.
+- `CodeBlock` without a title or language draws its floating copy button as an outline button on a solid surface. Long lines that scroll sideways under it no longer show through.
 
 ## 1.0.0-beta.0
 

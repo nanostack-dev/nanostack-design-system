@@ -43,7 +43,8 @@ export function CodeBlock({
         </figcaption>
       ) : copyable ? (
         <div className="ns-code-block-float">
-          <CopyButton value={code} label="Copy code" size="sm" />
+          {/* Outline gives the button a solid surface, so code scrolled under it stays out of its way. */}
+          <CopyButton value={code} label="Copy code" size="sm" variant="outline" />
         </div>
       ) : null}
       <ScrollArea label={label} orientation="both" maxHeight={maxHeight}>

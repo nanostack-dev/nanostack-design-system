@@ -61,3 +61,19 @@ test('a block that scrolls is a labelled region in the Tab order', async () => {
     .element(screen.getByRole('region', { name: 'run.log' }))
     .toHaveAttribute('tabindex', '0');
 });
+
+test('the floating copy button has a solid background over code that scrolls under it', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ width: 240 }}>
+        <CodeBlock
+          code={`curl -X POST https://api.echopoint.dev/v1/runs -d '${'x'.repeat(120)}'`}
+        />
+      </div>
+    </DesignSystemProvider>,
+  );
+  const button = screen.getByRole('button', { name: 'Copy code' }).element();
+  const background = getComputedStyle(button).backgroundColor;
+  expect(background).not.toBe('rgba(0, 0, 0, 0)');
+  expect(background).not.toMatch(/\/ 0\)|, 0\)$/);
+});
