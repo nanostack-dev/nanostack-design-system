@@ -50,3 +50,45 @@ test('a horizontal area scrolls wide content sideways', async () => {
   const region = screen.getByRole('region', { name: 'Response preview' });
   await expect.element(region).toHaveAttribute('tabindex', '0');
 });
+
+test('height fill takes the rest of a flex column and scrolls inside it', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', height: 240 }}>
+        <p>Toolbar</p>
+        <ScrollArea label="Run log" height="fill">
+          {steps.map((step) => (
+            <p key={step}>{step}</p>
+          ))}
+        </ScrollArea>
+      </div>
+    </DesignSystemProvider>,
+  );
+  const viewport = screen.getByRole('region', { name: 'Run log' }).element() as HTMLElement;
+  const column = viewport.closest('div[style]') as HTMLElement;
+  expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
+  expect(viewport.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    column.getBoundingClientRect().bottom + 1,
+  );
+});
+
+test('viewportRef receives the scrolling element', async () => {
+  let scroller: HTMLDivElement | null = null;
+  const screen = await render(
+    <DesignSystemProvider>
+      <ScrollArea
+        label="Run log"
+        maxHeight="sm"
+        viewportRef={(node) => {
+          scroller = node;
+        }}
+      >
+        {steps.map((step) => (
+          <p key={step}>{step}</p>
+        ))}
+      </ScrollArea>
+    </DesignSystemProvider>,
+  );
+  const region = screen.getByRole('region', { name: 'Run log' }).element();
+  expect(scroller).toBe(region);
+});

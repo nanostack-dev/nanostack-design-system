@@ -15,6 +15,16 @@
     &[data-max-height='lg'] {
       --_max-height: var(--ns-size-container-md);
     }
+
+    /* Fills a definite-height parent: the rest of a flex column, or a grid row. */
+    &[data-height='fill'] {
+      flex: 1 1 0;
+      block-size: 100%;
+      min-block-size: 0;
+    }
+  }
+  .ns-scroll-area[data-height='fill'] > .ns-scroll-area-viewport {
+    block-size: 100%;
   }
   .ns-scroll-area-viewport {
     max-block-size: inherit;
