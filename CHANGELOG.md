@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `Card` gains `height="fill"`: it fills a definite-height parent and gives the rest to its content, so a `ScrollArea height="fill"` scrolls inside it.
 - A vertical `ScrollArea` keeps its container's width when a row is longer than it.
 - `Input` gains `mono`, for slugs, URLs and tokens.
 - Toasts are all announced politely. A critical toast no longer hides itself from assistive technology while its buttons stay focusable (axe `aria-hidden-focus`).
