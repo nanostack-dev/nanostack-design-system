@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta.1
 
 - `FormSection` puts its title and description above its fields at every width, instead of beside them on wide screens. A form reads in one column, with titles, labels and fields on the same edge.
 - A `Card` with a header and no content, such as a link card with only a title and description, keeps its padding under the header. With `padding="none"` such a header no longer draws a hairline above the card's border or the footer's.
