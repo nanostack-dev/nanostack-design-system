@@ -38,6 +38,15 @@
       display: flex;
       inline-size: 100%;
     }
+    /* iOS Safari zooms the page into a field whose text is under 16 px. On a touch screen every
+       size uses 16 px text (the lg size), for the typed text and its adornments alike; the box
+       keeps its height. */
+    @media (pointer: coarse) {
+      &,
+      &[data-size] {
+        --_font: var(--ns-font-size-lg);
+      }
+    }
 
     @media (hover: hover) {
       &:hover:not([data-disabled], :has(> .ns-control-input:disabled)) {
@@ -94,12 +103,6 @@
     font: inherit;
     font-size: var(--_font);
     text-overflow: ellipsis;
-
-    /* iOS Safari zooms the page into a field whose text is under 16 px. The box keeps its height;
-       only the typed text grows. */
-    @media (pointer: coarse) {
-      font-size: max(var(--_font), var(--ns-font-size-lg));
-    }
 
     &::placeholder {
       color: var(--ns-color-fg-subtle);

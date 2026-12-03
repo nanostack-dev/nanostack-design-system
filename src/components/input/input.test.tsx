@@ -50,6 +50,9 @@ test('on a touch screen text is at least 16 px, so iOS does not zoom on focus', 
         <Field label="Flow name">
           <Input />
         </Field>
+        <Field label="Webhook URL">
+          <Input size="sm" leading="https://" />
+        </Field>
         <Field label="Notes">
           <Textarea />
         </Field>
@@ -61,6 +64,8 @@ test('on a touch screen text is at least 16 px, so iOS does not zoom on focus', 
   );
   const fields = [
     screen.getByRole('textbox', { name: 'Flow name' }),
+    screen.getByRole('textbox', { name: 'Webhook URL' }),
+    screen.getByText('https://'),
     screen.getByRole('textbox', { name: 'Notes' }),
     screen.getByRole('combobox', { name: 'Environment' }),
   ].map((locator) => locator.element() as HTMLElement);
