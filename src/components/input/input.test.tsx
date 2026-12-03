@@ -25,3 +25,13 @@ test('cannot be edited when disabled', async () => {
   );
   await expect.element(screen.getByRole('textbox', { name: 'Workspace' })).toBeDisabled();
 });
+
+test('mono sets the value in the monospace family', async () => {
+  const screen = await render(
+    <Field label="Slug">
+      <Input mono defaultValue="checkout-webhook" />
+    </Field>,
+  );
+  const input = screen.getByRole('textbox', { name: 'Slug' }).element();
+  expect(getComputedStyle(input).fontFamily).toMatch(/Geist Mono/);
+});
