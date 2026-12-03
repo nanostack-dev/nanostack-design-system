@@ -95,6 +95,12 @@
     font-size: var(--_font);
     text-overflow: ellipsis;
 
+    /* iOS Safari zooms the page into a field whose text is under 16 px. The box keeps its height;
+       only the typed text grows. */
+    @media (pointer: coarse) {
+      font-size: max(var(--_font), var(--ns-font-size-lg));
+    }
+
     &::placeholder {
       color: var(--ns-color-fg-subtle);
       opacity: 1;

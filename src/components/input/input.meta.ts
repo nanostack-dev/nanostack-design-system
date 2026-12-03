@@ -23,6 +23,7 @@ export default defineMeta({
     'Takes its name from the surrounding Field. An Input outside a Field needs `aria-label`.',
     'Leading icons are hidden from screen readers; leading text such as https:// is read.',
     'Focus shows on any focus, not only keyboard focus, because text entry needs a visible caret area.',
+    'On a touch screen (`pointer: coarse`) the typed text is at least 16 px, so iOS Safari does not zoom the page on focus. The box keeps its height. Textarea, Combobox and every field built on the shared control box do the same.',
   ],
   content: [
     'Placeholders show an example value ("https://hooks.acme.dev"), never the label or an instruction.',
