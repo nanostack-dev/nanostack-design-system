@@ -4,7 +4,7 @@
 
 <Example name="orientations" />
 
-`height="fill"` takes the height its parent gives it and scrolls inside it: the list in a side panel, a log under a toolbar, a page region that fills the window. The parent needs a definite height, such as a flex column with a height or a grid row. Code that needs the scrolling element itself, such as a virtualizer or a scroll listener, gets it through `viewportRef`.
+`height="fill"` takes the height its parent gives it and scrolls inside it: the list in a side panel, a log under a toolbar, a page region that fills the window. The parent is a flex column or a grid. With a height, the area takes what is left and scrolls; with no height, it is as tall as its content; with only a max height, such as a panel stacked above the page on a narrow screen, it grows with its content and scrolls once the panel reaches its limit. Code that needs the scrolling element itself, such as a virtualizer or a scroll listener, gets it through `viewportRef`.
 
 ## Best practices
 

@@ -154,7 +154,26 @@ export function useDesignSystem(): DesignSystemContextValue {
   return useContext(DesignSystemContext);
 }
 
-/** The element popups portal into: inside the themed root, so tokens apply. */
+/** True inside an overlay's portal, set by `PortalNesting`. */
+const NestedPortalContext = createContext(false);
+
+/**
+ * Marks the content of an overlay's portal, so an overlay opened inside it nests its portal there.
+ * Wrap the children of every Base UI `Portal` whose popup can hold other overlays.
+ */
+export function PortalNesting({ children }: { children: ReactNode }) {
+  return <NestedPortalContext.Provider value={true}>{children}</NestedPortalContext.Provider>;
+}
+
+/**
+ * The element popups portal into: inside the themed root, so tokens apply. Inside another
+ * overlay's portal it is `undefined`, so Base UI nests the portal in its parent's portal node. A
+ * modal overlay hides everything outside its own portal from assistive technology; a child portal
+ * beside its parent's instead of inside it would be hidden by the parent, and hide the parent in
+ * turn, when both open in the same commit.
+ */
 export function usePortalContainer(): HTMLElement | undefined {
-  return useContext(DesignSystemContext).portalContainer ?? undefined;
+  const nested = useContext(NestedPortalContext);
+  const container = useContext(DesignSystemContext).portalContainer ?? undefined;
+  return nested ? undefined : container;
 }

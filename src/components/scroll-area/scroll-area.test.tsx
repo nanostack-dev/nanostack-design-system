@@ -112,3 +112,137 @@ test('a vertical area keeps its width when a row is longer than it', async () =>
   const region = screen.getByRole('region', { name: 'Deliveries' }).element() as HTMLElement;
   expect(region.scrollWidth).toBeLessThanOrEqual(region.clientWidth + 1);
 });
+
+function Log({ count = 60 }: { count?: number }) {
+  return (
+    <ScrollArea label="Run log" height="fill">
+      {steps.slice(0, count).map((step) => (
+        <p key={step}>{step}</p>
+      ))}
+    </ScrollArea>
+  );
+}
+
+function scroller(screen: Awaited<ReturnType<typeof render>>) {
+  return screen.container.querySelector('.ns-scroll-area-viewport') as HTMLElement;
+}
+
+test('height fill takes a grid row of a fixed-height grid and scrolls inside it', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div
+        data-testid="frame"
+        style={{ display: 'grid', gridTemplateRows: 'auto minmax(0, 1fr)', height: 240 }}
+      >
+        <p>Toolbar</p>
+        <Log />
+      </div>
+    </DesignSystemProvider>,
+  );
+  const viewport = scroller(screen);
+  const grid = screen.getByTestId('frame').element() as HTMLElement;
+  expect(viewport.clientHeight).toBeGreaterThan(100);
+  expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
+  expect(viewport.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    grid.getBoundingClientRect().bottom + 1,
+  );
+});
+
+test('height fill is as tall as its content in a flex column that sizes to its content', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <p>Toolbar</p>
+        <Log count={3} />
+      </div>
+    </DesignSystemProvider>,
+  );
+  const viewport = scroller(screen);
+  await expect.element(screen.getByText('Step 3: POST /v1/charges')).toBeVisible();
+  const last = screen.getByText('Step 3: POST /v1/charges').element();
+  expect(viewport.clientHeight).toBeGreaterThan(40);
+  expect(viewport.scrollHeight).toBeLessThanOrEqual(viewport.clientHeight + 1);
+  expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    viewport.getBoundingClientRect().bottom + 1,
+  );
+});
+
+test('height fill scrolls inside a flex column that only has a max height', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div data-testid="frame" style={{ display: 'flex', flexDirection: 'column', maxHeight: 200 }}>
+        <p>Toolbar</p>
+        <Log />
+      </div>
+    </DesignSystemProvider>,
+  );
+  const viewport = scroller(screen);
+  const column = screen.getByTestId('frame').element() as HTMLElement;
+  expect(column.getBoundingClientRect().height).toBeLessThanOrEqual(201);
+  expect(viewport.clientHeight).toBeGreaterThan(100);
+  expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
+  expect(viewport.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    column.getBoundingClientRect().bottom + 1,
+  );
+});
+
+test('height fill scrolls inside a grid row that only has a max height', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div
+        data-testid="frame"
+        style={{ display: 'grid', gridTemplateRows: 'minmax(0, 1fr)', maxHeight: 200 }}
+      >
+        <Log />
+      </div>
+    </DesignSystemProvider>,
+  );
+  const viewport = scroller(screen);
+  const grid = screen.getByTestId('frame').element() as HTMLElement;
+  expect(grid.getBoundingClientRect().height).toBeLessThanOrEqual(201);
+  expect(viewport.clientHeight).toBeGreaterThan(150);
+  expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
+  expect(viewport.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    grid.getBoundingClientRect().bottom + 1,
+  );
+});
+
+test('height fill leaves its siblings their height in a fixed-height column', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', height: 240 }}>
+        <p data-testid="toolbar" style={{ overflow: 'hidden', margin: 0, height: 40 }}>
+          Toolbar
+        </p>
+        <Log />
+      </div>
+    </DesignSystemProvider>,
+  );
+  const toolbar = screen.getByTestId('toolbar').element() as HTMLElement;
+  expect(toolbar.getBoundingClientRect().height).toBe(40);
+  expect(scroller(screen).clientHeight).toBe(200);
+});
+
+test('the focus ring is drawn above content that covers the viewport edge', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <ScrollArea label="Run log" maxHeight="sm">
+        <h3 style={{ position: 'sticky', top: 0, zIndex: 10, margin: 0, background: 'white' }}>
+          Steps
+        </h3>
+        {steps.map((step) => (
+          <p key={step}>{step}</p>
+        ))}
+      </ScrollArea>
+    </DesignSystemProvider>,
+  );
+  const region = screen.getByRole('region', { name: 'Run log' });
+  const area = region.element().parentElement as HTMLElement;
+  expect(getComputedStyle(area, '::after').outlineStyle).toBe('none');
+  await userEvent.tab();
+  await expect.element(region).toHaveFocus();
+  const ring = getComputedStyle(area, '::after');
+  expect(ring.outlineStyle).toBe('solid');
+  expect(Number(ring.zIndex)).toBeGreaterThan(10);
+  expect(getComputedStyle(area).isolation).toBe('isolate');
+});

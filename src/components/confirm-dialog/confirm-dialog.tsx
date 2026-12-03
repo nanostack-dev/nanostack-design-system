@@ -2,7 +2,7 @@ import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { useId, useState, type ReactElement, type ReactNode } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
-import { usePortalContainer } from '../../provider/provider';
+import { PortalNesting, usePortalContainer } from '../../provider/provider';
 import { Alert } from '../alert/alert';
 import { Button } from '../button/button';
 
@@ -104,55 +104,57 @@ export function ConfirmDialog({
     <AlertDialog.Root open={open} onOpenChange={(next) => setOpen(next)}>
       {trigger ? <AlertDialog.Trigger render={trigger} /> : null}
       <AlertDialog.Portal container={container}>
-        <AlertDialog.Backdrop className="ns-backdrop" />
-        <AlertDialog.Viewport className="ns-dialog-viewport">
-          <AlertDialog.Popup className="ns-dialog ns-confirm-dialog" data-size="sm">
-            <div className="ns-dialog-header">
-              <div className="ns-dialog-heading">
-                <AlertDialog.Title className="ns-dialog-title">{title}</AlertDialog.Title>
-                <AlertDialog.Description className="ns-dialog-description">
-                  {description}
-                </AlertDialog.Description>
+        <PortalNesting>
+          <AlertDialog.Backdrop className="ns-backdrop" />
+          <AlertDialog.Viewport className="ns-dialog-viewport">
+            <AlertDialog.Popup className="ns-dialog ns-confirm-dialog" data-size="sm">
+              <div className="ns-dialog-header">
+                <div className="ns-dialog-heading">
+                  <AlertDialog.Title className="ns-dialog-title">{title}</AlertDialog.Title>
+                  <AlertDialog.Description className="ns-dialog-description">
+                    {description}
+                  </AlertDialog.Description>
+                </div>
               </div>
-            </div>
-            {children || confirmationText !== undefined || error ? (
-              <div className="ns-dialog-body">
-                {children}
-                {error ? <Alert tone="critical" live="assertive" title={error} /> : null}
-                {confirmationText !== undefined ? (
-                  <div className="ns-confirm-dialog-type">
-                    <label htmlFor={inputId} className="ns-field-label">
-                      Type <strong className="ns-confirm-dialog-text">{confirmationText}</strong> to
-                      confirm
-                    </label>
-                    <span className="ns-control" data-size="md" data-width="fill">
-                      <input
-                        id={inputId}
-                        className="ns-control-input"
-                        value={typed}
-                        onChange={(event) => setTyped(event.target.value)}
-                        autoComplete="off"
-                        spellCheck={false}
-                      />
-                    </span>
-                  </div>
-                ) : null}
+              {children || confirmationText !== undefined || error ? (
+                <div className="ns-dialog-body">
+                  {children}
+                  {error ? <Alert tone="critical" live="assertive" title={error} /> : null}
+                  {confirmationText !== undefined ? (
+                    <div className="ns-confirm-dialog-type">
+                      <label htmlFor={inputId} className="ns-field-label">
+                        Type <strong className="ns-confirm-dialog-text">{confirmationText}</strong>{' '}
+                        to confirm
+                      </label>
+                      <span className="ns-control" data-size="md" data-width="fill">
+                        <input
+                          id={inputId}
+                          className="ns-control-input"
+                          value={typed}
+                          onChange={(event) => setTyped(event.target.value)}
+                          autoComplete="off"
+                          spellCheck={false}
+                        />
+                      </span>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+              <div className="ns-dialog-footer">
+                <AlertDialog.Close render={<Button disabled={busy}>{cancelLabel}</Button>} />
+                <Button
+                  variant="solid"
+                  tone={tone}
+                  loading={busy}
+                  disabled={blocked}
+                  onClick={confirm}
+                >
+                  {confirmLabel}
+                </Button>
               </div>
-            ) : null}
-            <div className="ns-dialog-footer">
-              <AlertDialog.Close render={<Button disabled={busy}>{cancelLabel}</Button>} />
-              <Button
-                variant="solid"
-                tone={tone}
-                loading={busy}
-                disabled={blocked}
-                onClick={confirm}
-              >
-                {confirmLabel}
-              </Button>
-            </div>
-          </AlertDialog.Popup>
-        </AlertDialog.Viewport>
+            </AlertDialog.Popup>
+          </AlertDialog.Viewport>
+        </PortalNesting>
       </AlertDialog.Portal>
     </AlertDialog.Root>
   );

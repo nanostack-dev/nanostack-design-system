@@ -3,7 +3,7 @@ import { X } from '@phosphor-icons/react';
 import type { FormEvent, ReactElement, ReactNode, RefObject } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
-import { usePortalContainer } from '../../provider/provider';
+import { PortalNesting, usePortalContainer } from '../../provider/provider';
 import { Button, IconButton, type ButtonProps } from '../button/button';
 
 export interface DialogProps extends NoStyleProps {
@@ -93,18 +93,20 @@ export function Dialog({
     >
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal container={container}>
-        <BaseDialog.Backdrop className="ns-backdrop" />
-        <BaseDialog.Viewport className="ns-dialog-viewport">
-          <BaseDialog.Popup className="ns-dialog" data-size={size} initialFocus={initialFocus}>
-            {onSubmit ? (
-              <form className="ns-dialog-form" onSubmit={onSubmit} noValidate={false}>
-                {content}
-              </form>
-            ) : (
-              content
-            )}
-          </BaseDialog.Popup>
-        </BaseDialog.Viewport>
+        <PortalNesting>
+          <BaseDialog.Backdrop className="ns-backdrop" />
+          <BaseDialog.Viewport className="ns-dialog-viewport">
+            <BaseDialog.Popup className="ns-dialog" data-size={size} initialFocus={initialFocus}>
+              {onSubmit ? (
+                <form className="ns-dialog-form" onSubmit={onSubmit} noValidate={false}>
+                  {content}
+                </form>
+              ) : (
+                content
+              )}
+            </BaseDialog.Popup>
+          </BaseDialog.Viewport>
+        </PortalNesting>
       </BaseDialog.Portal>
     </BaseDialog.Root>
   );

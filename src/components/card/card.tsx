@@ -25,8 +25,9 @@ interface CardOwnProps {
   padding?: 'none' | 'sm' | 'md' | 'lg';
   /**
    * `fill` takes the height its parent gives it and passes the rest, after the header and footer,
-   * to its content: a panel whose list scrolls inside it (`ScrollArea height="fill"`). The
-   * parent needs a definite height. `auto` grows with the content.
+   * to its content: a panel whose list scrolls inside it (`ScrollArea height="fill"`). In a flex
+   * column or grid that sizes to its content the card is as tall as its content, and with a max
+   * height it stops there. `auto` grows with the content.
    * @default 'auto'
    */
   height?: 'auto' | 'fill';

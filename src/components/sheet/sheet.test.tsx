@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 
-import { Button, DesignSystemProvider, Sheet } from '@nanostackorg/design-system';
+import { Button, DesignSystemProvider, ScrollArea, Sheet } from '@nanostackorg/design-system';
 
 function renderSheet(onOpenChange = vi.fn()) {
   return render(
@@ -79,4 +80,81 @@ test('a non-modal sheet keeps the page usable and ignores clicks outside', async
   await expect.element(screen.getByRole('dialog', { name: 'Run 2f9a41' })).toBeVisible();
   await userEvent.keyboard('{Escape}');
   await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument();
+});
+
+function hiddenFromAssistiveTech(element: Element) {
+  return element.closest('[aria-hidden="true"]') !== null;
+}
+
+function RunHistory() {
+  const [open, setOpen] = useState(false);
+  const [detail, setDetail] = useState(false);
+  return (
+    <DesignSystemProvider>
+      <Button
+        onClick={() => {
+          // Opens both in the same commit, as a history that reveals its selected run does.
+          setOpen(true);
+          setDetail(true);
+        }}
+      >
+        Run history
+      </Button>
+      <Sheet title="Run history" open={open} onOpenChange={setOpen}>
+        <p>12 runs</p>
+        <Sheet title="Run 2f9a41" open={detail} onOpenChange={setDetail}>
+          <p>Passed in 6.4 s</p>
+        </Sheet>
+      </Sheet>
+    </DesignSystemProvider>
+  );
+}
+
+test('a sheet opened inside another in the same commit stays reachable to assistive technology', async () => {
+  const screen = await render(<RunHistory />);
+  await userEvent.click(screen.getByRole('button', { name: 'Run history' }));
+  const child = screen.getByRole('dialog', { name: 'Run 2f9a41' });
+  await expect.element(child).toBeVisible();
+  await expect.poll(() => hiddenFromAssistiveTech(child.element())).toBe(false);
+  // Nested, the child still renders inside the themed root's portal.
+  expect(child.element().closest('.ns-portal')).not.toBeNull();
+  const parent = screen
+    .getByRole('dialog', { name: 'Run history', includeHidden: true })
+    .element() as HTMLElement;
+  await expect.poll(() => hiddenFromAssistiveTech(parent)).toBe(true);
+
+  await userEvent.keyboard('{Escape}');
+  await expect.element(child).not.toBeInTheDocument();
+  const history = screen.getByRole('dialog', { name: 'Run history' });
+  await expect.element(history).toBeVisible();
+  await expect.poll(() => hiddenFromAssistiveTech(history.element())).toBe(false);
+});
+
+test('a child with a full height fills the body, so a list inside it scrolls on its own', async () => {
+  const runs = Array.from({ length: 80 }, (_, index) => `Run ${index + 1}: passed`);
+  const screen = await render(
+    <DesignSystemProvider>
+      <Sheet title="Run history" defaultOpen>
+        <div
+          data-testid="history"
+          style={{ display: 'flex', flexDirection: 'column', height: '100%' }}
+        >
+          <p>80 runs</p>
+          <ScrollArea label="Runs" height="fill">
+            {runs.map((run) => (
+              <p key={run}>{run}</p>
+            ))}
+          </ScrollArea>
+        </div>
+      </Sheet>
+    </DesignSystemProvider>,
+  );
+  const sheet = screen.getByRole('dialog', { name: 'Run history' }).element() as HTMLElement;
+  const history = screen.getByTestId('history').element() as HTMLElement;
+  const list = screen.getByRole('region', { name: 'Runs' }).element() as HTMLElement;
+  expect(history.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    sheet.getBoundingClientRect().bottom,
+  );
+  expect(history.getBoundingClientRect().height).toBeGreaterThan(200);
+  expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
 });
