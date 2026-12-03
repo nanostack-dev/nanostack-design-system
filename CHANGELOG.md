@@ -2,12 +2,13 @@
 
 ## Unreleased
 
+- `Card` and `ScrollArea` `height="fill"` no longer collapse to zero in a parent that sizes to its content, such as a panel with only a max height. There they are as tall as their content, and scroll once the parent reaches its max height; in a parent with a height they fill it and scroll as before.
 - `Table`'s scroll frame contains absolutely positioned content in cells, such as visually hidden labels, so a wide table no longer widens the page on a phone.
-- `Card` gains `height="fill"`: it fills a definite-height parent and gives the rest to its content, so a `ScrollArea height="fill"` scrolls inside it.
+- `Card` gains `height="fill"`: it fills its parent and gives the rest to its content, so a `ScrollArea height="fill"` scrolls inside it.
 - A vertical `ScrollArea` keeps its container's width when a row is longer than it.
 - `Input` gains `mono`, for slugs, URLs and tokens.
 - Toasts are all announced politely. A critical toast no longer hides itself from assistive technology while its buttons stay focusable (axe `aria-hidden-focus`).
-- `ScrollArea` gains `height="fill"`, which fills a definite-height parent and scrolls inside it, and `viewportRef`, which hands the scrolling element to a virtualizer or scroll listener.
+- `ScrollArea` gains `height="fill"`, which fills its parent and scrolls inside it, and `viewportRef`, which hands the scrolling element to a virtualizer or scroll listener.
 - `FormSection` fills its parent instead of collapsing to zero width inside a parent that shrinks to fit. `check:css` now requires `inline-size` beside `container-type`.
 - Website: code blocks take their syntax colours from Field tokens, so they stay readable in dark and higher-contrast themes, and live examples follow the page's theme before they hydrate.
 

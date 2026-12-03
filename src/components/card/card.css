@@ -91,14 +91,19 @@
     padding: var(--_pad);
     overflow-wrap: anywhere;
   }
-  /* Fills a definite-height parent; the body takes what the header and footer leave. */
+  /*
+   * Fills its parent; the body takes what the header and footer leave. The body's percentage basis
+   * is zero in a parent with a height and the content in a parent that sizes to its content, so
+   * there the card is as tall as its content instead of collapsing. A parent with only a max height
+   * shrinks the body, down to zero.
+   */
   .ns-card[data-height='fill'] {
     block-size: 100%;
     min-block-size: 0;
   }
   .ns-card[data-height='fill'] > .ns-card-body {
     display: flex;
-    flex: 1 1 0;
+    flex: 1 1 0%;
     flex-direction: column;
     min-block-size: 0;
   }

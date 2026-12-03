@@ -16,15 +16,24 @@
       --_max-height: var(--ns-size-container-md);
     }
 
-    /* Fills a definite-height parent: the rest of a flex column, or a grid row. */
+    /*
+     * Fills its parent: the rest of a flex column, or a grid row. A percentage basis is zero in a
+     * parent with a height, so siblings keep theirs, and the content in a parent that sizes to its
+     * content, so the area is as tall as its content instead of zero. A parent with only a max
+     * height shrinks it, down to zero, and the viewport scrolls. The area is a flex column so the
+     * viewport follows it without a percentage height, which such a parent leaves unresolved.
+     */
     &[data-height='fill'] {
-      flex: 1 1 0;
+      display: flex;
+      flex: 1 1 0%;
+      flex-direction: column;
       block-size: 100%;
       min-block-size: 0;
     }
   }
   .ns-scroll-area[data-height='fill'] > .ns-scroll-area-viewport {
-    block-size: 100%;
+    flex: 1 1 0%;
+    min-block-size: 0;
   }
   .ns-scroll-area-viewport {
     max-block-size: inherit;

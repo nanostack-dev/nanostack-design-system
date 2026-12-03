@@ -110,3 +110,57 @@ test('height fill gives the rest of a fixed-height parent to a filling scroll ar
     frame.getBoundingClientRect().bottom + 1,
   );
 });
+
+function RunsCard({ count }: { count: number }) {
+  const rows = Array.from({ length: count }, (_, index) => `Run ${index + 1}`);
+  return (
+    <Card title="Recent runs" height="fill" padding="none">
+      <ScrollArea label="Runs" height="fill">
+        {rows.map((row) => (
+          <p key={row}>{row}</p>
+        ))}
+      </ScrollArea>
+    </Card>
+  );
+}
+
+test('height fill is as tall as its content in a parent that sizes to its content', async () => {
+  const screen = await render(
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <RunsCard count={3} />
+    </div>,
+  );
+  const viewport = screen.container.querySelector('.ns-scroll-area-viewport') as HTMLElement;
+  const last = screen.getByText('Run 3').element();
+  expect(viewport.clientHeight).toBeGreaterThan(40);
+  expect(last.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    viewport.getBoundingClientRect().bottom + 1,
+  );
+});
+
+test('height fill stops at a parent max height and its scroll area scrolls inside it', async () => {
+  for (const display of ['flex', 'grid'] as const) {
+    const screen = await render(
+      <div
+        data-testid={`frame-${display}`}
+        style={{
+          display,
+          flexDirection: 'column',
+          gridTemplateRows: 'minmax(0, 1fr)',
+          maxHeight: 240,
+        }}
+      >
+        <RunsCard count={40} />
+      </div>,
+    );
+    const frame = screen.getByTestId(`frame-${display}`).element() as HTMLElement;
+    const region = screen.getByRole('region', { name: 'Runs' }).element() as HTMLElement;
+    expect(frame.getBoundingClientRect().height).toBeLessThanOrEqual(241);
+    expect(region.clientHeight).toBeGreaterThan(100);
+    expect(region.scrollHeight).toBeGreaterThan(region.clientHeight);
+    expect(region.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      frame.getBoundingClientRect().bottom + 1,
+    );
+    screen.unmount();
+  }
+});
