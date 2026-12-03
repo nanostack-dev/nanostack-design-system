@@ -15,6 +15,7 @@
 - `Sheet` gains `padding`: `none` lets a list or sectioned content touch the sheet's edges, so its dividers run from side to side, as `Card padding="none"` does. `md`, the default, keeps the inset body.
 - On a touch screen (`pointer: coarse`) the text of `Input`, `Textarea`, `Combobox` and the `ConfirmDialog` input is at least 16 px, so iOS Safari no longer zooms the page when one is focused. Control heights do not change.
 - `Dialog` and `ConfirmDialog` stay inside the screen. A long unbreakable string (an API key, a URL) in the description or the body wraps instead of pushing the dialog past a 390 px screen.
+- A `Table` or `DataTable` placed directly in a `Card padding="none"` or a `Sheet padding="none"` drops its own border, radius and shadow, instead of drawing a second frame just inside the container's edge.
 
 ## 1.0.0-beta.0
 
