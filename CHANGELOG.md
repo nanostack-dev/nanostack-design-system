@@ -5,6 +5,7 @@
 - `FormSection` puts its title and description above its fields at every width, instead of beside them on wide screens. A form reads in one column, with titles, labels and fields on the same edge.
 - A `Card` with a header and no content, such as a link card with only a title and description, keeps its padding under the header. With `padding="none"` such a header no longer draws a hairline above the card's border or the footer's.
 - `Card` `actions` wrap under the title when the card is too narrow for both on one row. The title keeps at least 180 px instead of being squeezed to a few letters.
+- `AppShell` switches to the drawer below 768 px (`width < 768px`, the same edge as Tailwind's `max-md`), as its docs say. At exactly 768 px it now keeps the sidebar; before, the drawer and top bar already showed there, so a product inset such as `max-md:h-[calc(100dvh-var(--ns-size-topbar))]` was off by one pixel of width.
 
 ## 1.0.0-beta.0
 

@@ -786,7 +786,7 @@ pre.shiki {
   letter-spacing: var(--ns-font-tracking-tighter);
   font-weight: var(--ns-font-weight-semibold);
 }
-@media (min-width: 768px) {
+@media (width >= 768px) {
   .home-title {
     font-size: calc(var(--ns-font-size-4xl) * 1.75);
   }
@@ -838,7 +838,7 @@ pre.shiki {
   background: var(--ns-color-bg-canvas);
   box-shadow: var(--ns-shadow-lg);
 }
-@media (max-width: 768px) {
+@media (width < 768px) {
   .home-window {
     padding: var(--ns-space-4);
   }
@@ -900,7 +900,7 @@ pre.shiki {
   font-family: var(--ns-font-family-mono);
   font-size: var(--ns-font-size-sm);
 }
-@media (max-width: 768px) {
+@media (width < 768px) {
   .home-agents {
     grid-template-columns: minmax(0, 1fr);
   }
