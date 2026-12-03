@@ -28,9 +28,11 @@ export default defineMeta({
     'The control is a group named by `label`; each segment is a toggle button that reports whether it is pressed.',
     'Tab moves into the group once. Arrow keys move focus between segments; Space or Enter selects the focused one.',
     'Icon-only segments are named by their `label` and show it as a tooltip.',
+    'A segment with an `aria-label` is named by it instead of its visible text and shows it as a tooltip: "24h" is read as "Last 24 hours".',
   ],
   content: [
     'Segments are one or two words: "Table", "Board", "24h".',
+    'Spell out an abbreviated segment in its `aria-label` ("Last 24 hours" for "24h"). The spoken name should say the same thing as the visible text, so people who use speech input can still name it.',
     'Two to five segments. Past that, use a Select.',
   ],
   related: ['tabs', 'select', 'radio-group', 'switch'],

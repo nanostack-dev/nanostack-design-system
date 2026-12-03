@@ -22,6 +22,11 @@ export type SegmentedControlItem = SegmentedControlItemBase &
         /** Icon before the label. Use icons on every item or on none. */
         icon?: ReactNode;
         iconOnly?: false;
+        /**
+         * What screen readers read instead of a short visible label, also shown as the browser
+         * tooltip: "Last 24 hours" for "24h". Leave it out when the label is already a word.
+         */
+        'aria-label'?: string;
       }
     | {
         /** The item's name. It is not shown, but read by screen readers and shown as the browser tooltip. */
@@ -30,6 +35,7 @@ export type SegmentedControlItem = SegmentedControlItemBase &
         icon: ReactNode;
         /** Shows only the icon. The `label` still names the item. */
         iconOnly: true;
+        'aria-label'?: never;
       }
   );
 
@@ -98,8 +104,8 @@ export function SegmentedControl({
           value={item.value}
           disabled={item.disabled}
           className="ns-segmented-control-item ns-focus-ring"
-          aria-label={item.iconOnly ? item.label : undefined}
-          title={item.iconOnly ? item.label : undefined}
+          aria-label={item.iconOnly ? item.label : item['aria-label']}
+          title={item.iconOnly ? item.label : item['aria-label']}
         >
           {item.icon ? (
             <span className="ns-segmented-control-icon" aria-hidden="true">

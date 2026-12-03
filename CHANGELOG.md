@@ -7,6 +7,7 @@
 - `Card` `actions` wrap under the title when the card is too narrow for both on one row. The title keeps at least 180 px instead of being squeezed to a few letters.
 - `AppShell` switches to the drawer below 768 px (`width < 768px`, the same edge as Tailwind's `max-md`), as its docs say. At exactly 768 px it now keeps the sidebar; before, the drawer and top bar already showed there, so a product inset such as `max-md:h-[calc(100dvh-var(--ns-size-topbar))]` was off by one pixel of width.
 - `Checkbox` gains `readOnly`: it shows its state and blocks changes but stays in the Tab order, announced as read-only (`aria-readonly`). Use it for a value people must be able to reach but not change, such as a permission every owner has; `disabled` still removes the checkbox from the Tab order.
+- `SegmentedControl` text items gain `'aria-label'`, a spoken name for a short visible label: "24h" is read as "Last 24 hours" and shows it as a tooltip. Only icon-only items had a name of their own before.
 
 ## 1.0.0-beta.0
 
