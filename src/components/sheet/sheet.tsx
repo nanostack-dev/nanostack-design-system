@@ -27,6 +27,12 @@ export interface SheetProps extends NoStyleProps {
    */
   size?: 'sm' | 'md' | 'lg';
   /**
+   * Space around the body. `none` lets a list, a table or sectioned content touch the sheet's
+   * edges, so its dividers run from edge to edge; the header and footer keep their padding.
+   * @default 'md'
+   */
+  padding?: 'none' | 'md';
+  /**
    * `true` dims the page, locks its scroll and traps focus. `false` keeps the list behind usable, so
    * people can open another row without closing the sheet first; a click outside does not close it.
    * @default true
@@ -53,6 +59,7 @@ export function Sheet({
   children,
   footer,
   size = 'md',
+  padding = 'md',
   modal = true,
   open,
   defaultOpen,
@@ -91,7 +98,11 @@ export function Sheet({
                 render={<IconButton icon={<X />} label="Close" size="sm" variant="ghost" />}
               />
             </div>
-            {children ? <div className="ns-dialog-body ns-sheet-body">{children}</div> : null}
+            {children ? (
+              <div className="ns-dialog-body ns-sheet-body" data-padding={padding}>
+                {children}
+              </div>
+            ) : null}
             {footer ? <div className="ns-dialog-footer">{footer}</div> : null}
           </BaseDialog.Popup>
         </PortalNesting>

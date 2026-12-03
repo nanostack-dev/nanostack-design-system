@@ -32,6 +32,11 @@ export default defineMeta({
       description: 'The list stays usable; opening another row replaces the content.',
     },
     { file: 'sizes', title: 'Sizes' },
+    {
+      file: 'full-bleed',
+      title: 'Full-bleed list',
+      description: 'padding="none": the rows and their dividers reach both edges of the sheet.',
+    },
     { file: 'worst-case', title: 'Long content' },
   ],
   accessibility: [
