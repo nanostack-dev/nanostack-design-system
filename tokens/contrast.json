@@ -78,6 +78,11 @@
       ["color.fg.subtle", "color.bg.surface"],
       ["color.accent.solid", "color.bg.surface"],
       ["color.accent.border", "color.accent.soft"],
+      ["color.critical.border", "color.critical.soft"],
+      ["color.success.border", "color.success.soft"],
+      ["color.warning.border", "color.warning.soft"],
+      ["color.info.border", "color.info.soft"],
+      ["color.bg.sunken", "color.bg.surface"],
       ["color.accent.text", "color.bg.surface"],
       ["color.border.control", "color.bg.surface"],
       ["color.border.focus", "color.bg.surface"]

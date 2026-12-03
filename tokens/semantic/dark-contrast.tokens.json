@@ -2,6 +2,11 @@
   "$description": "Higher-contrast overrides for the dark theme (data-ns-contrast=\"more\"). Only the tokens that change.",
   "color": {
     "$type": "color",
+    "bg": {
+      "sunken": {
+        "$value": "{color.stone-dark.1}"
+      }
+    },
     "fg": {
       "default": {
         "$value": "{color.white}"
@@ -52,21 +57,33 @@
       }
     },
     "critical": {
+      "border": {
+        "$value": "{color.red-dark.8}"
+      },
       "text": {
         "$value": "{color.red-dark.12}"
       }
     },
     "success": {
+      "border": {
+        "$value": "{color.green-dark.8}"
+      },
       "text": {
         "$value": "{color.green-dark.12}"
       }
     },
     "warning": {
+      "border": {
+        "$value": "{color.amber-dark.8}"
+      },
       "text": {
         "$value": "{color.amber-dark.12}"
       }
     },
     "info": {
+      "border": {
+        "$value": "{color.blue-dark.8}"
+      },
       "text": {
         "$value": "{color.blue-dark.12}"
       }

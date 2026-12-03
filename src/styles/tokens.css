@@ -328,6 +328,7 @@
   }
 
   [data-ns-contrast='more'] {
+    --ns-color-bg-sunken: oklch(0.955 0.011 70);
     --ns-color-fg-default: oklch(0 0 0);
     --ns-color-fg-muted: oklch(0.27 0.013 70);
     --ns-color-fg-subtle: oklch(0.49 0.016 70);
@@ -342,14 +343,19 @@
     --ns-color-accent-solid-hover: oklch(0.27 0.085 322);
     --ns-color-accent-border: oklch(0.76 0.139 322);
     --ns-color-accent-text: oklch(0.27 0.085 322);
+    --ns-color-critical-border: oklch(0.76 0.143 27);
     --ns-color-critical-text: oklch(0.27 0.1 27);
+    --ns-color-success-border: oklch(0.76 0.115 158);
     --ns-color-success-text: oklch(0.27 0.064 158);
+    --ns-color-warning-border: oklch(0.76 0.131 74);
     --ns-color-warning-text: oklch(0.27 0.059 74);
+    --ns-color-info-border: oklch(0.76 0.123 250);
     --ns-color-info-text: oklch(0.27 0.075 250);
   }
 
   [data-ns-theme='dark'][data-ns-contrast='more'],
   [data-ns-theme='dark'] [data-ns-contrast='more'] {
+    --ns-color-bg-sunken: oklch(0.175 0.01 70);
     --ns-color-fg-default: oklch(1 0 0);
     --ns-color-fg-muted: oklch(0.95 0.013 70);
     --ns-color-fg-subtle: oklch(0.76 0.016 70);
@@ -364,14 +370,19 @@
     --ns-color-accent-solid-hover: oklch(0.81 0.156 322);
     --ns-color-accent-border: oklch(0.46 0.139 322);
     --ns-color-accent-text: oklch(0.95 0.04 322);
+    --ns-color-critical-border: oklch(0.46 0.164 27);
     --ns-color-critical-text: oklch(0.95 0.024 27);
+    --ns-color-success-border: oklch(0.46 0.108 158);
     --ns-color-success-text: oklch(0.95 0.07 158);
+    --ns-color-warning-border: oklch(0.46 0.098 74);
     --ns-color-warning-text: oklch(0.95 0.039 74);
+    --ns-color-info-border: oklch(0.46 0.123 250);
     --ns-color-info-text: oklch(0.95 0.024 250);
   }
 
   @media (prefers-color-scheme: dark) {
     [data-ns-theme='system'][data-ns-contrast='more'] {
+      --ns-color-bg-sunken: oklch(0.175 0.01 70);
       --ns-color-fg-default: oklch(1 0 0);
       --ns-color-fg-muted: oklch(0.95 0.013 70);
       --ns-color-fg-subtle: oklch(0.76 0.016 70);
@@ -386,9 +397,13 @@
       --ns-color-accent-solid-hover: oklch(0.81 0.156 322);
       --ns-color-accent-border: oklch(0.46 0.139 322);
       --ns-color-accent-text: oklch(0.95 0.04 322);
+      --ns-color-critical-border: oklch(0.46 0.164 27);
       --ns-color-critical-text: oklch(0.95 0.024 27);
+      --ns-color-success-border: oklch(0.46 0.108 158);
       --ns-color-success-text: oklch(0.95 0.07 158);
+      --ns-color-warning-border: oklch(0.46 0.098 74);
       --ns-color-warning-text: oklch(0.95 0.039 74);
+      --ns-color-info-border: oklch(0.46 0.123 250);
       --ns-color-info-text: oklch(0.95 0.024 250);
     }
   }

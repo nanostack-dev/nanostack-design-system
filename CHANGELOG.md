@@ -16,6 +16,7 @@
 - On a touch screen (`pointer: coarse`) the text of `Input`, `Textarea`, `Combobox` and the `ConfirmDialog` input is at least 16 px, so iOS Safari no longer zooms the page when one is focused. Control heights do not change.
 - `Dialog` and `ConfirmDialog` stay inside the screen. A long unbreakable string (an API key, a URL) in the description or the body wraps instead of pushing the dialog past a 390 px screen.
 - A `Table` or `DataTable` placed directly in a `Card padding="none"` or a `Sheet padding="none"` drops its own border, radius and shadow, instead of drawing a second frame just inside the container's edge.
+- Higher contrast also strengthens `--ns-color-bg-sunken` (the SegmentedControl track and inset wells: stone 3 in light, stone 1 in dark, 1.14:1 against the surface instead of 1.08) and the `critical`, `success`, `warning` and `info` `-border` tokens (step 8 instead of 7, about 1.8 to 2.5:1 on their soft fill instead of 1.4 to 1.7). `pnpm check:tokens` fails if they fall back.
 
 ## 1.0.0-beta.0
 
