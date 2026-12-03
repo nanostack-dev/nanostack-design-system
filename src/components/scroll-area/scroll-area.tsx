@@ -25,7 +25,9 @@ export interface ScrollAreaProps extends NoStyleProps {
    * `fill` takes the height its parent gives it, such as the rest of a flex column or a grid row,
    * and scrolls inside it: a side panel's list, a log under a toolbar. In a flex column or grid
    * that sizes to its content the area is as tall as its content, and with a max height it scrolls
-   * once it reaches it. `auto` grows with the content.
+   * once it reaches it. A child with `height: 100%` is at least as tall as the area, and exactly as
+   * tall in a horizontal area, so columns that scroll on their own run to its bottom. `auto` grows
+   * with the content.
    * @default 'auto'
    */
   height?: ScrollAreaHeight;

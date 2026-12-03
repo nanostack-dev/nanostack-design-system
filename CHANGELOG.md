@@ -8,6 +8,7 @@
 - `AppShell` switches to the drawer below 768 px (`width < 768px`, the same edge as Tailwind's `max-md`), as its docs say. At exactly 768 px it now keeps the sidebar; before, the drawer and top bar already showed there, so a product inset such as `max-md:h-[calc(100dvh-var(--ns-size-topbar))]` was off by one pixel of width.
 - `Checkbox` gains `readOnly`: it shows its state and blocks changes but stays in the Tab order, announced as read-only (`aria-readonly`). Use it for a value people must be able to reach but not change, such as a permission every owner has; `disabled` still removes the checkbox from the Tab order.
 - `SegmentedControl` text items gain `'aria-label'`, a spoken name for a short visible label: "24h" is read as "Last 24 hours" and shows it as a tooltip. Only icon-only items had a name of their own before.
+- `ScrollArea` `height="fill"` gives its content the viewport's height: a child with `height: 100%` reaches the bottom of the area, and taller content still scrolls. In a horizontal area the content is exactly the viewport's height, so a row of columns that each scroll on their own runs to the bottom without measuring the viewport in script.
 
 ## 1.0.0-beta.0
 
