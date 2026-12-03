@@ -4,6 +4,9 @@
     inset: 0;
     z-index: var(--ns-z-modal);
     display: grid;
+    /* One track as wide as the screen less the padding: long content cannot widen it, so the
+       dialog's 100% is never wider than the screen. */
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     padding: var(--ns-space-4);
     overflow-y: auto;
@@ -74,10 +77,13 @@
     color: var(--ns-color-fg-muted);
     font-size: var(--ns-font-size-md);
     line-height: var(--ns-font-line-height-md);
+    overflow-wrap: anywhere;
   }
   .ns-dialog-body {
     flex: 1;
+    min-inline-size: 0;
     min-block-size: 0;
+    overflow-wrap: anywhere;
     padding: var(--ns-space-2) var(--ns-space-6) var(--ns-space-5);
     overflow-y: auto;
   }
