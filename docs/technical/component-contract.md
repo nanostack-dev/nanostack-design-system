@@ -53,7 +53,7 @@ A shared class may be used by another component's markup; its rules stay in the 
 6. **React 19:** `ref` is a normal prop; no `forwardRef`.
 7. **Accessible by construction:** icon-only controls require a `label` prop (TypeScript enforces it), form controls connect to `Field` for label, description and error (`Checkbox` and `Switch` are named by the `Field` label when they have no `label` of their own, never by both), form controls accept `ref`, `id`, `name`, `onBlur` and `aria-describedby` through `ControlProps`, and every interactive element is reachable and operable with the keyboard.
 8. **No outer margin** and no fixed outer width, except through `width`.
-9. **Icons** come from `@phosphor-icons/react`, `aria-hidden`, sized by CSS. Products pass icons as `ReactNode` props (`icon`, `leading`, `trailing`).
+9. **Icons** come from `@phosphor-icons/react`, `aria-hidden`, sized by CSS. When Phosphor has no fitting icon, a custom one is drawn in Phosphor's construction and built with its `IconBase` ([Icons](../../website/src/content/docs/foundations/icons.mdx#when-phosphor-has-no-icon)). Products pass icons as `ReactNode` props (`icon`, `leading`, `trailing`).
 10. **Links** never import a router. `ButtonLink`, `Link`, and navigation items render the link from `DesignSystemProvider linkComponent`.
 
 ## Styles (`<slug>.css`)

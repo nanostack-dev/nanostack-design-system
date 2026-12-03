@@ -28,3 +28,37 @@ import { Play, Trash } from '@phosphor-icons/react';
 Pick the one metaphor per concept and keep it everywhere: a trash can always means delete, a plus always means create. Do not use an icon that needs a legend. If you cannot say what it means in one word, use text.
 
 Echopoint objects keep a stable icon, such as a flow, a monitor and an API key, so a person recognises them across the sidebar, the list and the page header.
+
+## When Phosphor has no icon
+
+Draw a custom icon only when no Phosphor icon fits. Search the [Phosphor catalogue](https://phosphoricons.com) by the concept and its synonyms first, because its 1,500 icons cover most needs. A custom icon must look like it belongs in Phosphor and behave like a Phosphor icon in code.
+
+**Drawing.** Follow Phosphor's construction so the icon sits naturally next to the others:
+
+- a 256 × 256 canvas, with the shape inside the same padding as nearby Phosphor icons;
+- strokes of 16 for `regular`, 24 for `bold` and 12 for `light`, with round caps and round joins;
+- corners and curves that match Phosphor's: open strokes rather than outlined shapes, and no fine detail that disappears at 14 px;
+- `fill` as a solid version of the same outline, never a different drawing;
+- `currentColor` only, so the icon takes its colour from the text around it.
+
+Draw at least `regular`, `bold` and `fill`, the three weights Field uses. Check the icon at 14, 16 and 20 px next to two or three Phosphor icons that people will see beside it, in light and dark.
+
+**Code.** Build the icon with Phosphor's `IconBase`, so it accepts the same `size`, `weight` and `mirrored` props and reads `IconContext`:
+
+```tsx
+import { IconBase, type IconProps, type IconWeight } from '@phosphor-icons/react';
+import { forwardRef, type ReactElement } from 'react';
+
+const weights = new Map<IconWeight, ReactElement>([
+  ['regular', <path d="…" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={16} />],
+  ['bold', <path d="…" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={24} />],
+  ['fill', <path d="…" fill="currentColor" />],
+]);
+
+export const WebhookRelay = forwardRef<SVGSVGElement, IconProps>((props, ref) => (
+  <IconBase ref={ref} {...props} weights={weights} />
+));
+WebhookRelay.displayName = 'WebhookRelay';
+```
+
+**Where it lives.** Name the icon after the object or action it shows, in PascalCase, and never with the name of a Phosphor icon. An icon for a product concept, such as an Echopoint node type, stays in that product next to its other icons. An icon that any product could use goes in the design system under `src/icons/`, with a test and an entry on this page. Products then use either kind exactly like a Phosphor icon.
