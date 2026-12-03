@@ -116,3 +116,22 @@ test('passes ref, id, onBlur and aria-describedby to the group', async () => {
   await userEvent.tab();
   expect(onBlur).toHaveBeenCalled();
 });
+
+test('a text item can carry a longer accessible name than its visible label', async () => {
+  const screen = await render(
+    <SegmentedControl
+      label="Time range"
+      items={[
+        { value: '24h', label: '24h', 'aria-label': 'Last 24 hours' },
+        { value: '7d', label: '7d', 'aria-label': 'Last 7 days' },
+        { value: '30d', label: '30d' },
+      ]}
+    />,
+  );
+  const day = screen.getByRole('button', { name: 'Last 24 hours' });
+  await expect.element(day).toHaveAttribute('aria-pressed', 'true');
+  await expect.element(day).toHaveTextContent('24h');
+  await expect.element(day).toHaveAttribute('title', 'Last 24 hours');
+  await expect.element(screen.getByRole('button', { name: 'Last 7 days' })).toBeVisible();
+  await expect.element(screen.getByRole('button', { name: '30d' })).toBeVisible();
+});

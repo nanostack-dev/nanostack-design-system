@@ -38,6 +38,15 @@
       display: flex;
       inline-size: 100%;
     }
+    /* iOS Safari zooms the page into a field whose text is under 16 px. On a touch screen every
+       size uses 16 px text (the lg size), for the typed text and its adornments alike; the box
+       keeps its height. */
+    @media (pointer: coarse) {
+      &,
+      &[data-size] {
+        --_font: var(--ns-font-size-lg);
+      }
+    }
 
     @media (hover: hover) {
       &:hover:not([data-disabled], :has(> .ns-control-input:disabled)) {

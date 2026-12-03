@@ -39,8 +39,12 @@
     text-overflow: ellipsis;
   }
   .ns-select-popup {
-    min-inline-size: max(var(--anchor-width), var(--ns-size-popover-min));
-    max-inline-size: var(--ns-size-popover-lg);
+    /* Never wider than the screen less a margin, like every .ns-popup. */
+    min-inline-size: min(
+      max(var(--anchor-width), var(--ns-size-popover-min)),
+      calc(100vw - var(--ns-space-4))
+    );
+    max-inline-size: min(var(--ns-size-popover-lg), calc(100vw - var(--ns-space-4)));
   }
   .ns-select-item {
     align-items: flex-start;

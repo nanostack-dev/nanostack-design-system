@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- `FormSection` puts its title and description above its fields at every width, instead of beside them on wide screens. A form reads in one column, with titles, labels and fields on the same edge.
+- A `Card` with a header and no content, such as a link card with only a title and description, keeps its padding under the header. With `padding="none"` such a header no longer draws a hairline above the card's border or the footer's.
+- `Card` `actions` wrap under the title when the card is too narrow for both on one row. The title keeps at least 120 px instead of being squeezed to a few letters.
+- `AppShell` switches to the drawer below 768 px (`width < 768px`, the same edge as Tailwind's `max-md`), as its docs say. At exactly 768 px it now keeps the sidebar; before, the drawer and top bar already showed there, so a product inset such as `max-md:h-[calc(100dvh-var(--ns-size-topbar))]` was off by one pixel of width.
+- `Checkbox` gains `readOnly`: it shows its state and blocks changes but stays in the Tab order, announced as read-only (`aria-readonly`). Use it for a value people must be able to reach but not change, such as a permission every owner has; `disabled` still removes the checkbox from the Tab order.
+- `SegmentedControl` text items gain `'aria-label'`, a spoken name for a short visible label: "24h" is read as "Last 24 hours" and shows it as a tooltip. Only icon-only items had a name of their own before.
+- `ScrollArea` `height="fill"` gives its content the viewport's height: a child with `height: 100%` reaches the bottom of the area, and taller content still scrolls. In a horizontal area the content is exactly the viewport's height, so a row of columns that each scroll on their own runs to the bottom without measuring the viewport in script.
+- `Select`, `Combobox` and `Menu` popups stay inside a phone screen. Their own width limits replaced the shared cap of the screen width less 16 px, so a list with long options ran off a 390 px screen.
+- Higher contrast (`data-ns-contrast="more"`) strengthens `--ns-color-fg-muted`, `--ns-color-fg-default` and the accent. `fg-muted` was 6.3:1 in light and 5.8:1 on hover in dark, as in the standard themes; it is now step 12 of stone, at least 13:1 in light and 10.7:1 in dark on every background. `fg-default` becomes black in light (21:1 on surface) and white in dark (16.7:1). `accent-solid` moves a step (8.5:1 light, 6.5:1 dark on surface) with its hover, and `accent-border` a step too. `pnpm check:tokens` checks 7:1 for `fg-muted` in both higher-contrast themes and fails when a text, accent or edge override is not stronger than the standard theme.
+- `CodeBlock` without a title or language draws its floating copy button as an outline button on a solid surface. Long lines that scroll sideways under it no longer show through.
+- `Sheet` gains `padding`: `none` lets a list or sectioned content touch the sheet's edges, so its dividers run from side to side, as `Card padding="none"` does. `md`, the default, keeps the inset body.
+- On a touch screen (`pointer: coarse`) the text of `Input`, `Textarea`, `Select`, `Combobox` and the `ConfirmDialog` input, adornments included, is 16 px at every size, so iOS Safari no longer zooms the page when one is focused. Control heights do not change.
+- `Dialog` and `ConfirmDialog` stay inside the screen. A long unbreakable string (an API key, a URL) in the description or the body wraps instead of pushing the dialog past a 390 px screen.
+- A `Table` or `DataTable` placed directly in a `Card padding="none"` or a `Sheet padding="none"` drops its own border, radius and shadow, instead of drawing a second frame just inside the container's edge.
+- Higher contrast also strengthens `--ns-color-bg-sunken` (the SegmentedControl track and inset wells: stone 3 in light and black in dark, 1.14:1 and 1.26:1 against the surface instead of 1.08 and 1.09, and further from the canvas too) and the `critical`, `success`, `warning` and `info` `-border` tokens (step 8 instead of 7, about 1.8 to 2.5:1 on their soft fill instead of 1.4 to 1.7). `pnpm check:tokens` fails if they fall back.
+
+Upgrade: no breaking API change. New optional props: `Checkbox` `readOnly`, `SegmentedControl` item `aria-label`, `Sheet` `padding`. Recheck screens in higher contrast, where muted text, the accent and tone borders are stronger; at exactly 768 px `AppShell` now shows the sidebar, so a product inset keyed to the drawer should use `max-md` (`width < 768px`).
+
 ## 1.0.0-beta.0
 
 A rebuild of the system as **Field** ([ADR 0005](docs/adr/0005-rebuild-as-field.md)). Every component, token and class name changed.

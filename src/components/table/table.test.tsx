@@ -2,6 +2,10 @@ import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 
 import {
+  Card,
+  DesignSystemProvider,
+  Sheet,
+  Stack,
   Table,
   TableBody,
   TableCell,
@@ -69,4 +73,58 @@ test('a row header cell is a th with scope row', async () => {
     </Table>,
   );
   await expect.element(screen.getByRole('rowheader', { name: 'name' })).toBeInTheDocument();
+});
+
+const runsTable = (
+  <Table caption="Recent runs">
+    <TableBody>
+      <TableRow>
+        <TableCell>run_2f9a41</TableCell>
+        <TableCell numeric>6.4 s</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+);
+
+test('a table filling a padding="none" card draws no second frame', async () => {
+  const screen = await render(
+    <Stack gap={4}>
+      <Card title="Runs" padding="none">
+        {runsTable}
+      </Card>
+      <Card padding="none" footer="Updated today">
+        {runsTable}
+      </Card>
+      <Card title="Runs" padding="md">
+        {runsTable}
+      </Card>
+    </Stack>,
+  );
+  const [titled, untitled, inset] = [...screen.container.querySelectorAll('.ns-table-scroll')].map(
+    (frame) => getComputedStyle(frame),
+  );
+  expect(titled!.borderTopWidth).toBe('0px');
+  expect(titled!.borderInlineStartWidth).toBe('0px');
+  expect(titled!.boxShadow).toBe('none');
+  // Corners the card's edge exposes keep the card's curve, so cell fills stay inside it.
+  expect(titled!.borderStartStartRadius).toBe('0px');
+  expect(parseFloat(titled!.borderEndStartRadius)).toBeGreaterThan(0);
+  expect(parseFloat(untitled!.borderStartStartRadius)).toBeGreaterThan(0);
+  expect(untitled!.borderEndStartRadius).toBe('0px');
+  // Inside a padded card the table keeps its own frame.
+  expect(inset!.borderTopWidth).toBe('1px');
+});
+
+test('a table filling a padding="none" sheet draws no second frame', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <Sheet title="Runs" padding="none" defaultOpen>
+        {runsTable}
+      </Sheet>
+    </DesignSystemProvider>,
+  );
+  const dialog = screen.getByRole('dialog', { name: 'Runs' });
+  await expect.element(dialog).toBeVisible();
+  const frame = dialog.element().querySelector('.ns-table-scroll')!;
+  expect(getComputedStyle(frame).borderInlineEndWidth).toBe('0px');
 });

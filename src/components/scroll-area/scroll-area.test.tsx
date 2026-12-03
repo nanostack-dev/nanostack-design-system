@@ -246,3 +246,81 @@ test('the focus ring is drawn above content that covers the viewport edge', asyn
   expect(Number(ring.zIndex)).toBeGreaterThan(10);
   expect(getComputedStyle(area).isolation).toBe('isolate');
 });
+
+test('height fill gives a full-height child the viewport height, so columns run to the bottom', async () => {
+  const folders = [
+    Array.from({ length: 40 }, (_, index) => `checkout-${index + 1}`),
+    ['billing', 'payouts'],
+    [],
+  ];
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', height: 300, width: 400 }}>
+        <ScrollArea label="Folder columns" orientation="horizontal" height="fill">
+          <div data-testid="columns" style={{ display: 'flex', height: '100%' }}>
+            {folders.map((entries, depth) => (
+              <div
+                key={depth}
+                data-testid={`column-${depth}`}
+                style={{ display: 'flex', flexDirection: 'column', flex: 'none', width: 200 }}
+              >
+                <ScrollArea label={`Folder ${depth + 1}`} height="fill">
+                  {entries.map((entry) => (
+                    <p key={entry}>{entry}</p>
+                  ))}
+                </ScrollArea>
+              </div>
+            ))}
+          </div>
+        </ScrollArea>
+      </div>
+    </DesignSystemProvider>,
+  );
+  const viewport = screen.getByRole('region', { name: 'Folder columns' }).element();
+  const bottom = viewport.getBoundingClientRect().bottom;
+  expect(bottom).toBeGreaterThan(viewport.getBoundingClientRect().top + 200);
+  for (const depth of [0, 1, 2]) {
+    const column = screen.getByTestId(`column-${depth}`).element().getBoundingClientRect();
+    expect(Math.abs(column.bottom - bottom)).toBeLessThanOrEqual(1);
+  }
+  const long = screen.getByRole('region', { name: 'Folder 1' }).element() as HTMLElement;
+  expect(long.scrollHeight).toBeGreaterThan(long.clientHeight);
+  expect(long.getBoundingClientRect().bottom).toBeLessThanOrEqual(bottom + 1);
+});
+
+test('height fill keeps short content at the top with its normal spacing', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', height: 300 }}>
+        <ScrollArea label="Runs" height="fill">
+          <p>Run 1</p>
+          <p>Run 2</p>
+        </ScrollArea>
+      </div>
+    </DesignSystemProvider>,
+  );
+  const first = screen.getByText('Run 1').element();
+  const second = screen.getByText('Run 2').element();
+  const collapsed = Math.max(
+    parseFloat(getComputedStyle(first).marginBlockEnd),
+    parseFloat(getComputedStyle(second).marginBlockStart),
+  );
+  const gap = second.getBoundingClientRect().top - first.getBoundingClientRect().bottom;
+  expect(Math.abs(gap - collapsed)).toBeLessThanOrEqual(1);
+});
+
+test('height fill stretches a full-height child of a vertical area to the viewport', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <div style={{ display: 'flex', flexDirection: 'column', height: 300 }}>
+        <ScrollArea label="Steps" height="fill">
+          <div data-testid="rail" style={{ height: '100%', borderInlineEnd: '1px solid' }}>
+            <p>Step 1</p>
+          </div>
+        </ScrollArea>
+      </div>
+    </DesignSystemProvider>,
+  );
+  const rail = screen.getByTestId('rail').element().getBoundingClientRect();
+  expect(rail.height).toBeGreaterThanOrEqual(299);
+});

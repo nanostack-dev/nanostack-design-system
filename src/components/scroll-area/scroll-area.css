@@ -31,7 +31,26 @@
       min-block-size: 0;
     }
   }
+  /*
+   * The content is at least as tall as the viewport, with a definite height, so a child with
+   * `height: 100%` runs the viewport's full height and taller content still scrolls. The content
+   * stays a block, so its children keep their spacing. A horizontal area does not scroll
+   * vertically: its content is exactly the viewport's height, so a row of columns that each
+   * scroll on their own (a `ScrollArea height="fill"` per column) runs to the bottom instead of
+   * growing to the tallest column's content.
+   */
   .ns-scroll-area[data-height='fill'] > .ns-scroll-area-viewport {
+    display: flex;
+    flex: 1 1 0%;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+  .ns-scroll-area[data-height='fill'] > .ns-scroll-area-viewport > .ns-scroll-area-content {
+    flex: 1 0 auto;
+  }
+  .ns-scroll-area[data-height='fill'][data-orientation='horizontal']
+    > .ns-scroll-area-viewport
+    > .ns-scroll-area-content {
     flex: 1 1 0%;
     min-block-size: 0;
   }

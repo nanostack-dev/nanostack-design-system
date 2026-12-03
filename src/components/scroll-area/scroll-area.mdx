@@ -6,11 +6,13 @@
 
 `height="fill"` takes the height its parent gives it and scrolls inside it: the list in a side panel, a log under a toolbar, a page region that fills the window. The parent is a flex column or a grid. With a height, the area takes what is left and scrolls; with no height, it is as tall as its content; with only a max height, such as a panel stacked above the page on a narrow screen, it grows with its content and scrolls once the panel reaches its limit. Code that needs the scrolling element itself, such as a virtualizer or a scroll listener, gets it through `viewportRef`.
 
+Inside a filling area with a height, a child with `height: 100%` runs the viewport's full height, so a divider or a background reaches the bottom when the content is short; taller content still scrolls. A horizontal area does not scroll vertically, so its content is exactly the viewport's height: a row of columns, each with its own `ScrollArea height="fill"`, runs to the bottom and each column scrolls on its own.
+
 ## Best practices
 
 <DoDont
   do="Always give the area a label that names its content."
-  dont="Nest scroll areas, or scroll a region that already fits."
+  dont="Nest scroll areas that scroll the same way, or scroll a region that already fits."
 />
 <DoDont
   do="Limit the height with a preset when the content can be long."

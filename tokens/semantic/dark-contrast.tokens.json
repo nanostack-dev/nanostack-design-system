@@ -2,7 +2,18 @@
   "$description": "Higher-contrast overrides for the dark theme (data-ns-contrast=\"more\"). Only the tokens that change.",
   "color": {
     "$type": "color",
+    "bg": {
+      "sunken": {
+        "$value": "{color.black}"
+      }
+    },
     "fg": {
+      "default": {
+        "$value": "{color.white}"
+      },
+      "muted": {
+        "$value": "{color.stone-dark.12}"
+      },
       "subtle": {
         "$value": "{color.stone-dark.11}"
       }
@@ -32,26 +43,47 @@
       }
     },
     "accent": {
+      "solid": {
+        "$value": "{color.plum-dark.10}"
+      },
+      "solid-hover": {
+        "$value": "{color.plum-dark.11}"
+      },
+      "border": {
+        "$value": "{color.plum-dark.8}"
+      },
       "text": {
         "$value": "{color.plum-dark.12}"
       }
     },
     "critical": {
+      "border": {
+        "$value": "{color.red-dark.8}"
+      },
       "text": {
         "$value": "{color.red-dark.12}"
       }
     },
     "success": {
+      "border": {
+        "$value": "{color.green-dark.8}"
+      },
       "text": {
         "$value": "{color.green-dark.12}"
       }
     },
     "warning": {
+      "border": {
+        "$value": "{color.amber-dark.8}"
+      },
       "text": {
         "$value": "{color.amber-dark.12}"
       }
     },
     "info": {
+      "border": {
+        "$value": "{color.blue-dark.8}"
+      },
       "text": {
         "$value": "{color.blue-dark.12}"
       }

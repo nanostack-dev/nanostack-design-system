@@ -14,9 +14,11 @@ Pass `href` to make the whole card a link. The `title` becomes the link text and
 
 Put a card's one main action in the footer and secondary or per-card controls in `actions`.
 
+The title keeps at least 120 px. In a narrower card the actions wrap onto their own row under the title, instead of squeezing it.
+
 <Example name="actions-footer" />
 
-A table or list inside a card uses `padding="none"`.
+A table or list inside a card uses `padding="none"`. A `Table` or `DataTable` placed directly in such a card, or in a `Sheet padding="none"`, drops its own border, radius and shadow, so the container's edge is its only frame.
 
 <Example name="full-bleed" />
 

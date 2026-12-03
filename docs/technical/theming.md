@@ -28,7 +28,8 @@ Sources are W3C Design Tokens (DTCG 2025.10) JSON in `tokens/`:
 `pnpm check:tokens` fails when:
 
 - the generated primitives or built outputs are stale;
-- a contrast pair in [contrast.json](../../tokens/contrast.json) is below its minimum in any of the four themes (56 pairs, including distinctness pairs that keep a hover, selected or disabled fill visibly apart from its surface);
+- a contrast pair in [contrast.json](../../tokens/contrast.json) is below its minimum in any of the four themes (60 pairs, including distinctness pairs that keep a hover, selected or disabled fill visibly apart from its surface);
+- in the two higher-contrast themes, a `more.pairs` entry is below its stronger minimum (`fg.muted` 7:1 on every background), or a `more.stronger` entry (text, accent, tone border, sunken and edge tokens) does not contrast more than in the standard theme. An override that leaves a text token where it was fails;
 - a semantic theme file contains a raw colour instead of an alias (backdrop and card border excepted);
 - a public token name was added or removed without updating [names.lock](../../tokens/names.lock) (`node scripts/tokens/check.mjs --update`).
 

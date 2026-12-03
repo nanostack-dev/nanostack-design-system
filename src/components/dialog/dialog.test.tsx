@@ -1,6 +1,6 @@
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 import { Button, Dialog, DialogClose, DesignSystemProvider } from '@nanostackorg/design-system';
 
@@ -60,4 +60,27 @@ test('submits the form from the footer', async () => {
   );
   await screen.getByRole('button', { name: 'Create key' }).click();
   expect(onSubmit).toHaveBeenCalledOnce();
+});
+
+test('a long unbreakable string wraps inside a 390 px screen', async () => {
+  const token = `ek_live_${'51NsK9LKj2eZvKYlo1a2b3c4d5e6f7g8h9i0j'.repeat(4)}`;
+  try {
+    await page.viewport(390, 800);
+    const screen = await render(
+      <DesignSystemProvider>
+        <Dialog open onOpenChange={() => {}} title="API key created" description={token}>
+          <p>{token}</p>
+        </Dialog>
+      </DesignSystemProvider>,
+    );
+    const dialog = screen.getByRole('dialog', { name: 'API key created' });
+    await expect.element(dialog).toBeVisible();
+    const rect = dialog.element().getBoundingClientRect();
+    expect(rect.left).toBeGreaterThanOrEqual(0);
+    expect(rect.right).toBeLessThanOrEqual(390);
+    const body = dialog.element().querySelector('.ns-dialog-body') as HTMLElement;
+    expect(body.scrollWidth).toBeLessThanOrEqual(body.clientWidth);
+  } finally {
+    await page.viewport(1024, 768);
+  }
 });

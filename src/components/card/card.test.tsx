@@ -8,6 +8,7 @@ import {
   DesignSystemProvider,
   IconButton,
   ScrollArea,
+  Stack,
 } from '@nanostackorg/design-system';
 
 test('renders title as a heading, description, content and footer', async () => {
@@ -87,6 +88,79 @@ test('footer content is reachable with the keyboard', async () => {
   await expect.element(screen.getByRole('button', { name: 'Edit variables' })).toHaveFocus();
   await userEvent.keyboard(' ');
   expect(onClick).toHaveBeenCalledTimes(1);
+});
+
+test('a card with only a header keeps its padding under the header', async () => {
+  const screen = await render(
+    <Stack gap={4}>
+      <Card href="/settings/members" title="Members" description="Invite people" />
+      <Card title="Signing secret" description="Rotated 3 days ago" footer="Updated today" />
+      <Card title="Webhooks" description="2 endpoints" padding="none" />
+      <Card title="Variables" description="4 values" padding="none" footer="Updated today" />
+    </Stack>,
+  );
+  const below = (text: string, edge: (card: HTMLElement) => number) => {
+    const description = screen.getByText(text).element();
+    const card = description.closest('.ns-card') as HTMLElement;
+    return edge(card) - description.getBoundingClientRect().bottom;
+  };
+  expect(below('Invite people', (card) => card.getBoundingClientRect().bottom)).toBeGreaterThan(16);
+  expect(
+    below(
+      'Rotated 3 days ago',
+      (card) => card.querySelector('.ns-card-footer')!.getBoundingClientRect().top,
+    ),
+  ).toBeGreaterThan(16);
+  // Nothing under a padding="none" header: no hairline above the card's own border or the footer's.
+  for (const text of ['2 endpoints', '4 values']) {
+    const header = screen.getByText(text).element().closest('.ns-card-header') as HTMLElement;
+    expect(getComputedStyle(header).borderBlockEndWidth).toBe('0px');
+  }
+});
+
+test('the actions wrap under the title in a narrow card and share its row in a wide one', async () => {
+  const actions = (
+    <>
+      <Button size="sm">Configure</Button>
+      <Button size="sm">Disconnect</Button>
+    </>
+  );
+  const screen = await render(
+    <Stack gap={4}>
+      <div style={{ width: 260 }}>
+        <Card title="Linear" description="Syncs issues" actions={actions} data-testid="narrow" />
+      </div>
+      <div style={{ width: 640 }}>
+        <Card title="Linear" description="Syncs issues" actions={actions} data-testid="wide" />
+      </div>
+      <div style={{ width: 240 }}>
+        <Card
+          title="Checkout"
+          description="Passed"
+          actions={<IconButton icon={<span />} label="More actions" />}
+          data-testid="tile"
+        />
+      </div>
+    </Stack>,
+  );
+  for (const [id, wraps] of [
+    ['narrow', true],
+    ['wide', false],
+    // A short title and one icon button share the row even in a narrow tile.
+    ['tile', false],
+  ] as const) {
+    const card = screen.getByTestId(id).element() as HTMLElement;
+    const heading = card.querySelector('.ns-card-heading')!.getBoundingClientRect();
+    const buttons = card.querySelector('.ns-card-actions')!.getBoundingClientRect();
+    const title = card.querySelector('h3')!;
+    // The title is never squeezed onto several lines by the actions.
+    expect(title.getBoundingClientRect().height).toBeLessThan(30);
+    if (wraps) {
+      expect(buttons.top).toBeGreaterThanOrEqual(heading.bottom);
+    } else {
+      expect(buttons.top).toBeLessThan(heading.bottom);
+    }
+  }
 });
 
 test('height fill gives the rest of a fixed-height parent to a filling scroll area', async () => {

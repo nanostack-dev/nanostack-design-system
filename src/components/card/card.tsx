@@ -13,7 +13,10 @@ interface CardOwnProps {
   title?: ReactNode;
   /** One sentence under the title that says what the card holds. */
   description?: ReactNode;
-  /** Controls at the end of the header, such as a `Button` or a menu trigger. They stay clickable inside a link card. */
+  /**
+   * Controls at the end of the header, such as a `Button` or a menu trigger. They stay clickable
+   * inside a link card, and wrap under the title when the card is too narrow for both on one row.
+   */
   actions?: ReactNode;
   /** A row under the content, for the primary action or a last-updated note. */
   footer?: ReactNode;

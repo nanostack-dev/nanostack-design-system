@@ -42,5 +42,9 @@
   }
   .ns-sheet-body {
     padding-block: var(--ns-space-5);
+
+    &[data-padding='none'] {
+      padding: 0;
+    }
   }
 }

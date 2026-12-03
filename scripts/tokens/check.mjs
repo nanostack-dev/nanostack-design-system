@@ -1,5 +1,7 @@
 // Token checks:
-//   1. every pair in tokens/contrast.json meets its minimum in every theme;
+//   1. every pair in tokens/contrast.json meets its minimum in every theme; in the two
+//      higher-contrast themes, the `more` pairs meet theirs and every `more.stronger` pair
+//      contrasts more than in the standard variant of the same theme;
 //   2. semantic colours are aliases of primitives (no raw values in themes),
 //      except documented transparent and backdrop values;
 //   3. theme parity: light and dark define the same names, the contrast overlays only override
@@ -29,10 +31,11 @@ const themes = {
     read('tokens/semantic/dark-contrast.tokens.json'),
   ],
 };
-const { pairs } = read('tokens/contrast.json');
+const { pairs, more } = read('tokens/contrast.json');
 let failures = 0;
 
-for (const [name, files] of Object.entries(themes)) {
+/** Contrast of a token pair in a theme made of `files`. */
+function ratioIn(name, files) {
   const map = index(...files);
   const lch = (path) => {
     const tok = map.get(path);
@@ -40,10 +43,29 @@ for (const [name, files] of Object.entries(themes)) {
     const v = resolve(tok.value, prim);
     return v.components;
   };
-  for (const [fg, bg, min] of pairs) {
-    const ratio = contrast(lch(fg), lch(bg));
-    if (ratio + 1e-9 < min) {
-      console.error(`contrast ${name}: ${fg} on ${bg} is ${ratio.toFixed(2)}, needs ${min}`);
+  return (fg, bg) => contrast(lch(fg), lch(bg));
+}
+
+for (const [name, files] of Object.entries(themes)) {
+  const ratio = ratioIn(name, files);
+  const higher = name.endsWith('-contrast');
+  for (const [fg, bg, min] of higher ? [...pairs, ...more.pairs] : pairs) {
+    const value = ratio(fg, bg);
+    if (value + 1e-9 < min) {
+      console.error(`contrast ${name}: ${fg} on ${bg} is ${value.toFixed(2)}, needs ${min}`);
+      failures++;
+    }
+  }
+  if (!higher) continue;
+  const base = name.replace(/-contrast$/, '');
+  const standard = ratioIn(base, themes[base]);
+  for (const [fg, bg] of more.stronger) {
+    const value = ratio(fg, bg);
+    const before = standard(fg, bg);
+    if (value <= before + 0.01) {
+      console.error(
+        `contrast ${name}: ${fg} on ${bg} is ${value.toFixed(2)}, no stronger than ${before.toFixed(2)} in ${base}`,
+      );
       failures++;
     }
   }
@@ -105,5 +127,5 @@ if (failures) {
   process.exit(1);
 }
 console.log(
-  `tokens ok: ${pairs.length} contrast pairs in ${Object.keys(themes).length} themes, ${names.length} public names`,
+  `tokens ok: ${pairs.length} contrast pairs in ${Object.keys(themes).length} themes, ${more.pairs.length + more.stronger.length} more in the higher-contrast themes, ${names.length} public names`,
 );

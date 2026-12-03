@@ -44,7 +44,7 @@ Components read semantic tokens only, as `--ns-*` custom properties.
 
 **Density:** Comfortable (36 px controls, 48 px rows) or compact (32 px controls, 40 px rows), set on the provider.
 
-**Contrast pair:** A foreground and background token pair with a minimum ratio, checked in all four themes ([tokens/contrast.json](tokens/contrast.json)).
+**Contrast pair:** A foreground and background token pair with a minimum ratio, checked in all four themes ([tokens/contrast.json](tokens/contrast.json)). Its `more` block adds pairs checked only in the two higher-contrast themes: stronger minimums, and pairs that must contrast more than in the standard theme.
 
 **Names lock:** [tokens/names.lock](tokens/names.lock), the list of public token names. Removing or renaming a token fails the check until the lock is updated on purpose.
 

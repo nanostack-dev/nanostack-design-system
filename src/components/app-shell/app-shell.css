@@ -204,7 +204,7 @@
     padding: var(--ns-space-2) var(--ns-space-2) 0;
   }
 
-  @media (max-width: 768px) {
+  @media (width < 768px) {
     .ns-app-shell,
     .ns-app-shell[data-collapsed] {
       grid-template-columns: minmax(0, 1fr);

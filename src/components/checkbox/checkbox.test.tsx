@@ -160,3 +160,31 @@ test('a hidden label still names the checkbox', async () => {
     .toBeInTheDocument();
   await expect.element(screen.getByText('Select run_8f3a1c')).toHaveClass('ns-visually-hidden');
 });
+
+test('a read-only checkbox stays in the Tab order but cannot be changed', async () => {
+  const onCheckedChange = vi.fn();
+  const screen = await render(
+    <>
+      <input aria-label="Role name" defaultValue="Owner" />
+      <Checkbox
+        label="Manage members"
+        description="Owners always manage members."
+        readOnly
+        defaultChecked
+        onCheckedChange={onCheckedChange}
+      />
+    </>,
+  );
+  const box = screen.getByRole('checkbox', { name: 'Manage members' });
+  (screen.getByRole('textbox', { name: 'Role name' }).element() as HTMLElement).focus();
+  await userEvent.tab();
+  await expect.element(box).toHaveFocus();
+  await expect.element(box).toHaveAttribute('aria-readonly', 'true');
+  await expect.element(box).not.toBeDisabled();
+  await userEvent.keyboard(' ');
+  await screen.getByText('Manage members', { exact: true }).click();
+  await expect.element(box).toBeChecked();
+  expect(onCheckedChange).not.toHaveBeenCalled();
+  const label = screen.getByText('Manage members', { exact: true }).element().closest('label')!;
+  expect(getComputedStyle(label).cursor).toBe('default');
+});

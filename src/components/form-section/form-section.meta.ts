@@ -31,7 +31,7 @@ export default defineMeta({
   ],
   accessibility: [
     'Each section is a group named by its h2, so fields are announced with their section, and the h2s let screen reader users jump between sections. It is not a landmark, so a long form does not add a dozen landmarks.',
-    'The two columns are one source order: title, description, then fields. Below 768 px the layout is a single column in the same order.',
+    'The title, description and fields are one column in reading order at every width, so the visual order and the source order always match.',
     'FormActions is a labelled group. Keep it last in the form so Tab reaches Cancel then the primary button after the fields.',
   ],
   content: [

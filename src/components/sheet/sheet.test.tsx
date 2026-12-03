@@ -158,3 +158,26 @@ test('a child with a full height fills the body, so a list inside it scrolls on 
   expect(history.getBoundingClientRect().height).toBeGreaterThan(200);
   expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
 });
+
+test('padding none lets a list and its dividers reach both edges of the sheet', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <Sheet title="Run 2f9a41" padding="none" defaultOpen>
+        <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+          <li data-testid="step" style={{ borderBlockEnd: '1px solid' }}>
+            POST /v1/payment_intents
+          </li>
+          <li>GET /v1/payment_intents/pi_123</li>
+        </ul>
+      </Sheet>
+    </DesignSystemProvider>,
+  );
+  const sheet = screen.getByRole('dialog', { name: 'Run 2f9a41' }).element() as HTMLElement;
+  const step = screen.getByTestId('step').element().getBoundingClientRect();
+  const edges = sheet.getBoundingClientRect();
+  // The sheet's own start border is 1 px wide.
+  expect(step.left - edges.left).toBeLessThanOrEqual(1);
+  expect(edges.right - step.right).toBeLessThanOrEqual(0.5);
+  const header = sheet.querySelector('.ns-sheet-header')!.getBoundingClientRect();
+  expect(step.top - header.bottom).toBeLessThanOrEqual(0.5);
+});

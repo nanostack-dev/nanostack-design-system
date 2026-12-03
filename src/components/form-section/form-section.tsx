@@ -6,7 +6,7 @@ import { Heading } from '../heading/heading';
 export interface FormSectionProps extends NoStyleProps {
   /** Names the group of fields: "Schedule", "Notifications". Rendered as an h2 and the section's accessible name. */
   title: ReactNode;
-  /** One or two sentences that explain what the fields decide, shown beside the title. */
+  /** One or two sentences that explain what the fields decide, shown under the title. */
   description?: ReactNode;
   /** The fields, usually `Field` elements. They stay within the form width of 640 px. */
   children: ReactNode;
@@ -17,7 +17,7 @@ export interface FormSectionProps extends NoStyleProps {
   footer?: ReactNode;
 }
 
-/** A titled group of fields: title and explanation on the start side, fields on the other. */
+/** A titled group of fields: the title and explanation above, the fields under them. */
 export function FormSection({ title, description, children, footer }: FormSectionProps) {
   const titleId = useId();
   return (

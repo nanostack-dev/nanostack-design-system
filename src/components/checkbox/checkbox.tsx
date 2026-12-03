@@ -45,6 +45,13 @@ export interface CheckboxProps extends NoStyleProps, ControlProps<HTMLSpanElemen
    */
   disabled?: boolean;
   /**
+   * Shows the state but blocks changes, while the checkbox stays in the Tab order and is read as
+   * read-only: a permission a role always has. Say why nearby, in `description`. Use `disabled`
+   * when people do not need to reach it.
+   * @default false
+   */
+  readOnly?: boolean;
+  /**
    * Requires the box to be checked before the form can be submitted.
    * @default false
    */
@@ -63,6 +70,7 @@ export function Checkbox({
   labelHidden = false,
   value,
   disabled,
+  readOnly,
   required,
   'aria-describedby': ariaDescribedBy,
   ...control
@@ -86,6 +94,7 @@ export function Checkbox({
       parent={parent}
       value={value}
       disabled={disabled}
+      readOnly={readOnly}
       required={required}
     >
       <BaseCheckbox.Indicator className="ns-checkbox-indicator">
@@ -97,14 +106,22 @@ export function Checkbox({
   return (
     <div className="ns-checkbox" data-disabled={disabled || undefined}>
       {hasLabel ? (
-        <label className="ns-checkbox-label" data-disabled={disabled || undefined}>
+        <label
+          className="ns-checkbox-label"
+          data-disabled={disabled || undefined}
+          data-readonly={readOnly || undefined}
+        >
           {box}
           <span className={labelHidden ? 'ns-visually-hidden' : 'ns-checkbox-text'} id={textId}>
             {label}
           </span>
         </label>
       ) : (
-        <span className="ns-checkbox-label" data-disabled={disabled || undefined}>
+        <span
+          className="ns-checkbox-label"
+          data-disabled={disabled || undefined}
+          data-readonly={readOnly || undefined}
+        >
           {box}
         </span>
       )}

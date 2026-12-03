@@ -42,9 +42,9 @@ test('the footer saves the section on its own', async () => {
   expect(saved).toBe(1);
 });
 
-test('the two columns collapse to one in a narrow container', async () => {
+test('the title and description sit above the fields at every width', async () => {
   const screen = await render(
-    <div style={{ width: 500 }}>
+    <div style={{ width: 1200 }}>
       <FormSection title="General" description="The name and the environment.">
         <Field label="Name">
           <Input />
@@ -52,8 +52,10 @@ test('the two columns collapse to one in a narrow container', async () => {
       </FormSection>
     </div>,
   );
-  const layout = screen.container.querySelector('.ns-form-section-layout')!;
-  expect(getComputedStyle(layout).gridTemplateColumns.split(' ')).toHaveLength(1);
+  const title = screen.getByRole('heading', { name: 'General' }).element().getBoundingClientRect();
+  const label = screen.getByText('Name', { exact: true }).element().getBoundingClientRect();
+  expect(label.top).toBeGreaterThan(title.bottom);
+  expect(Math.abs(label.left - title.left)).toBeLessThanOrEqual(1);
 });
 
 test('FormActions is a labelled group; Cancel comes before the primary button in Tab order', async () => {

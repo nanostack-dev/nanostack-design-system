@@ -81,5 +81,6 @@ Six colours for charts, avatars and tags. They are distinguishable from each oth
 - Links, accent, status text on their soft backgrounds and on surfaces: 4.5:1.
 - Control borders, focus ring, solid fills against surfaces: 3:1.
 - Disabled text is exempt, and is also marked by a fill change, not opacity.
+- Higher contrast moves every text role up a step: `default` becomes black (light) or white (dark), `muted` takes the old `default` value at 10.7:1 or more on every background, and `subtle` takes the old `muted`. The accent fill, every tone's soft border and the sunken well (`bg.sunken`, the SegmentedControl track) step further from the surface. CI fails when one of them is not stronger than in the standard theme.
 
 Products that mix tokens in new pairs must check those pairs themselves.
