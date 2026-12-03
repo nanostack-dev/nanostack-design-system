@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `ScrollArea`'s focus ring is drawn on a layer above its content, so a sticky heading or a full-bleed row at the viewport's edge no longer hides a side of it.
 - A `Dialog`, `Sheet`, `ConfirmDialog` or `Popover` opened inside another overlay portals into that overlay instead of beside it. A child and parent modal opened in the same commit no longer hide each other from assistive technology (both portals were `aria-hidden` until the child closed).
 - `Sheet` documents how a child fills its body: `height: 100%`, with a `ScrollArea height="fill"` inside. The body is not a flex container, so `flex: 1` does not fill it.
 - `Card` and `ScrollArea` `height="fill"` no longer collapse to zero in a parent that sizes to its content, such as a panel with only a max height. There they are as tall as their content, and scroll once the parent reaches its max height; in a parent with a height they fill it and scroll as before.

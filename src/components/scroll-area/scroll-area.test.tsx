@@ -222,3 +222,26 @@ test('height fill leaves its siblings their height in a fixed-height column', as
   expect(toolbar.getBoundingClientRect().height).toBe(40);
   expect(scroller(screen).clientHeight).toBe(200);
 });
+
+test('the focus ring is drawn above content that covers the viewport edge', async () => {
+  const screen = await render(
+    <DesignSystemProvider>
+      <ScrollArea label="Run log" maxHeight="sm">
+        <h3 style={{ position: 'sticky', top: 0, zIndex: 10, margin: 0, background: 'white' }}>
+          Steps
+        </h3>
+        {steps.map((step) => (
+          <p key={step}>{step}</p>
+        ))}
+      </ScrollArea>
+    </DesignSystemProvider>,
+  );
+  const region = screen.getByRole('region', { name: 'Run log' });
+  const area = region.element().parentElement as HTMLElement;
+  expect(getComputedStyle(area, '::after').outlineStyle).toBe('none');
+  await userEvent.tab();
+  await expect.element(region).toHaveFocus();
+  const ring = getComputedStyle(area, '::after');
+  expect(ring.outlineStyle).toBe('solid');
+  expect(Number(ring.zIndex)).toBeGreaterThan(10);
+});

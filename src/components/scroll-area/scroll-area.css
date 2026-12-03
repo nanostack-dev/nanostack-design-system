@@ -44,6 +44,20 @@
       outline-offset: calc(-1 * var(--ns-focus-width));
     }
   }
+  /*
+   * The viewport's ring is inset, so content at its edge (a sticky heading with a background, a
+   * full-bleed row) paints over it. The ring is drawn again on a layer above the content.
+   */
+  .ns-scroll-area:has(> .ns-scroll-area-viewport:focus-visible)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: var(--ns-z-sticky);
+    border-radius: inherit;
+    outline: var(--ns-focus-width) solid var(--ns-color-border-focus);
+    outline-offset: calc(-1 * var(--ns-focus-width));
+    pointer-events: none;
+  }
   .ns-scroll-area-content {
     min-inline-size: 0;
   }
