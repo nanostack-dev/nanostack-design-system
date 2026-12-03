@@ -50,8 +50,28 @@ import { IconBase, type IconProps, type IconWeight } from '@phosphor-icons/react
 import { forwardRef, type ReactElement } from 'react';
 
 const weights = new Map<IconWeight, ReactElement>([
-  ['regular', <path d="…" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={16} />],
-  ['bold', <path d="…" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={24} />],
+  [
+    'regular',
+    <path
+      d="…"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={16}
+    />,
+  ],
+  [
+    'bold',
+    <path
+      d="…"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={24}
+    />,
+  ],
   ['fill', <path d="…" fill="currentColor" />],
 ]);
 
