@@ -8,6 +8,7 @@ import {
   DesignSystemProvider,
   IconButton,
   ScrollArea,
+  Stack,
 } from '@nanostackorg/design-system';
 
 test('renders title as a heading, description, content and footer', async () => {
@@ -87,6 +88,34 @@ test('footer content is reachable with the keyboard', async () => {
   await expect.element(screen.getByRole('button', { name: 'Edit variables' })).toHaveFocus();
   await userEvent.keyboard(' ');
   expect(onClick).toHaveBeenCalledTimes(1);
+});
+
+test('a card with only a header keeps its padding under the header', async () => {
+  const screen = await render(
+    <Stack gap={4}>
+      <Card href="/settings/members" title="Members" description="Invite people" />
+      <Card title="Signing secret" description="Rotated 3 days ago" footer="Updated today" />
+      <Card title="Webhooks" description="2 endpoints" padding="none" />
+      <Card title="Variables" description="4 values" padding="none" footer="Updated today" />
+    </Stack>,
+  );
+  const below = (text: string, edge: (card: HTMLElement) => number) => {
+    const description = screen.getByText(text).element();
+    const card = description.closest('.ns-card') as HTMLElement;
+    return edge(card) - description.getBoundingClientRect().bottom;
+  };
+  expect(below('Invite people', (card) => card.getBoundingClientRect().bottom)).toBeGreaterThan(16);
+  expect(
+    below(
+      'Rotated 3 days ago',
+      (card) => card.querySelector('.ns-card-footer')!.getBoundingClientRect().top,
+    ),
+  ).toBeGreaterThan(16);
+  // Nothing under a padding="none" header: no hairline above the card's own border or the footer's.
+  for (const text of ['2 endpoints', '4 values']) {
+    const header = screen.getByText(text).element().closest('.ns-card-header') as HTMLElement;
+    expect(getComputedStyle(header).borderBlockEndWidth).toBe('0px');
+  }
 });
 
 test('height fill gives the rest of a fixed-height parent to a filling scroll area', async () => {

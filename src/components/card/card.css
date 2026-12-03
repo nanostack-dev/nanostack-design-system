@@ -60,9 +60,18 @@
     gap: var(--ns-space-3);
     padding: var(--_edge) var(--_edge) 0;
   }
+  /* With no body under it, the header keeps the card's padding at its bottom too. */
+  .ns-card-header:not(:has(+ .ns-card-body)) {
+    padding-block-end: var(--_edge);
+  }
   .ns-card[data-padding='none'] .ns-card-header {
     padding-block-end: var(--_edge);
     border-block-end: 1px solid var(--ns-color-border-subtle);
+  }
+  /* The hairline separates the header from a full-bleed body only; the card's border or the
+     footer's own hairline follows otherwise. */
+  .ns-card[data-padding='none'] .ns-card-header:not(:has(+ .ns-card-body)) {
+    border-block-end: 0;
   }
   .ns-card-heading {
     display: flex;
