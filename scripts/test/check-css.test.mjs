@@ -100,3 +100,9 @@ test('keeps the older rules: classes, !important, transition all', () => {
   fails('.ns-a { transition: all 1s; }', /transition: all/);
   fails('.ns-a { transition: color 200ms; }', /raw duration/);
 });
+
+test('a size container must set its inline size in the same rule', () => {
+  fails(`.ns-a { container-type: inline-size; padding: 0; }`, /size container collapses/);
+  assert.deepEqual(check(wrap(`.ns-a { container-type: inline-size; inline-size: 100%; }`)), []);
+  assert.deepEqual(check(wrap(`.ns-a { container-type: normal; }`)), []);
+});

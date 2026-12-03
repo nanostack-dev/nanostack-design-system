@@ -89,11 +89,11 @@ const columns: DataTableColumn<Monitor>[] = [
 ];
 
 export default function HomeShowcase() {
-  const { theme, contrast } = useSiteSettings();
+  const { theme, contrast, density } = useSiteSettings();
   const [query, setQuery] = useState('');
   const rows = monitors.filter((row) => row.name.toLowerCase().includes(query.toLowerCase()));
   return (
-    <DesignSystemProvider theme={theme} contrast={contrast}>
+    <DesignSystemProvider theme={theme} contrast={contrast} density={density}>
       <div className="home-window">
         <Stack gap={6}>
           <PageHeader

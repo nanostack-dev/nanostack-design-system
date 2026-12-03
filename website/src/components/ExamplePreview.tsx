@@ -28,13 +28,9 @@ function readSettings(): SiteSettings {
 
 /** Follows the theme and contrast the reader picked in the site header. */
 export function useSiteSettings(): SiteSettings {
-  // The first render matches the server's light HTML, so hydration patches nothing; the
-  // effect then applies the theme the reader picked.
-  const [settings, setSettings] = useState<SiteSettings>({
-    theme: 'light',
-    contrast: 'standard',
-    density: 'comfortable',
-  });
+  // The first client render reads the page's settings, which the layout's inline script has
+  // already written onto the server HTML's example root, so hydration finds matching attributes.
+  const [settings, setSettings] = useState<SiteSettings>(readSettings);
   useEffect(() => {
     const update = () => setSettings(readSettings());
     update();

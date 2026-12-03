@@ -435,12 +435,6 @@
   font-size: var(--ns-font-size-xs);
   cursor: pointer;
 }
-.shiki span {
-  color: var(--shiki-light);
-}
-[data-resolved-theme='dark'] .shiki span {
-  color: var(--shiki-dark);
-}
 .content pre.astro-code {
   padding: var(--ns-space-4);
   border: 1px solid var(--ns-color-border-default);
@@ -449,11 +443,23 @@
   font-size: var(--ns-font-size-sm);
   overflow-x: auto;
 }
-.content pre.astro-code span {
-  color: var(--shiki-light);
-}
-[data-resolved-theme='dark'] .content pre.astro-code span {
-  color: var(--shiki-dark);
+
+/* Syntax colours: the `field` code theme (src/lib/code-theme.mjs) emits these variables. Each
+   is a Field text token, so code keeps its contrast in every theme and contrast setting. They are
+   set on the block itself so the tokens resolve in the block's own theme. */
+pre.astro-code,
+pre.shiki {
+  --code-foreground: var(--ns-color-fg-default);
+  --code-background: var(--ns-color-bg-subtle);
+  --code-token-keyword: var(--ns-color-accent-text);
+  --code-token-string: var(--ns-color-success-text);
+  --code-token-string-expression: var(--ns-color-success-text);
+  --code-token-constant: var(--ns-color-info-text);
+  --code-token-function: var(--ns-color-info-text);
+  --code-token-parameter: var(--ns-color-fg-default);
+  --code-token-punctuation: var(--ns-color-fg-muted);
+  --code-token-comment: var(--ns-color-fg-muted);
+  --code-token-link: var(--ns-color-fg-link);
 }
 
 /* Do / don't */

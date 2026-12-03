@@ -226,5 +226,26 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
         }
       });
     </script>
+    <script is:inline>
+      // Live examples hydrate lazily, and until then they hold the server's light HTML. This keeps
+      // every example root on the page's theme, contrast and density from first paint, before and
+      // after hydration; ExamplePreview reads the same attributes on its first client render, so
+      // hydration finds them already matching.
+      (() => {
+        const root = document.documentElement;
+        const sync = () => {
+          document.querySelectorAll('astro-island > .ns-root').forEach((example) => {
+            example.dataset.nsTheme = root.dataset.resolvedTheme === 'dark' ? 'dark' : 'light';
+            example.dataset.nsContrast = root.dataset.nsContrast === 'more' ? 'more' : 'standard';
+            example.dataset.nsDensity = root.dataset.siteDensity === 'compact' ? 'compact' : 'comfortable';
+          });
+        };
+        sync();
+        new MutationObserver(sync).observe(root, {
+          attributes: true,
+          attributeFilter: ['data-resolved-theme', 'data-ns-contrast', 'data-site-density'],
+        });
+      })();
+    </script>
   </body>
 </html>

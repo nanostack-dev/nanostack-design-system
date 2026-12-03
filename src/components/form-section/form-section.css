@@ -1,6 +1,9 @@
 @layer ns.components {
   .ns-form-section {
     container-type: inline-size;
+    /* A size container has no intrinsic width, so it fills its parent instead of collapsing to
+       zero in a shrink-to-fit context such as a centred flex row. */
+    inline-size: 100%;
     padding-block: var(--ns-space-6);
     min-inline-size: 0;
 

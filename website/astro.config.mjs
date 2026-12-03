@@ -4,6 +4,8 @@ import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';
 
+import { codeTheme } from './src/lib/code-theme.mjs';
+
 const repo = fileURLToPath(new URL('..', import.meta.url));
 
 // GitHub Pages serves the site under the repository name.
@@ -16,7 +18,7 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [react(), mdx()],
   markdown: {
-    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' } },
+    shikiConfig: { theme: codeTheme },
   },
   vite: {
     resolve: {

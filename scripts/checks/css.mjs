@@ -204,5 +204,23 @@ export function checkStylesheet(source, rel, { breakpoints, layer = 'ns.componen
       }
     }
   }
+  // A size container has no intrinsic inline size, so in a shrink-to-fit context (a centred flex
+  // row, an inline-block, a grid track sized to content) it collapses to zero and its text spills
+  // out a letter per line. The rule that makes it a container must also give it a width.
+  const declsOf = (key) =>
+    items.filter((i) => i.kind === 'statement' && i.ancestors.join('\u0000') === key);
+  for (const item of items) {
+    if (item.kind !== 'statement' || !/^container-type\s*:\s*(inline-size|size)\b/.test(item.text))
+      continue;
+    const sized = declsOf(item.ancestors.join('\u0000')).some((d) =>
+      /^(inline-size|width)\s*:/.test(d.text),
+    );
+    if (!sized)
+      report(
+        item.line,
+        'a size container collapses to zero width where its parent shrinks to fit; set inline-size in the same rule',
+        item.text,
+      );
+  }
   return problems;
 }

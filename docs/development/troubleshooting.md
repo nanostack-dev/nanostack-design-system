@@ -43,3 +43,19 @@ Seen on 2026-12-02: in a linked worktree with `extensions.worktreeConfig`, Dagge
 ## The website works locally but its links 404 on GitHub Pages
 
 Pages serves the site under `/nanostack-design-system`. A hand-written root-absolute `href` in a page or component skips that base. Use `url()` from `website/src/lib/url.ts` in `.astro` and `.tsx` files; Markdown links in content pages go through `BaseLink` automatically. Check the built site with `grep -rho 'href="/[^"]*"' website/dist | grep -v '^href="/nanostack-design-system'`.
+
+## A component collapses to one letter per line
+
+**Symptom:** inside a centred flex row, an inline-block or a content-sized grid track, a component's text wraps after every character. The FormSection example on the website did this in 1.0.0-beta.0.
+
+**Cause:** the component is a size container (`container-type: inline-size`). Size containment removes its intrinsic width, so a parent that sizes children to their content gives it zero.
+
+**Fix:** set `inline-size: 100%` in the rule that declares `container-type`. `pnpm check:css` now fails when that rule has no `inline-size` or `width`.
+
+## Website code blocks or examples are unreadable in dark mode
+
+**Code blocks:** the syntax colours come from the `field` code theme (`website/src/lib/code-theme.mjs`), which emits `--code-*` variables that `site.css` maps to Field text tokens. Do not switch back to a light/dark pair of editor themes: Shiki writes the light colours inline, the dark rule cannot override them, and their colours were chosen for their own background, not Field's.
+
+**Live examples:** they hydrate lazily (`client:visible`) and their server HTML is light. The inline script at the end of `Docs.astro` writes the page's theme, contrast and density onto every example root before hydration and whenever the reader changes them. A new island that renders `DesignSystemProvider` must read `useSiteSettings()` for all three, or its first render will not match.
+
+**Check:** build the site, serve it, and run axe `color-contrast` on every page in the four themes. Also measure the nodes axe reports as incomplete (text over the dotted example background), because axe skips them.
