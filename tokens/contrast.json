@@ -83,6 +83,7 @@
       ["color.warning.border", "color.warning.soft"],
       ["color.info.border", "color.info.soft"],
       ["color.bg.sunken", "color.bg.surface"],
+      ["color.bg.sunken", "color.bg.canvas"],
       ["color.accent.text", "color.bg.surface"],
       ["color.border.control", "color.bg.surface"],
       ["color.border.focus", "color.bg.surface"]

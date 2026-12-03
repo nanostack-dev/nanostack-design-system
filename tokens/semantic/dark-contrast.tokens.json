@@ -4,7 +4,7 @@
     "$type": "color",
     "bg": {
       "sunken": {
-        "$value": "{color.stone-dark.1}"
+        "$value": "{color.black}"
       }
     },
     "fg": {
