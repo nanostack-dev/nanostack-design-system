@@ -118,6 +118,41 @@ test('a card with only a header keeps its padding under the header', async () =>
   }
 });
 
+test('the actions wrap under the title in a narrow card and share its row in a wide one', async () => {
+  const actions = (
+    <>
+      <Button size="sm">Configure</Button>
+      <Button size="sm">Disconnect</Button>
+    </>
+  );
+  const screen = await render(
+    <Stack gap={4}>
+      <div style={{ width: 260 }}>
+        <Card title="Linear" description="Syncs issues" actions={actions} data-testid="narrow" />
+      </div>
+      <div style={{ width: 640 }}>
+        <Card title="Linear" description="Syncs issues" actions={actions} data-testid="wide" />
+      </div>
+    </Stack>,
+  );
+  for (const [id, wraps] of [
+    ['narrow', true],
+    ['wide', false],
+  ] as const) {
+    const card = screen.getByTestId(id).element() as HTMLElement;
+    const heading = card.querySelector('.ns-card-heading')!.getBoundingClientRect();
+    const buttons = card.querySelector('.ns-card-actions')!.getBoundingClientRect();
+    const title = card.querySelector('h3')!;
+    // The title is never squeezed onto several lines by the actions.
+    expect(title.getBoundingClientRect().height).toBeLessThan(30);
+    if (wraps) {
+      expect(buttons.top).toBeGreaterThanOrEqual(heading.bottom);
+    } else {
+      expect(buttons.top).toBeLessThan(heading.bottom);
+    }
+  }
+});
+
 test('height fill gives the rest of a fixed-height parent to a filling scroll area', async () => {
   const rows = Array.from({ length: 40 }, (_, index) => `Run ${index + 1}`);
   const screen = await render(
