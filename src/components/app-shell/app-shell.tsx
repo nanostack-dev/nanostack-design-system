@@ -3,7 +3,7 @@ import { List, SidebarSimple, X } from '@phosphor-icons/react';
 import { createContext, useContext, useState, type ReactNode } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
-import { useDesignSystem, usePortalContainer } from '../../provider/provider';
+import { useDesignSystem, PortalNesting, usePortalContainer } from '../../provider/provider';
 import { IconButton } from '../button/button';
 import { Tooltip } from '../tooltip/tooltip';
 
@@ -64,25 +64,27 @@ export function AppShell({
             render={<IconButton icon={<List />} label="Open navigation" variant="ghost" />}
           />
           <BaseDialog.Portal container={container}>
-            <BaseDialog.Backdrop className="ns-backdrop" />
-            <BaseDialog.Popup className="ns-app-shell-drawer" aria-label="Navigation">
-              <div className="ns-app-shell-drawer-close">
-                <BaseDialog.Close
-                  render={
-                    <IconButton icon={<X />} label="Close navigation" variant="ghost" size="sm" />
-                  }
-                />
-              </div>
-              <ShellContext.Provider
-                value={{
-                  collapsed: false,
-                  inDrawer: true,
-                  closeDrawer: () => setDrawerOpen(false),
-                }}
-              >
-                {sidebar}
-              </ShellContext.Provider>
-            </BaseDialog.Popup>
+            <PortalNesting>
+              <BaseDialog.Backdrop className="ns-backdrop" />
+              <BaseDialog.Popup className="ns-app-shell-drawer" aria-label="Navigation">
+                <div className="ns-app-shell-drawer-close">
+                  <BaseDialog.Close
+                    render={
+                      <IconButton icon={<X />} label="Close navigation" variant="ghost" size="sm" />
+                    }
+                  />
+                </div>
+                <ShellContext.Provider
+                  value={{
+                    collapsed: false,
+                    inDrawer: true,
+                    closeDrawer: () => setDrawerOpen(false),
+                  }}
+                >
+                  {sidebar}
+                </ShellContext.Provider>
+              </BaseDialog.Popup>
+            </PortalNesting>
           </BaseDialog.Portal>
         </BaseDialog.Root>
         {brand ? <div className="ns-app-shell-brand">{brand}</div> : null}

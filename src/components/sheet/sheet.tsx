@@ -3,7 +3,7 @@ import { X } from '@phosphor-icons/react';
 import type { ReactElement, ReactNode, RefObject } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
-import { usePortalContainer } from '../../provider/provider';
+import { PortalNesting, usePortalContainer } from '../../provider/provider';
 import { IconButton } from '../button/button';
 
 export interface SheetProps extends NoStyleProps {
@@ -70,29 +70,31 @@ export function Sheet({
     >
       {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
       <BaseDialog.Portal container={container}>
-        {modal ? <BaseDialog.Backdrop className="ns-backdrop" /> : null}
-        <BaseDialog.Popup
-          className="ns-sheet"
-          data-size={size}
-          data-modal={modal || undefined}
-          initialFocus={initialFocus}
-        >
-          <div className="ns-dialog-header ns-sheet-header">
-            <div className="ns-dialog-heading">
-              <BaseDialog.Title className="ns-dialog-title">{title}</BaseDialog.Title>
-              {description ? (
-                <BaseDialog.Description className="ns-dialog-description">
-                  {description}
-                </BaseDialog.Description>
-              ) : null}
+        <PortalNesting>
+          {modal ? <BaseDialog.Backdrop className="ns-backdrop" /> : null}
+          <BaseDialog.Popup
+            className="ns-sheet"
+            data-size={size}
+            data-modal={modal || undefined}
+            initialFocus={initialFocus}
+          >
+            <div className="ns-dialog-header ns-sheet-header">
+              <div className="ns-dialog-heading">
+                <BaseDialog.Title className="ns-dialog-title">{title}</BaseDialog.Title>
+                {description ? (
+                  <BaseDialog.Description className="ns-dialog-description">
+                    {description}
+                  </BaseDialog.Description>
+                ) : null}
+              </div>
+              <BaseDialog.Close
+                render={<IconButton icon={<X />} label="Close" size="sm" variant="ghost" />}
+              />
             </div>
-            <BaseDialog.Close
-              render={<IconButton icon={<X />} label="Close" size="sm" variant="ghost" />}
-            />
-          </div>
-          {children ? <div className="ns-dialog-body ns-sheet-body">{children}</div> : null}
-          {footer ? <div className="ns-dialog-footer">{footer}</div> : null}
-        </BaseDialog.Popup>
+            {children ? <div className="ns-dialog-body ns-sheet-body">{children}</div> : null}
+            {footer ? <div className="ns-dialog-footer">{footer}</div> : null}
+          </BaseDialog.Popup>
+        </PortalNesting>
       </BaseDialog.Portal>
     </BaseDialog.Root>
   );

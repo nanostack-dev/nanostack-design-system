@@ -2,7 +2,7 @@ import { Popover as BasePopover } from '@base-ui/react/popover';
 import type { ReactElement, ReactNode } from 'react';
 
 import type { NoStyleProps } from '../../lib/types';
-import { usePortalContainer } from '../../provider/provider';
+import { PortalNesting, usePortalContainer } from '../../provider/provider';
 
 /**
  * Side of the trigger. `inline-start` and `inline-end` follow the reading direction, so they flip
@@ -58,18 +58,20 @@ export function Popover({
     >
       <BasePopover.Trigger render={trigger} />
       <BasePopover.Portal container={container}>
-        <BasePopover.Positioner
-          className="ns-popup-positioner"
-          side={side}
-          align={align}
-          sideOffset={6}
-          collisionPadding={8}
-        >
-          <BasePopover.Popup className="ns-popup ns-popover" data-size={size}>
-            <BasePopover.Title className="ns-popover-title">{title}</BasePopover.Title>
-            {children}
-          </BasePopover.Popup>
-        </BasePopover.Positioner>
+        <PortalNesting>
+          <BasePopover.Positioner
+            className="ns-popup-positioner"
+            side={side}
+            align={align}
+            sideOffset={6}
+            collisionPadding={8}
+          >
+            <BasePopover.Popup className="ns-popup ns-popover" data-size={size}>
+              <BasePopover.Title className="ns-popover-title">{title}</BasePopover.Title>
+              {children}
+            </BasePopover.Popup>
+          </BasePopover.Positioner>
+        </PortalNesting>
       </BasePopover.Portal>
     </BasePopover.Root>
   );

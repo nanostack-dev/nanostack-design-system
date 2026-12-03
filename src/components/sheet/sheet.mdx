@@ -12,9 +12,13 @@ By default the sheet is modal. Pass `modal={false}` when people compare rows: th
 
 <Example name="non-modal" />
 
+A sheet, dialog or popover rendered inside another overlay portals into that overlay, so the one on top is what assistive technology reads and the one under it comes back when the top one closes, even when both open at once. A run history that opens on its newest run opens the run's sheet in the same step as its own.
+
 ## Composition
 
 A sheet inspects or quickly edits one row. Creating an object belongs on its own page, and editing an existing object belongs in its Settings tab. Use a `Dialog` for up to three fields.
+
+The body is as tall as the sheet less its header and footer, and scrolls when its content is taller. A child that fills it, such as a list that scrolls on its own under a summary, takes the full height (`height: 100%`) and puts a `ScrollArea height="fill"` inside; `flex: 1` does nothing there, because the body is not a flex container. A dialog's body grows with its content, so a long list in a dialog uses `ScrollArea maxHeight`.
 
 ## Best practices
 

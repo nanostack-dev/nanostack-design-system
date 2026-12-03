@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A `Dialog`, `Sheet`, `ConfirmDialog` or `Popover` opened inside another overlay portals into that overlay instead of beside it. A child and parent modal opened in the same commit no longer hide each other from assistive technology (both portals were `aria-hidden` until the child closed).
+- `Sheet` documents how a child fills its body: `height: 100%`, with a `ScrollArea height="fill"` inside. The body is not a flex container, so `flex: 1` does not fill it.
 - `Card` and `ScrollArea` `height="fill"` no longer collapse to zero in a parent that sizes to its content, such as a panel with only a max height. There they are as tall as their content, and scroll once the parent reaches its max height; in a parent with a height they fill it and scroll as before.
 - `Table`'s scroll frame contains absolutely positioned content in cells, such as visually hidden labels, so a wide table no longer widens the page on a phone.
 - `Card` gains `height="fill"`: it fills its parent and gives the rest to its content, so a `ScrollArea height="fill"` scrolls inside it.
