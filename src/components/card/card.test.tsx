@@ -133,11 +133,21 @@ test('the actions wrap under the title in a narrow card and share its row in a w
       <div style={{ width: 640 }}>
         <Card title="Linear" description="Syncs issues" actions={actions} data-testid="wide" />
       </div>
+      <div style={{ width: 240 }}>
+        <Card
+          title="Checkout"
+          description="Passed"
+          actions={<IconButton icon={<span />} label="More actions" />}
+          data-testid="tile"
+        />
+      </div>
     </Stack>,
   );
   for (const [id, wraps] of [
     ['narrow', true],
     ['wide', false],
+    // A short title and one icon button share the row even in a narrow tile.
+    ['tile', false],
   ] as const) {
     const card = screen.getByTestId(id).element() as HTMLElement;
     const heading = card.querySelector('.ns-card-heading')!.getBoundingClientRect();
