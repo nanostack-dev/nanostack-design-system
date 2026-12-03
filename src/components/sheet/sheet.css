@@ -1,0 +1,46 @@
+@layer ns.components {
+  .ns-sheet {
+    --_width: var(--ns-size-dialog-md);
+    --_from: 100%;
+
+    position: fixed;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: var(--ns-z-modal);
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100vw, var(--_width));
+    max-inline-size: 100vw;
+    block-size: 100dvh;
+    border-inline-start: 1px solid var(--ns-color-border-card);
+    background: var(--ns-color-bg-raised);
+    color: var(--ns-color-fg-default);
+    box-shadow: var(--ns-shadow-lg);
+    outline: none;
+    transition:
+      transform var(--ns-duration-slower) var(--ns-easing-drawer),
+      opacity var(--ns-duration-slower) var(--ns-easing-drawer);
+
+    &:dir(rtl) {
+      --_from: -100%;
+    }
+    &[data-size='sm'] {
+      --_width: var(--ns-size-dialog-sm);
+    }
+    &[data-size='lg'] {
+      --_width: var(--ns-size-dialog-lg);
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translateX(var(--_from));
+    }
+  }
+  .ns-sheet-header {
+    padding-block-end: var(--ns-space-4);
+    border-block-end: 1px solid var(--ns-color-border-subtle);
+  }
+  .ns-sheet-body {
+    padding-block: var(--ns-space-5);
+  }
+}

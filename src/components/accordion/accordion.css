@@ -1,0 +1,93 @@
+@layer ns.components {
+  .ns-accordion {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    border-block-start: 1px solid var(--ns-color-border-subtle);
+  }
+  .ns-accordion-item {
+    border-block-end: 1px solid var(--ns-color-border-subtle);
+  }
+  .ns-accordion-header {
+    margin: 0;
+    font: inherit;
+  }
+  .ns-accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ns-space-4);
+    inline-size: 100%;
+    min-block-size: var(--ns-size-row);
+    padding: var(--ns-space-2) 0;
+    border: 0;
+    border-radius: var(--ns-radius-sm);
+    background: none;
+    color: var(--ns-color-fg-default);
+    font: inherit;
+    font-size: var(--ns-font-size-md);
+    text-align: start;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) .ns-accordion-chevron {
+        color: var(--ns-color-fg-default);
+      }
+    }
+    &[data-disabled] {
+      color: var(--ns-color-fg-disabled);
+      cursor: not-allowed;
+    }
+    &[data-disabled] .ns-accordion-description,
+    &[data-disabled] .ns-accordion-chevron {
+      color: var(--ns-color-fg-disabled);
+    }
+  }
+  .ns-accordion-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-0-5);
+    min-inline-size: 0;
+  }
+  .ns-accordion-title {
+    font-weight: var(--ns-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  .ns-accordion-description {
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+  .ns-accordion-chevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-size-icon-md);
+    transition:
+      transform var(--ns-duration-base) var(--ns-easing-out),
+      color var(--ns-duration-fast) var(--ns-easing-out);
+  }
+  .ns-accordion-trigger[data-panel-open] .ns-accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Base UI measures the panel and exposes its height; the height animates from and to zero. */
+  .ns-accordion-panel {
+    overflow: hidden;
+    block-size: var(--accordion-panel-height);
+    transition: block-size var(--ns-duration-base) var(--ns-easing-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      block-size: 0;
+    }
+  }
+  .ns-accordion-content {
+    padding-block: var(--ns-space-1) var(--ns-space-4);
+    color: var(--ns-color-fg-default);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,315 +1,201 @@
-import { Button as ButtonPrimitive } from '@base-ui/react/button';
-import { SpinnerIcon, type Icon } from '@phosphor-icons/react';
-import { cva } from 'class-variance-authority';
-import { createElement, type AnchorHTMLAttributes, type ReactNode, type Ref } from 'react';
+import { Button as BaseButton } from '@base-ui/react/button';
+import type { ReactNode } from 'react';
 
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/tooltip';
-import { useMotionAttributes } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
-import { useLinkComponent, type LinkComponentProps } from '@/provider/design-system-provider';
+import { cx } from '../../lib/cx';
+import type { ClosedProps, Size, Variant, Width } from '../../lib/types';
+import { useDesignSystem } from '../../provider/provider';
+import { Spinner } from '../spinner/spinner';
 
-export type ButtonVariant = 'solid' | 'soft' | 'outline' | 'ghost';
-export type ButtonTone = 'neutral' | 'brand' | 'critical';
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
-export type ButtonWidth = 'auto' | 'fill';
-export type ButtonIconPosition = 'start' | 'end';
+export type ButtonVariant = Variant;
+export type ButtonTone = 'neutral' | 'accent' | 'critical';
 
-const buttonClasses = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-4xl border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,opacity] outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: { solid: '', soft: '', outline: 'bg-background dark:bg-transparent', ghost: '' },
-      tone: { neutral: '', brand: '', critical: '' },
-      size: {
-        xs: "h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg:not([class*='size-'])]:size-3",
-        sm: 'h-8 gap-1 px-3 text-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        md: 'h-9 gap-1.5 px-3 text-sm has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5',
-        lg: 'h-10 gap-1.5 px-4 text-sm has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3',
-      },
-      width: { auto: '', fill: 'w-full' },
-      iconOnly: { true: 'px-0', false: '' },
-      bleed: { true: '', false: '' },
-      quietIcon: { true: '', false: '' },
-      pressed: { true: '', false: '' },
-    },
-    compoundVariants: [
-      {
-        variant: 'solid',
-        tone: 'neutral',
-        class: 'bg-foreground text-background hover:bg-foreground/85',
-      },
-      {
-        variant: 'solid',
-        tone: 'brand',
-        class: 'bg-primary text-primary-foreground hover:bg-primary/85',
-      },
-      {
-        variant: 'solid',
-        tone: 'critical',
-        class: 'bg-destructive text-destructive-foreground hover:bg-destructive/85',
-      },
-      {
-        variant: 'soft',
-        tone: 'neutral',
-        class:
-          'bg-secondary text-secondary-foreground hover:bg-secondary/70 aria-expanded:bg-secondary/70',
-      },
-      {
-        variant: 'soft',
-        tone: 'brand',
-        class:
-          'bg-primary/10 text-primary hover:bg-primary/15 aria-expanded:bg-primary/15 dark:bg-primary/15 dark:hover:bg-primary/20',
-      },
-      {
-        variant: 'soft',
-        tone: 'critical',
-        class:
-          'bg-destructive/10 text-destructive-on-tint hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30',
-      },
-      {
-        variant: 'outline',
-        tone: 'neutral',
-        class:
-          'border-border hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-input/30',
-      },
-      {
-        variant: 'outline',
-        tone: 'brand',
-        class: 'border-primary/40 text-primary hover:bg-accent aria-expanded:bg-accent',
-      },
-      {
-        variant: 'outline',
-        tone: 'critical',
-        class:
-          'border-destructive/40 text-destructive-on-tint hover:bg-destructive/10 focus-visible:ring-destructive/20',
-      },
-      {
-        variant: 'ghost',
-        tone: 'neutral',
-        class:
-          'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
-      },
-      {
-        variant: 'ghost',
-        tone: 'brand',
-        class: 'text-primary hover:bg-accent aria-expanded:bg-accent',
-      },
-      {
-        variant: 'ghost',
-        tone: 'critical',
-        class: 'text-destructive-on-tint hover:bg-destructive/10 focus-visible:ring-destructive/20',
-      },
-      { bleed: true, size: 'xs', class: '-mx-2.5' },
-      { bleed: true, size: 'sm', class: '-mx-3' },
-      { bleed: true, size: 'md', class: '-mx-3' },
-      { bleed: true, size: 'lg', class: '-mx-4' },
-      { iconOnly: true, size: 'xs', class: 'size-6' },
-      { iconOnly: true, size: 'sm', class: 'size-8' },
-      { iconOnly: true, size: 'md', class: 'size-9' },
-      { iconOnly: true, size: 'lg', class: 'size-10' },
-      {
-        quietIcon: true,
-        variant: 'ghost',
-        tone: 'neutral',
-        class:
-          'text-muted-foreground hover:text-foreground focus-visible:text-foreground aria-expanded:text-foreground',
-      },
-      {
-        pressed: true,
-        class:
-          'bg-accent text-accent-foreground hover:bg-accent hover:text-accent-foreground focus-visible:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground dark:hover:bg-accent',
-      },
-    ],
-    defaultVariants: {
-      variant: 'outline',
-      tone: 'neutral',
-      size: 'md',
-      width: 'auto',
-      iconOnly: false,
-      bleed: false,
-      quietIcon: false,
-      pressed: false,
-    },
-  },
-);
-
-export function buttonStyles(options: Parameters<typeof buttonClasses>[0]) {
-  return cn(buttonClasses(options));
+interface ButtonOwnProps {
+  /**
+   * Visual weight. Use `solid` with `tone="accent"` for the one primary action of a view.
+   * @default 'outline'
+   */
+  variant?: ButtonVariant;
+  /**
+   * Meaning. `critical` is for destructive actions.
+   * @default 'neutral'
+   */
+  tone?: ButtonTone;
+  /**
+   * Height and text size. Follows the density of the provider.
+   * @default 'md'
+   */
+  size?: Size;
+  /**
+   * `fill` stretches the button to the width of its container.
+   * @default 'auto'
+   */
+  width?: Width;
+  /** Icon before the label. Pass a Phosphor icon element. */
+  leading?: ReactNode;
+  /** Icon after the label, such as a caret for a menu. */
+  trailing?: ReactNode;
+  /**
+   * Shows a spinner, keeps the width and blocks clicks. The button stays focusable
+   * and announces itself as busy.
+   * @default false
+   */
+  loading?: boolean;
+  /** The label. Keep it a verb: "Save flow", not "OK". */
+  children: ReactNode;
 }
 
-type ButtonAppearance = {
-  variant?: ButtonVariant;
-  tone?: ButtonTone;
-  size?: ButtonSize;
-};
+export type ButtonProps = ClosedProps<'button', ButtonOwnProps>;
 
-type NativeButtonProps = ClosedProps<
-  Omit<ButtonPrimitive.Props, 'render' | 'nativeButton' | 'children' | 'focusableWhenDisabled'>
->;
+/** Triggers an action. For navigation, use `ButtonLink`. */
+export function Button({
+  variant = 'outline',
+  tone = 'neutral',
+  size = 'md',
+  width = 'auto',
+  leading,
+  trailing,
+  loading = false,
+  disabled,
+  children,
+  type = 'button',
+  ...rest
+}: ButtonProps) {
+  return (
+    <BaseButton
+      {...rest}
+      type={type}
+      disabled={disabled || loading}
+      focusableWhenDisabled={loading}
+      aria-busy={loading || undefined}
+      className={cx('ns-button', 'ns-focus-ring')}
+      data-variant={variant}
+      data-tone={tone}
+      data-size={size}
+      data-width={width}
+      data-loading={loading || undefined}
+    >
+      <ButtonContent leading={leading} trailing={trailing} loading={loading}>
+        {children}
+      </ButtonContent>
+    </BaseButton>
+  );
+}
 
-export type ButtonProps = NativeButtonProps &
-  ButtonAppearance & {
-    children?: ReactNode;
-    icon?: Icon;
-    iconPosition?: ButtonIconPosition;
-    loading?: boolean;
-    width?: ButtonWidth;
-    bleed?: boolean;
-  };
-
-export type IconButtonProps = Omit<NativeButtonProps, 'aria-pressed'> &
-  ButtonAppearance & {
-    icon: Icon;
-    label: string;
-    loading?: boolean;
-    tooltip?: boolean;
-    pressed?: boolean;
-  };
+function ButtonContent({
+  leading,
+  trailing,
+  loading,
+  children,
+}: Pick<ButtonOwnProps, 'leading' | 'trailing' | 'loading' | 'children'>) {
+  return (
+    <>
+      {loading ? (
+        <span className="ns-button-spinner" aria-hidden="true">
+          <Spinner size="sm" label="" />
+        </span>
+      ) : null}
+      <span className="ns-button-content">
+        {leading ? (
+          <span className="ns-button-icon" aria-hidden="true">
+            {leading}
+          </span>
+        ) : null}
+        <span className="ns-button-label">{children}</span>
+        {trailing ? (
+          <span className="ns-button-icon" aria-hidden="true">
+            {trailing}
+          </span>
+        ) : null}
+      </span>
+    </>
+  );
+}
 
 export type ButtonLinkProps = ClosedProps<
-  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'children' | 'color'>
-> &
-  ButtonAppearance & {
+  'a',
+  Omit<ButtonOwnProps, 'loading'> & {
+    /** Destination. Rendered with the provider's `linkComponent`. */
     href: string;
-    children: ReactNode;
-    icon?: Icon;
-    iconPosition?: ButtonIconPosition;
-    width?: ButtonWidth;
-    ref?: Ref<HTMLAnchorElement>;
-  };
+  }
+>;
 
-function ButtonIcon({
-  icon: IconComponent,
-  position,
-}: {
-  icon: Icon;
-  position: ButtonIconPosition;
-}) {
-  return (
-    <IconComponent aria-hidden data-icon={position === 'start' ? 'inline-start' : 'inline-end'} />
-  );
-}
-
-function LoadingIcon({ position }: { position?: ButtonIconPosition }) {
-  return (
-    <SpinnerIcon
-      aria-hidden
-      className="animate-spin"
-      data-icon={position === 'end' ? 'inline-end' : 'inline-start'}
-    />
-  );
-}
-
-export function Button({
-  variant,
-  tone,
-  size,
-  width,
-  bleed = false,
-  icon,
-  iconPosition = 'start',
-  loading = false,
-  disabled,
+/** Looks like a button, navigates like a link. Uses the product router. */
+export function ButtonLink({
+  variant = 'outline',
+  tone = 'neutral',
+  size = 'md',
+  width = 'auto',
+  leading,
+  trailing,
   children,
-  ...props
-}: ButtonProps) {
-  const motion = useMotionAttributes();
-  const leading = iconPosition === 'start';
+  href,
+  ...rest
+}: ButtonLinkProps) {
+  const { linkComponent: LinkComponent } = useDesignSystem();
   return (
-    <ButtonPrimitive
-      data-slot="button"
-      className={buttonStyles({ variant, tone, size, width, bleed })}
-      disabled={disabled || loading}
-      focusableWhenDisabled={loading}
-      aria-busy={loading || undefined}
-      {...props}
-      {...motion}
+    <LinkComponent
+      {...rest}
+      href={href}
+      className={cx('ns-button', 'ns-focus-ring')}
+      data-variant={variant}
+      data-tone={tone}
+      data-size={size}
+      data-width={width}
     >
-      {leading &&
-        (loading ? <LoadingIcon /> : icon ? <ButtonIcon icon={icon} position="start" /> : null)}
-      {children}
-      {!leading &&
-        (loading ? (
-          <LoadingIcon position="end" />
-        ) : icon ? (
-          <ButtonIcon icon={icon} position="end" />
-        ) : null)}
-    </ButtonPrimitive>
+      <ButtonContent leading={leading} trailing={trailing}>
+        {children}
+      </ButtonContent>
+    </LinkComponent>
   );
 }
 
+export type IconButtonProps = ClosedProps<
+  'button',
+  Omit<ButtonOwnProps, 'leading' | 'trailing' | 'children' | 'width'> & {
+    /** The icon. */
+    icon: ReactNode;
+    /** Accessible name, also shown as a tooltip by products that wrap it in `Tooltip`. Required. */
+    label: string;
+  }
+>;
+
+/** A square button with only an icon. `label` names it for screen readers. */
 export function IconButton({
   variant = 'ghost',
-  tone,
-  size,
-  icon: IconComponent,
+  tone = 'neutral',
+  size = 'md',
+  icon,
   label,
   loading = false,
-  tooltip = true,
-  pressed,
   disabled,
-  ...props
+  type = 'button',
+  ...rest
 }: IconButtonProps) {
-  const motion = useMotionAttributes();
-  const button = (
-    <ButtonPrimitive
-      data-slot="icon-button"
+  return (
+    <BaseButton
+      {...rest}
+      type={type}
       aria-label={label}
-      aria-pressed={pressed}
-      className={buttonStyles({
-        variant,
-        tone,
-        size,
-        iconOnly: true,
-        quietIcon: true,
-        pressed: pressed === true,
-      })}
       disabled={disabled || loading}
       focusableWhenDisabled={loading}
       aria-busy={loading || undefined}
-      {...props}
-      {...motion}
+      className={cx('ns-button', 'ns-focus-ring')}
+      data-variant={variant}
+      data-tone={tone}
+      data-size={size}
+      data-icon-only=""
+      data-loading={loading || undefined}
     >
       {loading ? (
-        <SpinnerIcon aria-hidden className="animate-spin" />
-      ) : (
-        <IconComponent aria-hidden />
-      )}
-    </ButtonPrimitive>
-  );
-  if (!tooltip) return button;
-  return (
-    <Tooltip>
-      <TooltipTrigger render={button} />
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
-  );
-}
-
-export function ButtonLink({
-  variant,
-  tone,
-  size,
-  width,
-  icon,
-  iconPosition = 'start',
-  children,
-  ...props
-}: ButtonLinkProps) {
-  const motion = useMotionAttributes();
-  const linkComponent = useLinkComponent();
-  const linkProps: LinkComponentProps & { 'data-slot': string } = {
-    'data-slot': 'button-link',
-    ...motion,
-    className: buttonStyles({ variant, tone, size, width }),
-    ...props,
-  };
-  return createElement(
-    linkComponent,
-    linkProps,
-    icon && iconPosition === 'start' ? <ButtonIcon icon={icon} position="start" /> : null,
-    children,
-    icon && iconPosition === 'end' ? <ButtonIcon icon={icon} position="end" /> : null,
+        <span className="ns-button-spinner" aria-hidden="true">
+          <Spinner size="sm" label="" />
+        </span>
+      ) : null}
+      <span className="ns-button-content">
+        <span className="ns-button-icon" aria-hidden="true">
+          {icon}
+        </span>
+      </span>
+    </BaseButton>
   );
 }

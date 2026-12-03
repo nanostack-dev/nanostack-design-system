@@ -1,0 +1,85 @@
+---
+title: Color
+description: Neutrals carry the interface, plum marks what matters, and status colours mean status.
+order: 1
+---
+
+## Principles
+
+1. **Neutrals carry the interface.** Warm stone greys make the ground, surfaces, borders and text. A screen that works in greyscale is working.
+2. **Plum is the accent, and it is rare.** Use it for the primary action, the selected item and the focus ring. Never to decorate.
+3. **Status colours mean status.** Red, amber, green and blue say critical, warning, success and info. Never use red for emphasis or green for a brand touch.
+4. **Colour never carries meaning alone.** A failed run shows a red badge and the word "Failed".
+5. **Use semantic tokens.** Components and products read `--ns-color-bg-surface`, not a scale step. Semantic tokens switch between the four themes; scale steps do not.
+
+## Scales
+
+Primitive scales are generated from one config, [`palette.config.mjs`](https://github.com/nanostack-dev/nanostack-design-system/blob/main/scripts/tokens/palette.config.mjs), in OKLCH. Each has 12 steps for light and 12 for dark, following the Radix convention:
+
+| Steps   | Role                                          |
+| ------- | --------------------------------------------- |
+| 1 to 2  | App and subtle backgrounds                    |
+| 3 to 5  | Component backgrounds: normal, hover, pressed |
+| 6 to 8  | Borders: subtle, default, strong              |
+| 9 to 10 | Solid fills: normal, hover                    |
+| 11      | Low-contrast text                             |
+| 12      | High-contrast text                            |
+
+Scales: `stone` (neutral), `plum` (accent), `red`, `amber`, `green`, `blue` (status), and `teal`, `indigo`, `orange` (categorical data). Products never read scales directly.
+
+## Backgrounds
+
+Each token has a light and a dark value.
+
+<TokenTable prefix="color.bg" />
+
+Stack them in order: `canvas` is the page, `surface` is a card or control on it, `raised` floats above it. Do not put a `surface` card on a `surface` card; use `subtle` or a border for the inner level.
+
+## Text
+
+<TokenTable prefix="color.fg" />
+
+Use `default` for text people read, `muted` for descriptions and table metadata, and `subtle` for placeholders and timestamps. `subtle` still passes 4.5:1.
+
+## Borders
+
+<TokenTable prefix="color.border" />
+
+Cards get their edge from a shadow in light themes and from `color.border.card` in dark ones. Controls always use `color.border.control`, which meets 3:1.
+
+## Accent
+
+<TokenTable prefix="color.accent" />
+
+Every tone (accent and the status groups) has the same seven tokens: `solid`, `solid-hover`, `soft`, `soft-hover`, `border`, `text` and `on-solid`. Put `on-solid` on `solid`, and `text` on `soft` or on a surface.
+
+## Status
+
+<TokenTable prefix="color.critical" />
+<TokenTable prefix="color.success" />
+<TokenTable prefix="color.warning" />
+<TokenTable prefix="color.info" />
+
+| Tone       | Means                          | Echopoint example               |
+| ---------- | ------------------------------ | ------------------------------- |
+| `critical` | Failed, destructive, blocking  | A failed run, Delete flow       |
+| `warning`  | Needs attention soon, degraded | A slow run, an expiring API key |
+| `success`  | Done, healthy                  | A passing monitor               |
+| `info`     | Neutral news                   | A new runner version            |
+
+## Data
+
+<TokenTable prefix="color.data" />
+
+Six colours for charts, avatars and tags. They are distinguishable from each other, not from status colours by meaning: do not use them for state. Pair them with labels or patterns in charts.
+
+## Contrast guarantees
+
+[`tokens/contrast.json`](https://github.com/nanostack-dev/nanostack-design-system/blob/main/tokens/contrast.json) lists every foreground and background pair the system ships. CI fails when a pair drops below its minimum in any of the four themes (light, dark, light higher contrast, dark higher contrast).
+
+- Body and heading text on every surface: 7:1 for `default`, 4.5:1 for `muted` and `subtle`.
+- Links, accent, status text on their soft backgrounds and on surfaces: 4.5:1.
+- Control borders, focus ring, solid fills against surfaces: 3:1.
+- Disabled text is exempt, and is also marked by a fill change, not opacity.
+
+Products that mix tokens in new pairs must check those pairs themselves.

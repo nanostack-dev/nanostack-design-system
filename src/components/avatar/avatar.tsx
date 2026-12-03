@@ -1,76 +1,154 @@
-import { Avatar as AvatarPrimitive } from '@base-ui/react/avatar';
-import type { ComponentPropsWithRef } from 'react';
+import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
+import { Children, createContext, useContext, type ReactNode, type Ref } from 'react';
 
-import type { ClosedProps } from '@/lib/closed-props';
+import type { ClosedProps, NoStyleProps } from '../../lib/types';
 
-export type AvatarSize = 'sm' | 'md' | 'lg';
+export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg';
+export type AvatarShape = 'circle' | 'square';
 
-export type AvatarProps = ClosedProps<Omit<AvatarPrimitive.Root.Props, 'render'>> & {
+interface GroupDefaults {
   size?: AvatarSize;
-};
-export type AvatarImageProps = ClosedProps<Omit<AvatarPrimitive.Image.Props, 'render'>>;
-export type AvatarFallbackProps = ClosedProps<Omit<AvatarPrimitive.Fallback.Props, 'render'>>;
-export type AvatarBadgeProps = ClosedProps<ComponentPropsWithRef<'span'>>;
-export type AvatarGroupProps = ClosedProps<ComponentPropsWithRef<'div'>>;
-export type AvatarGroupCountProps = ClosedProps<ComponentPropsWithRef<'div'>>;
+  shape?: AvatarShape;
+}
 
-export function Avatar({ size = 'md', ...props }: AvatarProps) {
+const GroupContext = createContext<GroupDefaults>({});
+
+interface AvatarOwnProps {
+  /**
+   * Full name of the person, workspace or organization. It makes the initials, picks the colour,
+   * and is the accessible name, so keep it complete: "Maya Okafor", not "MO".
+   */
+  name: string;
+  /** Image address. While it loads or when it fails, the initials show. */
+  src?: string;
+  /**
+   * Diameter: xs 24, sm 30, md 36, lg 44 px, the same heights as controls. Inherits from `AvatarGroup`.
+   * @default 'md'
+   */
+  size?: AvatarSize;
+  /**
+   * `circle` for people; `square` with rounded corners for workspaces and organizations.
+   * Inherits from `AvatarGroup`.
+   * @default 'circle'
+   */
+  shape?: AvatarShape;
+  /**
+   * Hides the avatar from screen readers, for when the name is written next to it and
+   * reading it twice would be noise.
+   * @default false
+   */
+  decorative?: boolean;
+  ref?: Ref<HTMLSpanElement>;
+}
+
+export type AvatarProps = ClosedProps<'span', AvatarOwnProps>;
+
+/** Up to two initials from a name: "Maya Okafor" gives "MO", "Acme" gives "AC". */
+function initialsOf(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return '?';
+  const letters =
+    words.length === 1
+      ? Array.from(words[0]!).slice(0, 2)
+      : [Array.from(words[0]!)[0]!, Array.from(words[words.length - 1]!)[0]!];
+  return letters.join('').toLocaleUpperCase();
+}
+
+/** The same name always gives the same colour, one of six data colours. */
+function colourIndexOf(name: string): number {
+  let hash = 0;
+  for (const char of name.trim().toLocaleLowerCase())
+    hash = (hash * 31 + (char.codePointAt(0) ?? 0)) >>> 0;
+  return (hash % 6) + 1;
+}
+
+/** A person, workspace or organization as a picture, or its initials when there is none. */
+export function Avatar({
+  name,
+  src,
+  size,
+  shape,
+  decorative: decorativeProp = false,
+  ...rest
+}: AvatarProps) {
+  const group = useContext(GroupContext);
+  // An avatar with no name has nothing to announce, so it is hidden like a decorative one.
+  const decorative = decorativeProp || name.trim() === '';
   return (
-    <AvatarPrimitive.Root
-      data-slot="avatar"
-      data-size={size}
-      className="group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:mix-blend-lighten"
-      {...props}
-    />
+    <BaseAvatar.Root
+      {...rest}
+      className="ns-avatar"
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : name}
+      aria-hidden={decorative ? true : undefined}
+      data-size={size ?? group.size ?? 'md'}
+      data-shape={shape ?? group.shape ?? 'circle'}
+      data-colour={colourIndexOf(name)}
+    >
+      {src ? <BaseAvatar.Image className="ns-avatar-image" src={src} alt="" /> : null}
+      <BaseAvatar.Fallback className="ns-avatar-fallback" aria-hidden="true">
+        {initialsOf(name)}
+      </BaseAvatar.Fallback>
+    </BaseAvatar.Root>
   );
 }
 
-export function AvatarImage(props: AvatarImageProps) {
-  return (
-    <AvatarPrimitive.Image
-      data-slot="avatar-image"
-      className="aspect-square size-full rounded-full object-cover"
-      {...props}
-    />
-  );
+export interface AvatarGroupProps extends NoStyleProps {
+  /** Names the group for screen readers: "Workspace members". */
+  label: string;
+  /**
+   * How many avatars show before the rest collapse into a "+3" count.
+   * @default 4
+   */
+  max?: number;
+  /**
+   * Size of every avatar in the group.
+   * @default 'md'
+   */
+  size?: AvatarSize;
+  /**
+   * Shape of every avatar in the group.
+   * @default 'circle'
+   */
+  shape?: AvatarShape;
+  /**
+   * Accessible name of the overflow count, given the number hidden; translate it for other languages.
+   * @default (count) => `${count} more`
+   */
+  overflowLabel?: (count: number) => string;
+  /** `Avatar` elements, the most relevant first. */
+  children: ReactNode;
 }
 
-export function AvatarFallback(props: AvatarFallbackProps) {
+/** A row of overlapping avatars with a count for the rest, such as the members of a workspace. */
+export function AvatarGroup({
+  label,
+  max = 4,
+  size = 'md',
+  shape = 'circle',
+  overflowLabel = (count) => `${count} more`,
+  children,
+}: AvatarGroupProps) {
+  const items = Children.toArray(children);
+  const limit = Math.max(1, Math.floor(max));
+  const visible = items.slice(0, limit);
+  const hidden = items.length - visible.length;
   return (
-    <AvatarPrimitive.Fallback
-      data-slot="avatar-fallback"
-      className="flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs"
-      {...props}
-    />
-  );
-}
-
-export function AvatarBadge(props: AvatarBadgeProps) {
-  return (
-    <span
-      data-slot="avatar-badge"
-      className="absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground bg-blend-color ring-2 ring-background select-none group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2 group-data-[size=md]/avatar:size-2.5 group-data-[size=md]/avatar:[&>svg]:size-2 group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden"
-      {...props}
-    />
-  );
-}
-
-export function AvatarGroup(props: AvatarGroupProps) {
-  return (
-    <div
-      data-slot="avatar-group"
-      className="group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background"
-      {...props}
-    />
-  );
-}
-
-export function AvatarGroupCount(props: AvatarGroupCountProps) {
-  return (
-    <div
-      data-slot="avatar-group-count"
-      className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3"
-      {...props}
-    />
+    <GroupContext.Provider value={{ size, shape }}>
+      <div className="ns-avatar-group" role="group" aria-label={label} data-size={size}>
+        {visible}
+        {hidden > 0 ? (
+          <span
+            className="ns-avatar ns-avatar-overflow"
+            role="img"
+            aria-label={overflowLabel(hidden)}
+            data-size={size}
+            data-shape={shape}
+          >
+            <span aria-hidden="true">+{hidden.toLocaleString('en')}</span>
+          </span>
+        ) : null}
+      </div>
+    </GroupContext.Provider>
   );
 }

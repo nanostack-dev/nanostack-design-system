@@ -1,0 +1,88 @@
+@layer ns.components {
+  /* The box, its states and the native input come from .ns-control in styles/control.css,
+     the list from styles/popup.css. */
+  .ns-combobox {
+    padding-inline-end: var(--ns-space-1);
+  }
+  .ns-combobox-trigger {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    inline-size: calc(var(--_height) - var(--ns-space-2));
+    block-size: calc(var(--_height) - var(--ns-space-2));
+    padding: 0;
+    border: 0;
+    border-radius: var(--ns-radius-sm);
+    background: none;
+    color: var(--ns-color-fg-subtle);
+    cursor: pointer;
+
+    & svg {
+      inline-size: var(--ns-size-icon-md);
+      block-size: var(--ns-size-icon-md);
+    }
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        color: var(--ns-color-fg-default);
+      }
+    }
+    &[data-disabled] {
+      color: var(--ns-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .ns-combobox-popup {
+    min-inline-size: max(var(--anchor-width), var(--ns-size-popover-min));
+    max-inline-size: var(--ns-size-popover-lg);
+    overflow-y: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .ns-combobox-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    max-block-size: min(var(--ns-size-popover-md), var(--available-height));
+
+    &[data-empty] {
+      padding: 0;
+    }
+  }
+  .ns-combobox-empty {
+    padding: var(--ns-space-3) var(--ns-space-2);
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+
+    &:empty {
+      display: none;
+    }
+  }
+  .ns-combobox-item {
+    align-items: flex-start;
+    padding-block: var(--ns-space-1-5);
+  }
+  .ns-combobox-item .ns-popup-item-indicator,
+  .ns-combobox-item .ns-popup-item-icon {
+    block-size: var(--ns-font-line-height-md);
+    align-items: center;
+  }
+  .ns-combobox-item-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  .ns-combobox-item-label {
+    overflow-wrap: anywhere;
+  }
+  .ns-combobox-item-description {
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+  .ns-combobox-item[data-disabled] .ns-combobox-item-description {
+    color: var(--ns-color-fg-disabled);
+  }
+}

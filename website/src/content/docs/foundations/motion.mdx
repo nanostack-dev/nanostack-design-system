@@ -1,0 +1,42 @@
+---
+title: Motion
+description: Fast, quiet transitions on transform and opacity, with reduced motion respected.
+order: 5
+---
+
+Motion confirms that something responded and shows where it came from. It is never decoration, and it never makes anyone wait.
+
+## Durations
+
+<TokenTable prefix="duration" />
+
+| Token             | Use                            |
+| ----------------- | ------------------------------ |
+| `instant`         | Changes driven by the keyboard |
+| `fast` 120 ms     | Hover, press, small popovers   |
+| `base` 180 ms     | Menus, selects, tabs           |
+| `slow` 260 ms     | Dialogs and sheets             |
+| `slower` 400 ms   | Toasts entering                |
+| `spin`, `shimmer` | Spinners and skeleton shimmer  |
+
+## Easings
+
+<TokenTable prefix="easing" />
+
+Use `out` for anything entering or responding (the default), `in-out` for something already on screen that moves, and `drawer` for sheets.
+
+## Rules
+
+- Animate `transform` and `opacity` only. Never width, height, margin or colour on a large area.
+- Popovers, menus and tooltips scale from their trigger (`--transform-origin`). Dialogs scale from the centre. Sheets slide from their edge.
+- Nothing grows from `scale(0)`. Start at 0.95 and fade.
+- Buttons press to `scale(0.98)`.
+- No `transition: all`. Name the property.
+- Hover effects apply only where hover exists (`@media (hover: hover)`).
+- Keyboard-driven actions such as moving through menu items do not animate.
+
+## Reduced motion
+
+When the user asks for reduced motion, the duration tokens drop to zero globally. Components need no media query of their own, and product CSS that uses the tokens follows automatically. One exception keeps moving because it signals ongoing work: the spinner keeps turning, more slowly (`duration.spin-reduced`).
+
+Do not rely on motion alone to show state. A run that finishes also changes its badge and text.

@@ -1,39 +1,48 @@
 import { fileURLToPath } from 'node:url';
 
-import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
-import { defineConfig, mergeConfig, type TestProjectInlineConfiguration } from 'vitest/config';
+import { defineConfig } from 'vitest/config';
 
-import viteConfig from './vite.config.ts';
+import baseUi from '@base-ui/react/package.json' with { type: 'json' };
 
-const configDir = fileURLToPath(new URL('./.storybook', import.meta.url));
+// Every Base UI entry point, so a component importing a new part never triggers a re-optimisation.
+const baseUiEntries = Object.keys(baseUi.exports)
+  .filter((key) => key.startsWith('./') && !key.includes('*') && !key.endsWith('.json'))
+  .map((key) => `@base-ui/react/${key.slice(2)}`);
 
-function storybookProject(theme: 'light' | 'dark'): TestProjectInlineConfiguration {
-  return {
-    extends: true,
-    plugins: [storybookTest({ configDir })],
-    define: {
-      'import.meta.env.VITE_STORYBOOK_THEME': JSON.stringify(theme),
-      // STORYBOOK_PALETTE=ember pnpm test runs every story in another palette.
-      'import.meta.env.VITE_STORYBOOK_PALETTE': JSON.stringify(
-        process.env.STORYBOOK_PALETTE ?? 'tide',
-      ),
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@nanostackorg/design-system': fileURLToPath(new URL('./src/index.ts', import.meta.url)),
     },
-    test: {
-      name: theme === 'light' ? 'storybook' : 'storybook-dark',
-      browser: {
-        enabled: true,
-        headless: true,
-        provider: playwright({}),
-        instances: [{ browser: 'chromium' }],
-      },
+  },
+  // Pre-bundle everything up front: a re-optimisation during a run reloads the page and
+  // loads a second copy of React.
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      'react-dom/client',
+      'react/jsx-runtime',
+      'react/jsx-dev-runtime',
+      '@phosphor-icons/react',
+      ...baseUiEntries,
+      'axe-core',
+      'vitest-browser-react',
+    ],
+    entries: ['src/**/*.tsx'],
+  },
+  test: {
+    include: ['src/**/*.test.tsx'],
+    setupFiles: ['./src/test/setup.ts'],
+    browser: {
+      enabled: true,
+      headless: true,
+      provider: playwright(),
+      instances: [{ browser: 'chromium' }],
+      viewport: { width: 1024, height: 768 },
     },
-  };
-}
-
-// Every story runs twice: once with the light tokens, once under the .dark class,
-// so the a11y contrast check covers both themes.
-export default mergeConfig(
-  viteConfig,
-  defineConfig({ test: { projects: [storybookProject('light'), storybookProject('dark')] } }),
-);
+  },
+});

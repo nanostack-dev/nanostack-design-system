@@ -1,159 +1,99 @@
-import { Dialog as SheetPrimitive } from '@base-ui/react/dialog';
-import { XIcon } from '@phosphor-icons/react';
-import type * as React from 'react';
+import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import { X } from '@phosphor-icons/react';
+import type { ReactElement, ReactNode, RefObject } from 'react';
 
-import { buttonStyles } from '@/components/button/button';
-import { OverlayScrollBody } from '@/components/dialog/dialog';
-import { useMaterialAttributes } from '@/lib/material';
-import { useMotionAttributes, useMotionInput } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
+import type { NoStyleProps } from '../../lib/types';
+import { usePortalContainer } from '../../provider/provider';
+import { IconButton } from '../button/button';
 
-export type SheetSide = 'top' | 'right' | 'bottom' | 'left';
-export type SheetSize = 'sm' | 'md' | 'lg' | 'xl';
-
-export type SheetProps = SheetPrimitive.Root.Props;
-export type SheetTriggerProps = ClosedProps<SheetPrimitive.Trigger.Props>;
-export type SheetCloseProps = ClosedProps<SheetPrimitive.Close.Props>;
-export type SheetContentProps = ClosedProps<Omit<SheetPrimitive.Popup.Props, 'render'>> & {
-  side?: SheetSide;
-  size?: SheetSize;
-  showCloseButton?: boolean;
-};
-export type SheetHeaderProps = ClosedProps<React.ComponentProps<'div'>> & {
-  visuallyHidden?: boolean;
-};
-export type SheetFooterProps = ClosedProps<React.ComponentProps<'div'>>;
-export type SheetTitleProps = ClosedProps<Omit<SheetPrimitive.Title.Props, 'render'>>;
-export type SheetDescriptionProps = ClosedProps<Omit<SheetPrimitive.Description.Props, 'render'>>;
-
-const sideWidthClass: Record<SheetSize, string> = {
-  sm: 'sm:max-w-xs',
-  md: 'sm:max-w-sm',
-  lg: 'sm:max-w-lg',
-  xl: 'sm:max-w-none sm:data-[side=left]:w-[min(100vw,clamp(52rem,65vw,84rem))] sm:data-[side=right]:w-[min(100vw,clamp(52rem,65vw,84rem))]',
-};
-
-function Sheet({ ...props }: SheetProps) {
-  useMotionInput();
-  return <SheetPrimitive.Root data-slot="sheet" {...props} />;
+export interface SheetProps extends NoStyleProps {
+  /** Names the thing inspected: "Run 2f9a41". Rendered as the sheet's h2 and its accessible name. */
+  title: ReactNode;
+  /** One line under the title: status, owner or when it happened. */
+  description?: ReactNode;
+  /**
+   * The element that opens the sheet, usually a `Button` or a row action. Omit it to control the
+   * sheet with `open` and `onOpenChange`, for example from the URL of the open row.
+   */
+  trigger?: ReactElement;
+  /** The body: details of the row, or a short form to edit it. */
+  children?: ReactNode;
+  /** Actions, right-aligned: `Close` or Cancel first, the one primary `Button` last. */
+  footer?: ReactNode;
+  /**
+   * Width: sm 400 px for a few fields, md 520 px for details, lg 720 px for a request and response
+   * side by side.
+   * @default 'md'
+   */
+  size?: 'sm' | 'md' | 'lg';
+  /**
+   * `true` dims the page, locks its scroll and traps focus. `false` keeps the list behind usable, so
+   * people can open another row without closing the sheet first; a click outside does not close it.
+   * @default true
+   */
+  modal?: boolean;
+  /** Controlled open state. */
+  open?: boolean;
+  /**
+   * Open state on first render, when uncontrolled.
+   * @default false
+   */
+  defaultOpen?: boolean;
+  /** Called when the sheet opens or closes, from the trigger, Escape, the close button or a click on the backdrop. */
+  onOpenChange?: (open: boolean) => void;
+  /** Element to focus on open. Defaults to the close button, the first focusable element. Point it at the first field of a quick edit. */
+  initialFocus?: RefObject<HTMLElement | null>;
 }
 
-function SheetTrigger({ ...props }: SheetTriggerProps) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />;
-}
-
-function SheetClose({ ...props }: SheetCloseProps) {
-  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
-}
-
-function SheetPortal({ ...props }: SheetPrimitive.Portal.Props) {
-  return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
-}
-
-function SheetOverlay() {
-  const motion = useMotionAttributes();
-  const material = useMaterialAttributes();
-  return (
-    <SheetPrimitive.Backdrop
-      data-slot="sheet-overlay"
-      className="fixed inset-0 z-50 bg-foreground/30 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-sm dark:bg-background/60"
-      {...motion}
-      {...material}
-    />
-  );
-}
-
-function SheetContent({
+/** A panel that slides in from the end side to inspect or quickly edit a row without leaving the list. */
+export function Sheet({
+  title,
+  description,
+  trigger,
   children,
-  side = 'right',
+  footer,
   size = 'md',
-  showCloseButton = true,
-  ...props
-}: SheetContentProps) {
-  const motion = useMotionAttributes();
-  const material = useMaterialAttributes();
-  const vertical = side === 'left' || side === 'right';
+  modal = true,
+  open,
+  defaultOpen,
+  onOpenChange,
+  initialFocus,
+}: SheetProps) {
+  const container = usePortalContainer();
   return (
-    <SheetPortal>
-      <SheetOverlay />
-      <SheetPrimitive.Popup
-        data-slot="sheet-content"
-        data-side={side}
-        data-size={size}
-        className={cn(
-          'fixed z-50 flex flex-col overflow-hidden bg-popover bg-clip-padding text-sm text-popover-foreground shadow-xl transition data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:max-h-[90dvh] data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:max-h-[90dvh] data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]',
-          vertical && sideWidthClass[size],
-        )}
-        {...props}
-        {...motion}
-        {...material}
-      >
-        <OverlayScrollBody
-          slot="sheet-body"
-          viewportClassName="flex flex-1 flex-col"
-          contentClassName="flex flex-1 flex-col"
+    <BaseDialog.Root
+      open={open}
+      defaultOpen={defaultOpen}
+      modal={modal}
+      disablePointerDismissal={!modal}
+      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
+    >
+      {trigger ? <BaseDialog.Trigger render={trigger} /> : null}
+      <BaseDialog.Portal container={container}>
+        {modal ? <BaseDialog.Backdrop className="ns-backdrop" /> : null}
+        <BaseDialog.Popup
+          className="ns-sheet"
+          data-size={size}
+          data-modal={modal || undefined}
+          initialFocus={initialFocus}
         >
-          {children}
-        </OverlayScrollBody>
-        {showCloseButton && (
-          <SheetPrimitive.Close
-            data-slot="sheet-close"
-            aria-label="Close"
-            className={cn(
-              buttonStyles({ variant: 'soft', tone: 'neutral', size: 'sm', iconOnly: true }),
-              'absolute top-4 right-4',
-            )}
-          >
-            <XIcon aria-hidden />
-          </SheetPrimitive.Close>
-        )}
-      </SheetPrimitive.Popup>
-    </SheetPortal>
+          <div className="ns-dialog-header ns-sheet-header">
+            <div className="ns-dialog-heading">
+              <BaseDialog.Title className="ns-dialog-title">{title}</BaseDialog.Title>
+              {description ? (
+                <BaseDialog.Description className="ns-dialog-description">
+                  {description}
+                </BaseDialog.Description>
+              ) : null}
+            </div>
+            <BaseDialog.Close
+              render={<IconButton icon={<X />} label="Close" size="sm" variant="ghost" />}
+            />
+          </div>
+          {children ? <div className="ns-dialog-body ns-sheet-body">{children}</div> : null}
+          {footer ? <div className="ns-dialog-footer">{footer}</div> : null}
+        </BaseDialog.Popup>
+      </BaseDialog.Portal>
+    </BaseDialog.Root>
   );
 }
-
-function SheetHeader({ visuallyHidden = false, ...props }: SheetHeaderProps) {
-  return (
-    <div
-      data-slot="sheet-header"
-      className={visuallyHidden ? 'sr-only' : 'flex flex-col gap-1.5 p-6'}
-      {...props}
-    />
-  );
-}
-
-function SheetFooter({ ...props }: SheetFooterProps) {
-  return <div data-slot="sheet-footer" className="mt-auto flex flex-col gap-2 p-6" {...props} />;
-}
-
-function SheetTitle({ ...props }: SheetTitleProps) {
-  return (
-    <SheetPrimitive.Title
-      data-slot="sheet-title"
-      className="font-heading text-base font-medium text-foreground"
-      {...props}
-    />
-  );
-}
-
-function SheetDescription({ ...props }: SheetDescriptionProps) {
-  return (
-    <SheetPrimitive.Description
-      data-slot="sheet-description"
-      className="text-sm text-muted-foreground"
-      {...props}
-    />
-  );
-}
-
-export {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-};

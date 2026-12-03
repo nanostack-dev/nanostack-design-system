@@ -1,23 +1,2 @@
-export {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-  type SelectContentAlign,
-  type SelectContentProps,
-  type SelectContentSide,
-  type SelectGroupProps,
-  type SelectItemProps,
-  type SelectLabelProps,
-  type SelectProps,
-  type SelectSeparatorProps,
-  type SelectTriggerProps,
-  type SelectTriggerSize,
-  type SelectTriggerVariant,
-  type SelectTriggerWidth,
-  type SelectValueProps,
-} from './select';
+export { Select } from './select';
+export type { SelectGroup, SelectOption, SelectProps } from './select';

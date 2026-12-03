@@ -1,0 +1,18 @@
+---
+import { codeToHtml } from 'shiki';
+
+interface Props {
+  code: string;
+  lang?: string;
+}
+const { code, lang = 'tsx' } = Astro.props;
+const html = await codeToHtml(code, {
+  lang,
+  themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+  defaultColor: false,
+});
+---
+<div class="code">
+  <button class="code-copy" type="button" data-copy={code} aria-label="Copy code">Copy</button>
+  <Fragment set:html={html} />
+</div>

@@ -1,47 +1,81 @@
-import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
+import { Progress as BaseProgress } from '@base-ui/react/progress';
 
-import { useMotionAttributes } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
+import { cx } from '../../lib/cx';
+import type { NoStyleProps } from '../../lib/types';
 
-export type ProgressProps = ClosedProps<Omit<ProgressPrimitive.Root.Props, 'render'>>;
-export type ProgressLabelProps = ClosedProps<Omit<ProgressPrimitive.Label.Props, 'render'>>;
-export type ProgressValueProps = ClosedProps<Omit<ProgressPrimitive.Value.Props, 'render'>>;
-
-export function Progress({ children, ...props }: ProgressProps) {
-  const motion = useMotionAttributes();
-  return (
-    <ProgressPrimitive.Root data-slot="progress" className="flex w-full flex-wrap gap-3" {...props}>
-      {children}
-      <ProgressPrimitive.Track
-        data-slot="progress-track"
-        className="relative flex h-3 w-full items-center overflow-x-hidden rounded-full bg-muted"
-      >
-        <ProgressPrimitive.Indicator
-          data-slot="progress-indicator"
-          className="h-full bg-primary transition-[color,background-color,border-color,box-shadow,opacity] motion-reduce:transition-none"
-          {...motion}
-        />
-      </ProgressPrimitive.Track>
-    </ProgressPrimitive.Root>
-  );
+export interface ProgressProps extends NoStyleProps {
+  /** Completed amount between 0 and `max`. Pass `null` when the total is unknown: the bar then moves continuously. */
+  value: number | null;
+  /**
+   * The amount that means done.
+   * @default 100
+   */
+  max?: number;
+  /** Names what is progressing: "Importing runs". Required, because a bar alone says nothing to a screen reader. */
+  label: string;
+  /**
+   * Hides the label visually and keeps it for screen readers, when a heading or the layout already names the task.
+   * @default false
+   */
+  labelHidden?: boolean;
+  /**
+   * Formats the text shown at the end of the label row and read by screen readers, such as "4,200 of 12,000 runs".
+   * Defaults to a rounded percentage.
+   */
+  valueLabel?: (value: number, max: number) => string;
+  /**
+   * Meaning of the bar: `accent` for work in progress, `success` for finished work, `warning` and `critical` for trouble.
+   * @default 'accent'
+   */
+  tone?: 'neutral' | 'accent' | 'success' | 'warning' | 'critical';
+  /**
+   * Bar thickness: sm 4 px, md 8 px.
+   * @default 'md'
+   */
+  size?: 'sm' | 'md';
 }
 
-export function ProgressLabel(props: ProgressLabelProps) {
-  return (
-    <ProgressPrimitive.Label
-      data-slot="progress-label"
-      className="text-sm font-medium"
-      {...props}
-    />
-  );
-}
+const percent = (value: number, max: number) => `${Math.round((value / max) * 100)}%`;
 
-export function ProgressValue(props: ProgressValueProps) {
+/** Shows how far a long task has come, such as an import or an export. */
+export function Progress({
+  value,
+  max = 100,
+  label,
+  labelHidden = false,
+  valueLabel = percent,
+  tone = 'accent',
+  size = 'md',
+  ...rest
+}: ProgressProps) {
+  const indeterminate = value === null;
   return (
-    <ProgressPrimitive.Value
-      data-slot="progress-value"
-      className="ml-auto text-sm text-muted-foreground tabular-nums"
-      {...props}
-    />
+    <BaseProgress.Root
+      {...rest}
+      className="ns-progress"
+      value={value}
+      max={max}
+      getAriaValueText={(_formatted, current) =>
+        current === null ? 'Loading' : valueLabel(current, max)
+      }
+      data-tone={tone}
+      data-size={size}
+    >
+      <div className="ns-progress-header">
+        <BaseProgress.Label
+          className={cx('ns-progress-label', labelHidden && 'ns-visually-hidden')}
+        >
+          {label}
+        </BaseProgress.Label>
+        {indeterminate ? null : (
+          <BaseProgress.Value className="ns-progress-value">
+            {(_formatted, current) => (current === null ? null : valueLabel(current, max))}
+          </BaseProgress.Value>
+        )}
+      </div>
+      <BaseProgress.Track className="ns-progress-track">
+        <BaseProgress.Indicator className="ns-progress-indicator" />
+      </BaseProgress.Track>
+    </BaseProgress.Root>
   );
 }

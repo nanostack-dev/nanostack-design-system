@@ -1,0 +1,8 @@
+public/llms*
+public/components/
+public/foundations/
+public/patterns/
+public/get-started/
+public/tokens.md
+.astro/
+dist/

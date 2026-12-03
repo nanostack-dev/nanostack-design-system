@@ -1,0 +1,25 @@
+@layer ns.components {
+  .ns-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ns-space-2);
+    min-inline-size: 0;
+  }
+  .ns-filter-bar-search {
+    flex: 0 1 var(--ns-size-popover-md);
+    min-inline-size: var(--ns-size-popover-min);
+  }
+  .ns-filter-bar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ns-space-2);
+  }
+  .ns-filter-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--ns-space-2);
+    margin-inline-start: auto;
+  }
+}

@@ -1,0 +1,59 @@
+---
+title: Containers
+description: Which container to use for which job, and the combinations never to build.
+order: 2
+---
+
+In short: create on a page, edit where you are, and keep dialogs for short tasks and confirmations. Pick the container from the job, not from what is easiest to build.
+
+## Which container for which job
+
+| Use             | When                                                                                                                            | Example                                  |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| Full page       | Creating anything with sections or more than four fields, or anything people link to and come back to                           | New monitor, new flow, role editor       |
+| Tabs            | Sibling views of one object. Each tab has its own URL. At most six, and never steps of a form                                   | Flow: Overview, Runs, Monitors, Settings |
+| Settings tab    | Editing an existing object. It reuses the create form, split into sections that save on their own                               | Monitor settings                         |
+| Side sheet      | Inspecting or quickly editing one row without losing the list. The URL keeps the open row, so it can be shared                  | Run detail from the Runs table           |
+| Dialog          | A short task, up to three fields, that must finish before you move on                                                           | Create API key, invite a member, rename  |
+| Confirm dialog  | A destructive or irreversible action. Name the object and what will be lost. Ask to type the name only when a lot is lost       | Delete flow                              |
+| Popover         | Choosing one value or a filter in place                                                                                         | Status filter, date range                |
+| Inline edit     | Names and descriptions                                                                                                          | Flow title                               |
+| Toast           | Confirming something that just happened, with Undo when possible. Never for an error that needs action: that is an inline alert | Run started                              |
+| Command palette | Going anywhere and running any action from the keyboard                                                                         | ⌘K                                       |
+
+## Components
+
+| Container      | Component                      |
+| -------------- | ------------------------------ |
+| Full page      | `PageHeader` and `FormSection` |
+| Tabs           | `Tabs` with links              |
+| Side sheet     | `Sheet`                        |
+| Dialog         | `Dialog`                       |
+| Confirm dialog | `ConfirmDialog`                |
+| Popover        | `Popover`                      |
+
+<Example component="dialog" name="form" />
+
+## Never
+
+- **No dialog on top of a dialog.** Nest the choice in the first dialog, or move the task to a page.
+- **No tabs inside a dialog.** If it needs tabs, it is a page.
+- **No wizard for something that fits on one page.** Sections on one page let people see everything and jump around.
+- **One primary button per view.** A second competing action is a secondary or ghost button.
+- **Leaving a form with unsaved changes asks first.**
+- **Forms are 640 px at most**; tables and canvases use the full width.
+
+<DoDont
+  do="Create a monitor on its own page, with sections for what to run, the schedule and alerts."
+  dont="Open a dialog with three tabs and a Next button to create a monitor."
+/>
+
+## Decision guide
+
+1. Is it a new object with sections or more than four fields? Full page.
+2. Is it another view of the object you are on? A tab.
+3. Is it a change to an existing object? Its Settings tab, or inline edit for a name.
+4. Is it a quick look or edit of one row in a list? A side sheet.
+5. Is it up to three fields that must finish now? A dialog.
+6. Does it delete or cannot be undone? A confirm dialog, or an undo toast if it can be reversed.
+7. Is it picking one value in place? A popover.

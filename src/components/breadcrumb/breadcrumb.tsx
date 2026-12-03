@@ -1,105 +1,97 @@
-import { useMotionAttributes } from '@/lib/motion';
-import { CaretRightIcon, DotsThreeIcon } from '@phosphor-icons/react';
-import {
-  createElement,
-  type AnchorHTMLAttributes,
-  type ComponentPropsWithRef,
-  type ReactNode,
-  type Ref,
-} from 'react';
+import { DotsThree } from '@phosphor-icons/react';
+import type { ReactNode } from 'react';
 
-import type { ClosedProps } from '@/lib/closed-props';
-import { useLinkComponent, type LinkComponentProps } from '@/provider/design-system-provider';
+import type { NoStyleProps } from '../../lib/types';
+import { useDesignSystem } from '../../provider/provider';
+import { IconButton } from '../button/button';
+import { Menu, MenuItem, MenuLinkItem } from '../menu/menu';
 
-export type BreadcrumbProps = ClosedProps<ComponentPropsWithRef<'nav'>>;
-export type BreadcrumbListProps = ClosedProps<ComponentPropsWithRef<'ol'>>;
-export type BreadcrumbItemProps = ClosedProps<ComponentPropsWithRef<'li'>>;
-export type BreadcrumbLinkProps = ClosedProps<
-  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'children' | 'color'>
-> & {
-  href: string;
-  children: ReactNode;
-  ref?: Ref<HTMLAnchorElement>;
-};
-export type BreadcrumbPageProps = ClosedProps<ComponentPropsWithRef<'span'>>;
-export type BreadcrumbSeparatorProps = ClosedProps<ComponentPropsWithRef<'li'>>;
-export type BreadcrumbEllipsisProps = ClosedProps<ComponentPropsWithRef<'span'>>;
-
-export function Breadcrumb(props: BreadcrumbProps) {
-  return <nav aria-label="breadcrumb" data-slot="breadcrumb" className="min-w-0" {...props} />;
+export interface BreadcrumbItem {
+  /** The name of the page or object: "Checkout flow". Long names are cut with an ellipsis. */
+  label: ReactNode;
+  /** Where the item leads. Omit it on the last item, which is the current page. */
+  href?: string;
 }
 
-export function BreadcrumbList(props: BreadcrumbListProps) {
+export interface BreadcrumbProps extends NoStyleProps {
+  /** The path from the top of the hierarchy to the current page, in order. The last item is the current page. */
+  items: BreadcrumbItem[];
+  /**
+   * Names the navigation landmark for screen readers.
+   * @default 'Breadcrumb'
+   */
+  label?: string;
+  /**
+   * Number of items shown before the middle ones collapse into a "…" menu. The first and the last
+   * two items always stay visible.
+   * @default 4
+   */
+  maxItems?: number;
+}
+
+/** The path to the current page, from workspace down to the object. Each parent is a link. */
+export function Breadcrumb({ items, label = 'Breadcrumb', maxItems = 4 }: BreadcrumbProps) {
+  const { linkComponent: LinkComponent } = useDesignSystem();
+  const collapse = items.length > Math.max(maxItems, 3);
+  const hidden = collapse ? items.slice(1, items.length - 2) : [];
+  const visible = collapse ? [items[0]!, null, ...items.slice(items.length - 2)] : items;
+
   return (
-    <ol
-      data-slot="breadcrumb-list"
-      className="flex flex-wrap items-center gap-1.5 text-sm wrap-break-word text-muted-foreground sm:gap-2.5"
-      {...props}
-    />
-  );
-}
-
-export function BreadcrumbItem(props: BreadcrumbItemProps) {
-  return (
-    <li
-      data-slot="breadcrumb-item"
-      className="inline-flex min-w-0 items-center gap-1.5"
-      {...props}
-    />
-  );
-}
-
-export function BreadcrumbLink(props: BreadcrumbLinkProps) {
-  const motion = useMotionAttributes();
-  const linkComponent = useLinkComponent();
-  const linkProps: LinkComponentProps & { 'data-slot': string } = {
-    'data-slot': 'breadcrumb-link',
-    ...motion,
-    className:
-      'rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30',
-    ...props,
-  };
-  return createElement(linkComponent, linkProps);
-}
-
-export function BreadcrumbPage(props: BreadcrumbPageProps) {
-  return (
-    <span
-      data-slot="breadcrumb-page"
-      role="link"
-      aria-disabled="true"
-      aria-current="page"
-      className="font-normal text-foreground"
-      {...props}
-    />
-  );
-}
-
-export function BreadcrumbSeparator({ children, ...props }: BreadcrumbSeparatorProps) {
-  return (
-    <li
-      data-slot="breadcrumb-separator"
-      role="presentation"
-      aria-hidden="true"
-      className="[&>svg]:size-3.5"
-      {...props}
-    >
-      {children ?? <CaretRightIcon />}
-    </li>
-  );
-}
-
-export function BreadcrumbEllipsis(props: BreadcrumbEllipsisProps) {
-  return (
-    <span
-      data-slot="breadcrumb-ellipsis"
-      role="presentation"
-      aria-hidden="true"
-      className="flex size-5 items-center justify-center [&>svg]:size-4"
-      {...props}
-    >
-      <DotsThreeIcon />
-      <span className="sr-only">More</span>
-    </span>
+    <nav className="ns-breadcrumb" aria-label={label}>
+      <ol className="ns-breadcrumb-list">
+        {visible.map((item, index) => {
+          const last = index === visible.length - 1;
+          return (
+            <li key={index} className="ns-breadcrumb-item">
+              {item === null ? (
+                <Menu
+                  trigger={
+                    <IconButton
+                      icon={<DotsThree weight="bold" />}
+                      label="Show hidden levels"
+                      size="sm"
+                    />
+                  }
+                >
+                  {hidden.map((hiddenItem, hiddenIndex) =>
+                    hiddenItem.href ? (
+                      <MenuLinkItem key={hiddenIndex} href={hiddenItem.href}>
+                        {hiddenItem.label}
+                      </MenuLinkItem>
+                    ) : (
+                      <MenuItem key={hiddenIndex} disabled>
+                        {hiddenItem.label}
+                      </MenuItem>
+                    ),
+                  )}
+                </Menu>
+              ) : last || !item.href ? (
+                <span
+                  className="ns-breadcrumb-label"
+                  data-current={last || undefined}
+                  aria-current={last ? 'page' : undefined}
+                  title={typeof item.label === 'string' ? item.label : undefined}
+                >
+                  {item.label}
+                </span>
+              ) : (
+                <LinkComponent
+                  href={item.href}
+                  className="ns-breadcrumb-link ns-focus-ring"
+                  title={typeof item.label === 'string' ? item.label : undefined}
+                >
+                  {item.label}
+                </LinkComponent>
+              )}
+              {last ? null : (
+                <span className="ns-breadcrumb-separator" aria-hidden="true">
+                  /
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

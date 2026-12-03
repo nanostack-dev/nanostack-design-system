@@ -1,0 +1,15 @@
+/* Entry of dist/styles.css.
+   Layer order: the first declaration of a layer fixes its place. Loaded before Tailwind,
+   this line puts preflight (base) below Field and utilities above it. Loaded after
+   Tailwind, preflight is still below Field, but Field's layers land above utilities; so
+   products import layers.css (the same statement) before tailwindcss.
+   Unlayered CSS beats every layer: a product's global element rules (a, button, table)
+   belong in @layer base, or they restyle components. */
+@layer theme, base, ns.tokens, ns.base, ns.components, components, utilities;
+
+@import './tokens.css';
+@import './base.css';
+@import './control.css';
+@import './popup.css';
+@import './components.css';
+@import './forced-colors.css';

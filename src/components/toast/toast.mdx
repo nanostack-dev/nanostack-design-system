@@ -1,0 +1,20 @@
+## Behaviour
+
+`DesignSystemProvider` renders the toast region, so any component inside it can call `useToast()`. Up to three toasts show at once, stacked in the bottom corner; hovering expands the stack and pauses the timers.
+
+<Example name="undo" />
+
+`promise()` shows a loading toast that turns into success or failure, so a background task needs one call:
+
+<Example name="promise" />
+
+## Best practices
+
+<DoDont
+  do="Offer Undo instead of a confirmation when the action can be reversed."
+  dont="Use a toast for an error the person must fix; show an inline alert where the problem is."
+/>
+<DoDont
+  do="Keep it to a few words and one action."
+  dont="Put links or several buttons in a toast."
+/>

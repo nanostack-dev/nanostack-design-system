@@ -1,0 +1,101 @@
+@layer ns.components {
+  .ns-avatar {
+    --_d: var(--ns-size-control-md);
+    --_data: var(--ns-color-data-1);
+    --_bg: color-mix(in oklab, var(--_data) 16%, var(--ns-color-bg-surface));
+    --_fg: color-mix(in oklab, var(--_data) 45%, var(--ns-color-fg-default));
+    --_font: var(--ns-font-size-sm);
+    --_radius: var(--ns-radius-full);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    inline-size: var(--_d);
+    block-size: var(--_d);
+    border-radius: var(--_radius);
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--_font);
+    font-weight: var(--ns-font-weight-semibold);
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+
+    &[data-size='xs'] {
+      --_d: var(--ns-size-control-xs);
+      --_font: var(--ns-font-size-xs);
+    }
+    &[data-size='sm'] {
+      --_d: var(--ns-size-control-sm);
+      --_font: var(--ns-font-size-xs);
+    }
+    &[data-size='lg'] {
+      --_d: var(--ns-size-control-lg);
+      --_font: var(--ns-font-size-md);
+    }
+
+    &[data-shape='square'] {
+      --_radius: var(--ns-radius-md);
+    }
+    &[data-shape='square'][data-size='xs'] {
+      --_radius: var(--ns-radius-xs);
+    }
+    &[data-shape='square'][data-size='sm'] {
+      --_radius: var(--ns-radius-sm);
+    }
+
+    &[data-colour='2'] {
+      --_data: var(--ns-color-data-2);
+    }
+    &[data-colour='3'] {
+      --_data: var(--ns-color-data-3);
+    }
+    &[data-colour='4'] {
+      --_data: var(--ns-color-data-4);
+    }
+    &[data-colour='5'] {
+      --_data: var(--ns-color-data-5);
+    }
+    &[data-colour='6'] {
+      --_data: var(--ns-color-data-6);
+    }
+  }
+  .ns-avatar-image {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .ns-avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .ns-avatar-group {
+    display: inline-flex;
+    align-items: center;
+
+    & > .ns-avatar {
+      box-shadow: 0 0 0 2px var(--ns-color-bg-surface);
+    }
+    & > .ns-avatar + .ns-avatar {
+      margin-inline-start: calc(-1 * var(--ns-space-2));
+    }
+    &[data-size='xs'] > .ns-avatar + .ns-avatar {
+      margin-inline-start: calc(-1 * var(--ns-space-1));
+    }
+  }
+  .ns-avatar-overflow {
+    --_bg: var(--ns-color-bg-subtle);
+    --_fg: var(--ns-color-fg-muted);
+
+    font-variant-numeric: tabular-nums;
+  }
+}

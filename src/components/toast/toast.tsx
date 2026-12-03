@@ -1,201 +1,221 @@
-import { useMaterialAttributes } from '@/lib/material';
-import { useMotionAttributes } from '@/lib/motion';
-import { Toast as ToastPrimitive } from '@base-ui/react/toast';
-import {
-  CheckCircleIcon,
-  InfoIcon,
-  SpinnerIcon,
-  WarningIcon,
-  XCircleIcon,
-  XIcon,
-  type Icon,
-} from '@phosphor-icons/react';
-import { cva } from 'class-variance-authority';
-import type { MouseEventHandler, ReactNode } from 'react';
+import { Toast as BaseToast } from '@base-ui/react/toast';
+import { CheckCircle, Info, Warning, WarningOctagon, X } from '@phosphor-icons/react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
-import { buttonStyles } from '@/components/button/button';
-import { cn } from '@/lib/utils';
+import type { NoStyleProps, StatusTone } from '../../lib/types';
 
-export type ToastType = 'success' | 'error' | 'warning' | 'info' | 'loading';
+export type ToastTone = StatusTone;
 
-export type ToastActionOptions = {
-  children: ReactNode;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
-  disabled?: boolean;
-  'aria-label'?: string;
-};
-
-export type ToastOptions = {
-  id?: string;
-  type?: ToastType;
-  title?: ReactNode;
+export interface ToastOptions {
+  /** What happened, in a few words: "Run started". */
+  title: ReactNode;
+  /** One sentence of detail, such as the object's name. */
   description?: ReactNode;
-  timeout?: number;
-  priority?: 'low' | 'high';
-  actionProps?: ToastActionOptions;
-  onClose?: () => void;
-  onRemove?: () => void;
-};
-
-export type ToastUpdateOptions = Omit<ToastOptions, 'id'>;
-
-export type ToastPromiseOptions<Value> = {
-  loading: string | ToastUpdateOptions;
-  success: string | ToastUpdateOptions | ((result: Value) => string | ToastUpdateOptions);
-  error: string | ToastUpdateOptions | ((error: unknown) => string | ToastUpdateOptions);
-};
-
-export type ToastManager = {
-  add: (options: ToastOptions) => string;
-  close: (id?: string) => void;
-  update: (id: string, options: ToastUpdateOptions) => void;
-  promise: <Value>(promise: Promise<Value>, options: ToastPromiseOptions<Value>) => Promise<Value>;
-};
-
-export type ToasterProps = {
-  children?: ReactNode;
-  timeout?: number;
-  limit?: number;
-};
-
-const toastManager = ToastPrimitive.createToastManager();
-
-/**
- * The toast manager. Every toast, `type: 'error'` included, defaults to
- * `priority: 'low'` (polite). Base UI renders a `priority: 'high'` toast as an
- * `alertdialog` that is `aria-hidden` until it is focused but stays in the tab
- * order, which fails axe `aria-hidden-focus`. Opt in only for a failure the user
- * must hear at once, and check that screen with axe.
- */
-export const toast: ToastManager = toastManager;
-
-type ToastTone = 'neutral' | 'critical' | 'success' | 'warning' | 'info';
-
-const toneOfType: Record<ToastType, ToastTone> = {
-  success: 'success',
-  error: 'critical',
-  warning: 'warning',
-  info: 'info',
-  loading: 'neutral',
-};
-
-const iconOfType: Record<ToastType, Icon> = {
-  success: CheckCircleIcon,
-  error: XCircleIcon,
-  warning: WarningIcon,
-  info: InfoIcon,
-  loading: SpinnerIcon,
-};
-
-const toastIconClasses = cva('flex shrink-0 [&_svg]:pointer-events-none [&_svg]:size-4', {
-  variants: {
-    tone: {
-      neutral: 'text-muted-foreground',
-      critical: 'text-destructive-on-tint',
-      success: 'text-success-on-tint',
-      warning: 'text-warning-on-tint',
-      info: 'text-info-on-tint',
-    },
-  },
-});
-
-function isToastType(type: string | undefined): type is ToastType {
-  return type !== undefined && type in toneOfType;
+  /**
+   * Meaning. `critical` is for a failure people should know about; an error that needs action
+   * belongs in an inline `Alert` instead.
+   * @default 'neutral'
+   */
+  tone?: ToastTone;
+  /** One action, usually Undo. The toast closes after it runs. */
+  action?: { label: string; onClick: () => void };
+  /**
+   * Milliseconds before it closes on its own; 0 keeps it until dismissed. Toasts with an action
+   * stay 8 seconds by default so people can reach it.
+   * @default 5000
+   */
+  duration?: number;
+  /** Reuses an id to update a toast in place instead of stacking a new one. */
+  id?: string;
 }
 
-function ToastIcon({ type }: { type: string | undefined }) {
-  const motion = useMotionAttributes();
-  if (!isToastType(type)) return null;
-  const IconComponent = iconOfType[type];
-  const tone = toneOfType[type];
+export interface ToastPromiseMessages<Value> {
+  /** Shown while the promise runs. */
+  loading: ToastOptions;
+  /** Shown when it resolves. */
+  success: ToastOptions | ((value: Value) => ToastOptions);
+  /** Shown when it rejects. */
+  error: ToastOptions | ((error: unknown) => ToastOptions);
+}
+
+export interface ToastApi {
+  /** Shows a toast and returns its id. */
+  show: (options: ToastOptions) => string;
+  /** Closes one toast, or all of them without an id. */
+  close: (id?: string) => void;
+  /** Shows a loading toast that turns into success or error when the promise settles. */
+  promise: <Value>(
+    promise: Promise<Value>,
+    messages: ToastPromiseMessages<Value>,
+  ) => Promise<Value>;
+}
+
+function newId() {
+  return `ns-toast-${Math.random().toString(36).slice(2)}`;
+}
+
+/** Maps our options to Base UI's. `closeId` is the toast the action closes: the one on screen. */
+function toBase(options: ToastOptions, close: (id: string) => void, closeId?: string) {
+  const tone = options.tone ?? 'neutral';
+  const id = options.id ?? closeId ?? newId();
+  const target = closeId ?? id;
+  return {
+    id,
+    title: options.title,
+    description: options.description,
+    type: tone,
+    data: { tone },
+    timeout: options.duration ?? (options.action ? 8000 : 5000),
+    priority: tone === 'critical' ? ('high' as const) : ('low' as const),
+    actionProps: options.action
+      ? {
+          children: options.action.label,
+          onClick: () => {
+            options.action?.onClick();
+            close(target);
+          },
+        }
+      : undefined,
+  };
+}
+
+/**
+ * Builds the stable API. Base UI's provider subscribes to the manager in an effect, which runs
+ * after the effects of its children, so a toast shown from a child's mount effect would be lost.
+ * Calls made before `flush` are queued and replayed in order.
+ */
+function createApi(manager: ReturnType<typeof BaseToast.createToastManager>) {
+  let ready = false;
+  const queue: Array<() => void> = [];
+  const run = (task: () => void) => (ready ? task() : void queue.push(task));
+  const close = (id?: string) => run(() => manager.close(id));
+  const api: ToastApi = {
+    show: (options) => {
+      const toast = toBase(options, close);
+      run(() => manager.add(toast));
+      return toast.id;
+    },
+    close,
+    promise: (promise, messages) => {
+      // One id for the whole life of the toast, so the success and error toasts' action closes it.
+      const id = messages.loading.id ?? newId();
+      const settled = (options: ToastOptions) => {
+        const { id: _id, ...rest } = toBase(options, close, id);
+        return rest;
+      };
+      const start = () =>
+        manager.promise(promise, {
+          loading: { ...toBase({ ...messages.loading, id }, close, id), timeout: 0 },
+          success: (value) =>
+            settled(
+              typeof messages.success === 'function' ? messages.success(value) : messages.success,
+            ),
+          error: (error) =>
+            settled(typeof messages.error === 'function' ? messages.error(error) : messages.error),
+        });
+      if (ready) return start();
+      queue.push(() => void start().catch(() => {}));
+      return promise;
+    },
+  };
+  const flush = () => {
+    ready = true;
+    queue.splice(0).forEach((task) => task());
+  };
+  return { api, flush };
+}
+
+const ToastApiContext = createContext<ToastApi | null>(null);
+
+/**
+ * Shows toasts from anywhere inside `DesignSystemProvider`. The returned object is stable: it is
+ * safe in effect dependency lists and never re-renders its caller when toasts change.
+ */
+export function useToast(): ToastApi {
+  const api = useContext(ToastApiContext);
+  if (!api) throw new Error('useToast must be used inside DesignSystemProvider.');
+  return api;
+}
+
+const ICONS: Record<ToastTone, ReactNode> = {
+  neutral: null,
+  info: <Info weight="fill" />,
+  success: <CheckCircle weight="fill" />,
+  warning: <Warning weight="fill" />,
+  critical: <WarningOctagon weight="fill" />,
+};
+
+function ToastList() {
+  const { toasts } = BaseToast.useToastManager();
+  return toasts.map((toast) => {
+    const tone = (toast.data as { tone?: ToastTone } | undefined)?.tone ?? 'neutral';
+    return (
+      <BaseToast.Root key={toast.id} toast={toast} className="ns-toast" data-tone={tone}>
+        <BaseToast.Content className="ns-toast-content">
+          {ICONS[tone] ? (
+            <span className="ns-toast-icon" aria-hidden="true">
+              {ICONS[tone]}
+            </span>
+          ) : null}
+          <div className="ns-toast-text">
+            <BaseToast.Title className="ns-toast-title" />
+            <BaseToast.Description className="ns-toast-description" />
+          </div>
+          {toast.actionProps ? (
+            <BaseToast.Action className="ns-toast-action ns-focus-ring" />
+          ) : null}
+          <BaseToast.Close className="ns-toast-close ns-focus-ring" aria-label="Dismiss">
+            <X aria-hidden="true" />
+          </BaseToast.Close>
+        </BaseToast.Content>
+      </BaseToast.Root>
+    );
+  });
+}
+
+export interface ToasterProps extends NoStyleProps {
+  /** Portal container, from the provider. */
+  container?: HTMLElement;
+}
+
+/**
+ * The toast region. `DesignSystemProvider` renders it; products do not.
+ * @internal
+ */
+export function Toaster({ container }: ToasterProps) {
   return (
-    <span
-      data-slot="toast-icon"
-      data-type={type}
-      data-tone={tone}
-      className={toastIconClasses({ tone })}
-      {...motion}
-    >
-      <IconComponent aria-hidden className={type === 'loading' ? 'animate-spin' : undefined} />
-    </span>
+    <BaseToast.Portal container={container}>
+      <BaseToast.Viewport className="ns-toast-viewport">
+        <ToastList />
+      </BaseToast.Viewport>
+    </BaseToast.Portal>
   );
 }
 
-const toastRootClasses = cn(
-  'group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
-  '[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]',
-  'h-(--height) [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))]',
-  "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
-  'data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]',
-  'data-limited:opacity-0 data-starting-style:[transform:translateY(150%)]',
-  '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:[transform:translateY(150%)]',
-  'data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]',
-  'data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]',
-  'data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]',
-  'data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]',
-  'data-expanded:data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-movement-y)+150%))]',
-  'data-expanded:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]',
-  'data-expanded:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-movement-x)+150%))_translateY(var(--offset-y))]',
-  'data-expanded:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-movement-y)-150%))]',
-);
-
-function ToastList() {
-  const motion = useMotionAttributes();
-  const material = useMaterialAttributes();
-  const { toasts } = ToastPrimitive.useToastManager();
-  return toasts.map((toastItem) => (
-    <ToastPrimitive.Root
-      key={toastItem.id}
-      toast={toastItem}
-      data-slot="toast"
-      className={toastRootClasses}
-      {...motion}
-      {...material}
-    >
-      <ToastPrimitive.Content
-        data-slot="toast-content"
-        className="flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity data-behind:opacity-0 data-expanded:opacity-100"
-        {...motion}
-      >
-        <ToastIcon type={toastItem.type} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <ToastPrimitive.Title data-slot="toast-title" className="text-sm font-medium" />
-          <ToastPrimitive.Description
-            data-slot="toast-description"
-            className="text-sm text-muted-foreground"
-          />
-        </div>
-        <ToastPrimitive.Action
-          data-slot="toast-action"
-          className={cn(buttonStyles({ variant: 'outline', size: 'sm' }), 'shrink-0')}
-        />
-        <ToastPrimitive.Close
-          data-slot="toast-close"
-          aria-label="Close toast"
-          className={cn(
-            buttonStyles({ variant: 'ghost', size: 'sm', iconOnly: true }),
-            "relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
-          )}
-        >
-          <XIcon aria-hidden />
-        </ToastPrimitive.Close>
-      </ToastPrimitive.Content>
-    </ToastPrimitive.Root>
-  ));
+export interface ToastProviderProps {
+  /** The app. */
+  children: ReactNode;
+  /**
+   * Most toasts shown at once; older ones collapse behind.
+   * @default 3
+   */
+  limit?: number;
 }
 
-export function Toaster({ children, timeout, limit }: ToasterProps) {
+/**
+ * Holds the toast queue. `DesignSystemProvider` renders it; products do not.
+ * @internal
+ */
+export function ToastProvider({ children, limit = 3 }: ToastProviderProps) {
+  const [manager] = useState(() => BaseToast.createToastManager());
+  const [{ api, flush }] = useState(() => createApi(manager));
+  // Runs after Base UI's provider has subscribed to the manager (children's effects run first).
+  useEffect(flush, [flush]);
   return (
-    <ToastPrimitive.Provider toastManager={toastManager} timeout={timeout} limit={limit}>
-      {children}
-      <ToastPrimitive.Portal data-slot="toast-portal">
-        <ToastPrimitive.Viewport
-          data-slot="toast-viewport"
-          className="pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto w-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full"
-        >
-          <ToastList />
-        </ToastPrimitive.Viewport>
-      </ToastPrimitive.Portal>
-    </ToastPrimitive.Provider>
+    <ToastApiContext.Provider value={api}>
+      <BaseToast.Provider limit={limit} toastManager={manager}>
+        {children}
+      </BaseToast.Provider>
+    </ToastApiContext.Provider>
   );
 }

@@ -1,6 +1,6 @@
 # 0002: Ship glass as an opt-in material, set on the provider
 
-Status: accepted, 2026-11-16. Ships in 0.3.0.
+Status: accepted, 2026-11-16. Ships in 0.3.0. Superseded by [0005](0005-rebuild-as-field.md) in 1.0.0-beta.0: the glass material is removed.
 
 ## Context
 

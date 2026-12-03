@@ -1,0 +1,73 @@
+@layer ns.components {
+  .ns-alert {
+    --_bg: var(--ns-color-bg-subtle);
+    --_icon: var(--ns-color-fg-muted);
+    --_title: var(--ns-color-fg-default);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ns-space-3);
+    padding: var(--ns-space-3) var(--ns-space-4);
+    border-radius: var(--ns-radius-md);
+    background: var(--_bg);
+    color: var(--ns-color-fg-default);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+
+    &[data-tone='info'] {
+      --_bg: var(--ns-color-info-soft);
+      --_icon: var(--ns-color-info-solid);
+      --_title: var(--ns-color-info-text);
+    }
+    &[data-tone='success'] {
+      --_bg: var(--ns-color-success-soft);
+      --_icon: var(--ns-color-success-solid);
+      --_title: var(--ns-color-success-text);
+    }
+    &[data-tone='warning'] {
+      --_bg: var(--ns-color-warning-soft);
+      --_icon: var(--ns-color-warning-text);
+      --_title: var(--ns-color-warning-text);
+    }
+    &[data-tone='critical'] {
+      --_bg: var(--ns-color-critical-soft);
+      --_icon: var(--ns-color-critical-solid);
+      --_title: var(--ns-color-critical-text);
+    }
+  }
+  .ns-alert-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    block-size: var(--ns-font-line-height-md);
+    color: var(--_icon);
+    font-size: var(--ns-size-icon-lg);
+  }
+  .ns-alert-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--ns-space-1);
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .ns-alert-title {
+    margin: 0;
+    color: var(--_title);
+    font-weight: var(--ns-font-weight-semibold);
+  }
+  .ns-alert-description {
+    color: var(--ns-color-fg-default);
+  }
+  .ns-alert-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ns-space-2);
+    margin-block-start: var(--ns-space-2);
+  }
+  .ns-alert-dismiss {
+    flex-shrink: 0;
+    margin-block: calc(-1 * var(--ns-space-1));
+    margin-inline-end: calc(-1 * var(--ns-space-2));
+  }
+}

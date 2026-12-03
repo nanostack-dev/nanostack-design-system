@@ -1,0 +1,40 @@
+---
+import Docs from '../layouts/Docs.astro';
+import TokenTable from '../components/TokenTable.astro';
+
+const sections = [
+  { id: 'color', title: 'Colour', intro: 'Semantic roles, with their light and dark values. Components read these, never the scales.', groups: [
+    ['color.bg', 'Backgrounds'], ['color.fg', 'Text and icons'], ['color.border', 'Borders'], ['color.accent', 'Accent'],
+    ['color.critical', 'Critical'], ['color.success', 'Success'], ['color.warning', 'Warning'], ['color.info', 'Info'], ['color.data', 'Data series'],
+  ] },
+  { id: 'space', title: 'Spacing', intro: 'A 4 px grid. Layout props take the keys: `gap={4}` is 16 px.', groups: [['space', '']] },
+  { id: 'size', title: 'Sizes', intro: 'Control and row heights change with density; containers, dialogs, popovers and columns are fixed widths.', groups: [['size', ''], ['layout', 'Layout']] },
+  { id: 'radius', title: 'Radius', intro: 'Small for controls, large for cards and popups, full for pills.', groups: [['radius', '']] },
+  { id: 'shadow', title: 'Shadows', intro: 'Four elevations. Dark themes lean on borders more than shadows.', groups: [['shadow', '']] },
+  { id: 'typography', title: 'Typography', intro: 'Instrument Sans for text, Geist Mono for code and numbers.', groups: [['font', '']] },
+  { id: 'motion', title: 'Motion', intro: 'Durations go to zero under reduced motion, so components need no media query.', groups: [['duration', 'Durations'], ['easing', 'Easings']] },
+  { id: 'focus', title: 'Focus', intro: 'The ring every focusable element shows.', groups: [['focus', '']] },
+  { id: 'layers', title: 'Layers and breakpoints', intro: 'Stacking order for floating layers, and the widths media queries may use.', groups: [['z', 'Z-index'], ['breakpoint', 'Breakpoints']] },
+];
+const headings = sections.map((section) => ({ depth: 2, slug: section.id, text: section.title }));
+---
+<Docs title="Tokens" description="Every public design token, its CSS variable and its value." markdown="tokens.md" headings={headings}>
+  <p class="eyebrow">Reference</p>
+  <h1 class="page-title">Tokens</h1>
+  <p class="lead">
+    The values behind every component, as <code>--ns-*</code> CSS variables. Products read them through components and the
+    Tailwind theme; a value that is missing here is a token change in the design system, never a literal in a product.
+  </p>
+  {sections.map((section) => (
+    <>
+      <h2 id={section.id}>{section.title}</h2>
+      <p set:html={section.intro.replace(/`([^`]+)`/g, '<code>$1</code>')} />
+      {section.groups.map(([prefix, label]) => (
+        <>
+          {label && <h3>{label}</h3>}
+          <TokenTable prefix={prefix} />
+        </>
+      ))}
+    </>
+  ))}
+</Docs>

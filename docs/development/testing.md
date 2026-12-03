@@ -1,66 +1,35 @@
 # Testing
 
-[CI](../../.github/workflows/ci.yml) and [release verification](../../.github/workflows/release.yml) run the project gates:
+[CI](../../.github/workflows/ci.yml) and [release verification](../../.github/workflows/release.yml) run the gates that `pnpm check` runs locally:
 
 ```sh
-pnpm lint
+pnpm lint            # ESLint, Prettier, check:tokens, check:css, check:components
 pnpm typecheck
-pnpm test
-pnpm build
-pnpm test:package
-pnpm build-storybook
-pnpm test:motion
+pnpm docs:api --check
+pnpm test            # Vitest in Chromium: component tests and the example suite
+pnpm test:package    # build, pack, and check what consumers get
+pnpm website:build   # the documentation site
 ```
 
-CI runs them as Dagger checks (`dagger check`, [dagger.toml](../../dagger.toml)) in the Playwright image the checks pin: `lint`, `typecheck`, `test-light` and `test-dark` (`pnpm test`, one Vitest project each), `package` (build and `test:package`) and `storybook-motion` (`build-storybook` and `test:motion`). Each check job gets its own runner, because the browser suites time out when they share 4 vCPUs with the builds; the `verify` job is green only when all of them are. Run one with `dagger check --check=test-dark`. Run `dagger check` locally for exactly that; install the pinned CLI with `curl -fsSL https://dl.dagger.io/dagger/install.sh | DAGGER_VERSION=1.0.0-beta.24 BIN_DIR=~/.local/bin sh`. Release verification still runs the pnpm commands.
+## What each check guards
 
-`pnpm test` executes Storybook play and accessibility tests in Chromium, once per light/dark theme. `pnpm test:package` verifies packed exports, the closed API, consumer types and consumer Tailwind output. Pages also requires `pnpm build-storybook`.
+| Check              | Fails when                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `check:tokens`     | Generated primitives or token outputs are stale; a contrast or distinctness pair is under its minimum in any of four themes; light and dark, or comfortable and compact, define different names, or a contrast overlay overrides a name its base lacks; a semantic theme has a raw colour; a public token name changed without updating `tokens/names.lock`                                                        |
+| `check:css`        | Component CSS has a raw or named colour (system colours only inside `forced-colors`), a raw length (`rem`, `ch` and `lh` included), duration, easing, weight keyword or z-index, a media query off the breakpoint tokens, a non-`ns-` class, `!important` or `transition: all`, or a rule outside `@layer ns.components`                                                                                           |
+| `check:components` | A folder misses a part; metadata is invalid or disagrees with the files; an example is not listed or imports outside the package (any import form); guidance headings are out of order; the implementation uses `forwardRef`, `asChild` or a router; a component's props type allows `className` or `style` (checked with the TypeScript compiler); a Base UI `Portal` has no `container`; `src/index.ts` is stale |
+| `docs:api --check` | An own prop has no JSDoc description                                                                                                                                                                                                                                                                                                                                                                               |
+| `test`             | A component test fails; axe reports a violation for any example in light, dark, light higher-contrast or dark higher-contrast; or axe reports a violation in an open overlay (`src/test/overlays.test.tsx` opens every Dialog, Sheet, Menu, Select, Combobox, Popover, Tooltip, Toast and the CommandPalette in the four themes)                                                                                   |
+| `test:package`     | An export is missing from the tarball, the tarball ships tests or examples, `styles.css` lacks a component or still has nesting, `llms/` lacks a component, the tarball installed into a temporary project fails to import or its types fail a consumer `tsc` check, or a script test (`scripts/test/*.test.mjs`: the ESLint plugin, the CSS, contract and token checks) fails                                     |
 
-During iteration, select the affected component with `pnpm exec vitest run src/components/<name>`. Overlay content renders in portals, so query it through `screen` and async role/name lookups. Cover keyboard, focus return and observable callbacks rather than implementation details. Stories and blocks import public barrels.
+Run the script tests alone with `node --test scripts/test/*.test.mjs` (a glob: `node --test scripts/test/` fails on Node 24 with "Cannot find module"). The ESLint test imports the built plugin from `dist/`; build first, or set `NS_ESLINT_PLUGIN=src/eslint/index.ts`.
 
-Every story runs in the default palette (Tide). Run the suite in another palette with `STORYBOOK_PALETTE=<id> pnpm test` before a release that changes tokens or a palette ([theming](../technical/theming.md)).
+## Writing tests
 
-## Token and contrast checks
+Component tests cover the keyboard path, roles and names, and every callback prop. Import from `@nanostackorg/design-system` like a product, and `userEvent` from `vitest/browser`. Wrap overlays in `DesignSystemProvider` so their portal exists. Do not test rendering or contrast: the example suite does, for every example.
 
-`pnpm lint` also runs three scripts, so CI and release verification run them too.
+Content that varies (long names, unbroken strings, empty values, big numbers) belongs in a `worst-case.tsx` example, so the website shows it and axe checks it.
 
-| Script                                     | Data file                        | Fails when                                                                                                                                                                                                                                           |
-| ------------------------------------------ | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `node scripts/check-tokens.mjs`            | `tokens.lock.json`               | A `:root` token has no `.dark` value (theme-independent ones are listed in the script); a palette block lacks a token the reference block has; a locked token is gone; a new token is unlocked; `palettes.ts` and `palettes.json` list different ids |
-| `node scripts/check-contrast.mjs`          | `contrast-pairs.json`            | A named token pair is below its minimum in any palette, mode or contrast level                                                                                                                                                                       |
-| `node scripts/generate-themes.mjs --check` | `src/blocks/theme/palettes.json` | The generated theme region of `src/styles.css` differs from what the inputs produce ([theming](../technical/theming.md))                                                                                                                             |
+## Visual evidence
 
-- A new token: run `node scripts/check-tokens.mjs --write` and commit the lock. The lock holds sorted names, so a value change does not touch it.
-- A removed token is a breaking change. Follow the [deprecation path](../research/versioning-and-deprecation-proposal.md). Run `--write` only for a removal that `CHANGELOG.md` records.
-- A contrast pair has `fg`, `bg`, `min` (4.5 for text, 3 for large text and non-text) and `reason`. A tint pair adds `bgAlpha` and `over`. Add a pair when you add a text or control token. Fix a failing pair in `src/styles.css`, never by lowering `min`.
-
-## Upstream drift
-
-`pnpm shadcn:update --check` compares each owned component with the current shadcn output and changes no file.
-
-| Exit code | Meaning                                 |
-| --------- | --------------------------------------- |
-| 0         | Every component matches upstream        |
-| 2         | At least one component changed upstream |
-| 1         | An error (for example a failed fetch)   |
-
-It prints one summary line. The [upstream drift workflow](../../.github/workflows/upstream-drift.yml) runs it every week, keeps one open issue titled "shadcn upstream changed" while the exit code is 2, and closes the issue on exit 0. Merge a change with `pnpm shadcn:update <name>`.
-
-## Hostile-data review
-
-For a new or changed component/block, use the installed `break-ui` skill when available. The standalone procedure is:
-
-1. Exercise long labels, unbreakable text, empty/missing optional values, one item and large collections where applicable.
-2. Exercise relevant disabled, invalid, loading, overflow and narrow-viewport states in both themes. Check keyboard access, focus, accessible names and contrast.
-3. Persist representative cases as `WorstCase`, `Empty` and `One` stories beside normal demos; add play assertions for meaningful behavior.
-4. Fix broken behavior and unusable presentation in the same PR. Record remaining fragile cases and open product decisions in the PR body.
-
-Rendered UI changes need before/after image pairs with the same viewport, theme and data. Keep files in ignored `.ui-craft/` and attach them to the PR. Token changes also need contrast checks and light/dark evidence. Story usage docs must explain when to select each variation and include known misuses.
-
-Documentation-only changes need formatting, local link validation and `git diff --check`; runtime tests are the existing project gates, rather than newly invented tests for prose.
-
-## Motion regression
-
-`pnpm test:motion` serves the built Storybook on an owned ephemeral port and verifies pointer, keyboard, focus return, rapid disclosure reversal, disabled controls, live tabs/progress, toast dismissal, immediate palettes, sidebar/backdrop frequency policy, select feedback and direct drawer dragging on mobile (392×850), tablet (768×1024) and desktop (1440×900) Chromium. Each profile runs both themes and both device motion preferences: 12 journeys, no retries or skips. `pnpm test` also runs Foundations/Motion play and accessibility tests in both themes.
-
-Use `pnpm test:motion -- --review` for native-size videos and screenshots in ignored `.ui-craft/motion-review/`. Review-only reading holds do not change correctness waits. Before/after evidence uses identical fixtures, themes and viewports against the PR base and feature source. The built-storybook command closes its browser and HTTP server in `finally`; a failed run writes a screenshot and partial result manifest.
+Rendered changes need before/after screenshots at the same viewport, theme and data, attached to the PR with `gh pr create --attach`. Never commit them. The website shows every example in every theme through the header switches, which is the fastest way to capture them.

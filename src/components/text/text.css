@@ -1,0 +1,84 @@
+@layer ns.components {
+  .ns-text {
+    margin: 0;
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+    color: var(--ns-color-fg-default);
+    overflow-wrap: anywhere;
+
+    /* Nested Text inherits size, colour and weight unless it sets its own.
+       Must stay before the data-attribute rules, which have the same specificity. */
+    & & {
+      font-size: inherit;
+      line-height: inherit;
+      color: inherit;
+      font-weight: inherit;
+    }
+
+    &[data-size='md'] {
+      font-size: var(--ns-font-size-md);
+      line-height: var(--ns-font-line-height-md);
+    }
+    &[data-size='xs'] {
+      font-size: var(--ns-font-size-xs);
+      line-height: var(--ns-font-line-height-xs);
+    }
+    &[data-size='sm'] {
+      font-size: var(--ns-font-size-sm);
+      line-height: var(--ns-font-line-height-sm);
+    }
+    &[data-size='lg'] {
+      font-size: var(--ns-font-size-lg);
+      line-height: var(--ns-font-line-height-lg);
+    }
+
+    &[data-tone='muted'] {
+      color: var(--ns-color-fg-muted);
+    }
+    &[data-tone='subtle'] {
+      color: var(--ns-color-fg-subtle);
+    }
+    &[data-tone='accent'] {
+      color: var(--ns-color-accent-text);
+    }
+    &[data-tone='critical'] {
+      color: var(--ns-color-critical-text);
+    }
+    &[data-tone='success'] {
+      color: var(--ns-color-success-text);
+    }
+    &[data-tone='warning'] {
+      color: var(--ns-color-warning-text);
+    }
+    &[data-tone='info'] {
+      color: var(--ns-color-info-text);
+    }
+
+    &[data-tone='default'] {
+      color: var(--ns-color-fg-default);
+    }
+    &[data-weight='regular'] {
+      font-weight: var(--ns-font-weight-regular);
+    }
+    &[data-weight='medium'] {
+      font-weight: var(--ns-font-weight-medium);
+    }
+    &[data-weight='semibold'] {
+      font-weight: var(--ns-font-weight-semibold);
+    }
+
+    &[data-mono] {
+      font-family: var(--ns-font-family-mono);
+      font-size: 0.93em;
+    }
+    &[data-tabular] {
+      font-variant-numeric: tabular-nums;
+    }
+    &[data-truncate] {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow-wrap: normal;
+    }
+  }
+}

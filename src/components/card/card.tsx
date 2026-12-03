@@ -1,122 +1,100 @@
-import type { Icon } from '@phosphor-icons/react';
-import { cva } from 'class-variance-authority';
-import type { ComponentPropsWithRef } from 'react';
+import { useId, type ReactNode } from 'react';
 
-import type { ClosedProps } from '@/lib/closed-props';
-import { useMaterialAttributes } from '@/lib/material';
-import { cn } from '@/lib/utils';
+import { cx } from '../../lib/cx';
+import type { ClosedProps } from '../../lib/types';
+import { useDesignSystem } from '../../provider/provider';
+import { Heading } from '../heading/heading';
 
-export type CardVariant = 'solid' | 'outline' | 'soft';
-export type CardSize = 'sm' | 'md';
-export type CardTitleSize = 'sm' | 'md' | 'lg';
-
-const cardClasses = cva(
-  'group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-4xl py-(--card-spacing) text-sm text-card-foreground has-[>img:first-child]:pt-0 *:[img:first-child]:rounded-t-4xl *:[img:last-child]:rounded-b-4xl',
-  {
-    variants: {
-      variant: {
-        solid: 'bg-card shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10',
-        outline: 'border border-border bg-card',
-        soft: 'bg-muted/50',
-      },
-      size: {
-        sm: '[--card-spacing:--spacing(4)]',
-        md: '[--card-spacing:--spacing(6)]',
-      },
-    },
-    defaultVariants: { variant: 'solid', size: 'md' },
-  },
-);
-
-type DivProps = ClosedProps<ComponentPropsWithRef<'div'>>;
-
-export type CardProps = DivProps & {
-  variant?: CardVariant;
-  size?: CardSize;
-};
-export type CardHeaderProps = DivProps;
-export type CardTitleProps = DivProps & { icon?: Icon; size?: CardTitleSize };
-export type CardDescriptionProps = DivProps;
-export type CardActionProps = DivProps;
-export type CardContentProps = DivProps;
-export type CardFooterProps = DivProps;
-
-export function Card({ variant = 'solid', size = 'md', ...props }: CardProps) {
-  const material = useMaterialAttributes();
-  return (
-    <div
-      data-slot="card"
-      data-variant={variant}
-      data-size={size}
-      className={cn(cardClasses({ variant, size }))}
-      {...props}
-      {...material}
-    />
-  );
+interface CardOwnProps {
+  /**
+   * The card's heading, one short line. It is the link text when `href` is set, and it names
+   * a `section` or `article` card for screen readers.
+   */
+  title?: ReactNode;
+  /** One sentence under the title that says what the card holds. */
+  description?: ReactNode;
+  /** Controls at the end of the header, such as a `Button` or a menu trigger. They stay clickable inside a link card. */
+  actions?: ReactNode;
+  /** A row under the content, for the primary action or a last-updated note. */
+  footer?: ReactNode;
+  /**
+   * Space inside the card. `none` removes the padding around the content so a table or list can
+   * touch the edges; the header and footer keep their padding.
+   * @default 'md'
+   */
+  padding?: 'none' | 'sm' | 'md' | 'lg';
+  /**
+   * Element to render. `section` and `article` are landmarks-like groups named by the title;
+   * use `div` for pure layout.
+   * @default 'div'
+   */
+  as?: 'section' | 'article' | 'div';
+  /**
+   * Document level of the title, one under the surrounding heading.
+   * @default 3
+   */
+  headingLevel?: 2 | 3 | 4;
+  /**
+   * Makes the whole card a link to this address, rendered with the provider's `linkComponent`.
+   * Needs a `title`: it becomes the one link, so the card has a single, named tab stop.
+   */
+  href?: string;
+  /** The content. */
+  children?: ReactNode;
 }
 
-export function CardHeader(props: CardHeaderProps) {
-  return (
-    <div
-      data-slot="card-header"
-      className="group/card-header @container/card-header grid auto-rows-min items-start gap-1.5 rounded-t-4xl px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]"
-      {...props}
-    />
-  );
-}
+export type CardProps = ClosedProps<'div', CardOwnProps>;
 
-const cardTitleSizeClass: Record<CardTitleSize, string> = {
-  sm: 'text-sm [&>svg]:size-4',
-  md: 'text-base [&>svg]:size-4',
-  lg: 'text-xl [&>svg]:size-5',
-};
-
-export function CardTitle({
-  icon: IconComponent,
-  size = 'md',
+/** A surface that groups related content with an optional header and footer. */
+export function Card({
+  title,
+  description,
+  actions,
+  footer,
+  padding = 'md',
+  as: Element = 'div',
+  headingLevel = 3,
+  href,
   children,
-  ...props
-}: CardTitleProps) {
+  ...rest
+}: CardProps) {
+  const { linkComponent: LinkComponent } = useDesignSystem();
+  const titleId = useId();
+  const hasHeader = title !== undefined || description !== undefined || actions !== undefined;
+  const linked = href !== undefined && title !== undefined;
   return (
-    <div
-      data-slot="card-title"
-      data-size={size}
-      className={cn(
-        'flex min-w-0 items-center gap-2 font-heading font-medium [&>svg]:shrink-0 [&>svg]:text-muted-foreground',
-        cardTitleSizeClass[size],
-      )}
-      {...props}
+    <Element
+      {...rest}
+      className={cx('ns-card')}
+      aria-labelledby={title !== undefined && Element !== 'div' ? titleId : undefined}
+      data-padding={padding}
+      data-interactive={linked || undefined}
     >
-      {IconComponent ? <IconComponent aria-hidden /> : null}
-      {children}
-    </div>
-  );
-}
-
-export function CardDescription(props: CardDescriptionProps) {
-  return <div data-slot="card-description" className="text-sm text-muted-foreground" {...props} />;
-}
-
-export function CardAction(props: CardActionProps) {
-  return (
-    <div
-      data-slot="card-action"
-      className="col-start-2 row-span-2 row-start-1 self-start justify-self-end"
-      {...props}
-    />
-  );
-}
-
-export function CardContent(props: CardContentProps) {
-  return <div data-slot="card-content" className="px-(--card-spacing)" {...props} />;
-}
-
-export function CardFooter(props: CardFooterProps) {
-  return (
-    <div
-      data-slot="card-footer"
-      className="flex items-center gap-2 rounded-b-4xl px-(--card-spacing)"
-      {...props}
-    />
+      {hasHeader ? (
+        <div className="ns-card-header">
+          <div className="ns-card-heading">
+            {title !== undefined ? (
+              <Heading level={headingLevel} size={4} id={titleId}>
+                {linked ? (
+                  <LinkComponent href={href} className="ns-card-link ns-focus-ring">
+                    {title}
+                  </LinkComponent>
+                ) : (
+                  title
+                )}
+              </Heading>
+            ) : null}
+            {description !== undefined ? (
+              <p className="ns-card-description">{description}</p>
+            ) : null}
+          </div>
+          {actions ? <div className="ns-card-actions">{actions}</div> : null}
+        </div>
+      ) : null}
+      {children !== undefined && children !== null ? (
+        <div className="ns-card-body">{children}</div>
+      ) : null}
+      {footer ? <div className="ns-card-footer">{footer}</div> : null}
+    </Element>
   );
 }

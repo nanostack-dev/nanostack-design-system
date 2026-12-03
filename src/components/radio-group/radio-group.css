@@ -1,0 +1,132 @@
+@layer ns.components {
+  .ns-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-2);
+    min-inline-size: 0;
+
+    &[data-orientation='horizontal'] {
+      flex-flow: row wrap;
+      gap: var(--ns-space-2) var(--ns-space-5);
+    }
+    &[data-variant='card'] {
+      gap: var(--ns-space-3);
+    }
+    &[data-variant='card'][data-orientation='horizontal'] {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(var(--ns-size-popover-min), 1fr));
+    }
+  }
+  .ns-radio {
+    min-inline-size: 0;
+  }
+  .ns-radio-label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ns-space-2);
+    color: var(--ns-color-fg-default);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+    cursor: pointer;
+
+    &[data-disabled] {
+      color: var(--ns-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .ns-radio-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--ns-size-icon-lg);
+    block-size: var(--ns-size-icon-lg);
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--ns-color-border-control);
+    border-radius: var(--ns-radius-full);
+    background: var(--ns-color-bg-surface);
+    box-shadow: var(--ns-shadow-xs);
+    cursor: inherit;
+    transition:
+      background-color var(--ns-duration-fast) var(--ns-easing-out),
+      border-color var(--ns-duration-fast) var(--ns-easing-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-checked]) {
+        border-color: var(--ns-color-border-control-hover);
+      }
+    }
+    &[data-checked] {
+      border-color: var(--ns-color-accent-solid);
+      background: var(--ns-color-accent-solid);
+    }
+    &[data-invalid] {
+      border-color: var(--ns-color-critical-solid);
+    }
+    &[data-disabled] {
+      border-color: var(--ns-color-border-subtle);
+      background: var(--ns-color-bg-disabled);
+      box-shadow: none;
+    }
+  }
+  .ns-radio-indicator {
+    inline-size: var(--ns-space-2);
+    block-size: var(--ns-space-2);
+    border-radius: var(--ns-radius-full);
+    background: var(--ns-color-accent-on-solid);
+
+    &[data-disabled] {
+      background: var(--ns-color-fg-disabled);
+    }
+  }
+  .ns-radio-body {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  .ns-radio-text {
+    overflow-wrap: anywhere;
+  }
+  .ns-radio-description {
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+
+  /* Card variant: the whole tile is the label, so the whole tile is the target. */
+  .ns-radio-group[data-variant='card'] .ns-radio-label {
+    padding: var(--ns-space-3) var(--ns-space-4);
+    border: 1px solid var(--ns-color-border-control);
+    border-radius: var(--ns-radius-md);
+    background: var(--ns-color-bg-surface);
+    box-shadow: var(--ns-shadow-xs);
+    transition:
+      border-color var(--ns-duration-fast) var(--ns-easing-out),
+      background-color var(--ns-duration-fast) var(--ns-easing-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled]) {
+        border-color: var(--ns-color-border-control-hover);
+      }
+    }
+    &:has([data-checked]) {
+      border-color: var(--ns-color-accent-solid);
+      background: var(--ns-color-accent-soft);
+    }
+    &:has(:focus-visible) {
+      outline: var(--ns-focus-width) solid var(--ns-color-border-focus);
+      outline-offset: var(--ns-focus-offset);
+    }
+    &[data-disabled] {
+      border-color: var(--ns-color-border-subtle);
+      background: var(--ns-color-bg-disabled);
+      box-shadow: none;
+    }
+  }
+  .ns-radio-group[data-variant='card'] .ns-radio-description {
+    color: var(--ns-color-fg-muted);
+  }
+}

@@ -1,0 +1,6 @@
+@layer ns.components {
+  /* The box, its states and the adornments come from .ns-control in styles/control.css. */
+  .ns-input .ns-control-input[type='number'] {
+    font-variant-numeric: tabular-nums;
+  }
+}

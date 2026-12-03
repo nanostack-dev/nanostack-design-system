@@ -1,0 +1,24 @@
+@layer ns.components {
+  .ns-kbd {
+    display: inline-flex;
+    gap: var(--ns-space-0-5);
+    vertical-align: baseline;
+    font-family: inherit;
+  }
+  .ns-kbd-key {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--ns-size-control-xs);
+    block-size: var(--ns-size-control-xs);
+    padding-inline: var(--ns-space-1);
+    border: 1px solid var(--ns-color-border-default);
+    border-block-end-width: 2px;
+    border-radius: var(--ns-radius-xs);
+    background: var(--ns-color-bg-surface);
+    color: var(--ns-color-fg-muted);
+    font-family: var(--ns-font-family-sans);
+    font-size: var(--ns-font-size-xs);
+    font-weight: var(--ns-font-weight-medium);
+    line-height: 1;
+  }
+}

@@ -1,203 +1,189 @@
-import { Select as SelectPrimitive } from '@base-ui/react/select';
-import { CaretDownIcon, CaretUpIcon, CheckIcon } from '@phosphor-icons/react';
-import { cva } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import { Select as BaseSelect } from '@base-ui/react/select';
+import { Check, CaretUpDown } from '@phosphor-icons/react';
+import type { ReactNode, Ref } from 'react';
 
-import { useMaterialAttributes } from '@/lib/material';
-import { useMotionAttributes } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
+import type { NoStyleProps, Size, Width } from '../../lib/types';
+import { usePortalContainer } from '../../provider/provider';
 
-export type SelectTriggerVariant = 'soft' | 'ghost';
-export type SelectTriggerSize = 'sm' | 'md';
-export type SelectTriggerWidth = 'auto' | 'fill';
-export type SelectContentSide = NonNullable<SelectPrimitive.Positioner.Props['side']>;
-export type SelectContentAlign = NonNullable<SelectPrimitive.Positioner.Props['align']>;
-
-export const Select = SelectPrimitive.Root;
-
-export type SelectProps = ComponentProps<typeof SelectPrimitive.Root>;
-
-export type SelectGroupProps = ClosedProps<Omit<SelectPrimitive.Group.Props, 'render'>>;
-
-export function SelectGroup(props: SelectGroupProps) {
-  return (
-    <SelectPrimitive.Group data-slot="select-group" className="scroll-my-1.5 p-1.5" {...props} />
-  );
+export interface SelectOption {
+  /** Identifies the option. Reported by `onValueChange` and submitted with the form. */
+  value: string;
+  /** What people read: a short name such as "Production". */
+  label: ReactNode;
+  /** A second line under the label in the list, such as what the option does. */
+  description?: ReactNode;
+  /** Icon before the label, in the list and in the trigger. Give every option an icon, or none. */
+  icon?: ReactNode;
+  /**
+   * Shows the option but blocks it; say why nearby when the reason is not obvious.
+   * @default false
+   */
+  disabled?: boolean;
 }
 
-export type SelectValueProps = ClosedProps<Omit<SelectPrimitive.Value.Props, 'render'>>;
-
-export function SelectValue(props: SelectValueProps) {
-  return (
-    <SelectPrimitive.Value data-slot="select-value" className="flex flex-1 text-left" {...props} />
-  );
+export interface SelectGroup {
+  /** Name of the group, shown above its options: "Regions". */
+  label: string;
+  /** The options of the group. */
+  items: SelectOption[];
 }
 
-const selectTriggerClasses = cva(
-  "flex items-center justify-between gap-1.5 rounded-3xl border px-3 py-2 text-sm whitespace-nowrap transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: {
-        soft: 'border-control-edge bg-background',
-        ghost:
-          'border-transparent bg-transparent hover:bg-muted focus-visible:bg-background data-popup-open:bg-background',
-      },
-      size: { sm: 'h-8', md: 'h-9' },
-      width: { auto: 'w-fit', fill: 'w-full min-w-0' },
-    },
-    defaultVariants: { variant: 'soft', size: 'md', width: 'auto' },
-  },
-);
-
-export function selectTriggerStyles(options: Parameters<typeof selectTriggerClasses>[0]) {
-  return cn(selectTriggerClasses(options));
+export interface SelectProps extends NoStyleProps {
+  /** The options, in order. Use `groups` instead when they fall into named sections. */
+  items?: SelectOption[];
+  /** Options in named sections. Takes the place of `items`. */
+  groups?: SelectGroup[];
+  /** The selected value, when controlled. `null` shows the placeholder. */
+  value?: string | null;
+  /** The selected value on first render, when uncontrolled. */
+  defaultValue?: string | null;
+  /** Called with the value of the option people choose. */
+  onValueChange?: (value: string) => void;
+  /** Text shown while nothing is selected: "Choose an environment". */
+  placeholder?: string;
+  /**
+   * Height and text size. Follows the density of the provider.
+   * @default 'md'
+   */
+  size?: Size;
+  /**
+   * `fill` takes the width of the field; `auto` fits the longest label.
+   * @default 'fill'
+   */
+  width?: Width;
+  /**
+   * Blocks the control. A surrounding `Field` with `disabled` does the same.
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Requires a choice before the form can be submitted.
+   * @default false
+   */
+  required?: boolean;
+  /** Field name for form submission. */
+  name?: string;
+  /** Accessible name, when the select has no `Field` label. */
+  'aria-label'?: string;
+  /** Id of the trigger, for a label that is not a `Field`. */
+  id?: string;
+  ref?: Ref<HTMLButtonElement>;
 }
 
-export type SelectTriggerProps = ClosedProps<Omit<SelectPrimitive.Trigger.Props, 'render'>> & {
-  variant?: SelectTriggerVariant;
-  size?: SelectTriggerSize;
-  width?: SelectTriggerWidth;
-};
-
-export function SelectTrigger({
-  variant,
+/** A dropdown for choosing one value from a short, known list. Put it in a `Field` for its label. */
+export function Select({
+  items = [],
+  groups,
+  value,
+  defaultValue,
+  onValueChange,
+  placeholder,
   size = 'md',
-  width,
-  children,
-  ...props
-}: SelectTriggerProps) {
-  const motion = useMotionAttributes();
-  const material = useMaterialAttributes();
-  return (
-    <SelectPrimitive.Trigger
-      data-slot="select-trigger"
-      data-size={size}
-      data-variant={variant ?? 'soft'}
-      className={selectTriggerStyles({ variant, size, width })}
-      {...props}
-      {...motion}
-      {...material}
-    >
-      {children}
-      <SelectPrimitive.Icon
-        render={<CaretDownIcon className="pointer-events-none size-4 text-muted-foreground" />}
-      />
-    </SelectPrimitive.Trigger>
-  );
-}
-
-export type SelectContentProps = ClosedProps<Omit<SelectPrimitive.Popup.Props, 'render'>> & {
-  side?: SelectContentSide;
-  align?: SelectContentAlign;
-  alignItemWithTrigger?: boolean;
-};
-
-export function SelectContent({
-  children,
+  width = 'fill',
+  disabled,
+  required,
+  name,
+  id,
+  ref,
   'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  side = 'bottom',
-  align = 'center',
-  alignItemWithTrigger = true,
-  ...props
-}: SelectContentProps) {
-  const motion = useMotionAttributes();
-  const material = useMaterialAttributes();
+}: SelectProps) {
+  const container = usePortalContainer();
+  const flat = groups ? groups.flatMap((group) => group.items) : items;
+  const rootItems = groups
+    ? groups.map((group) => ({ value: group.label, items: group.items }))
+    : items;
+
   return (
-    <SelectPrimitive.Portal>
-      <SelectPrimitive.Positioner
-        side={side}
-        sideOffset={4}
-        align={align}
-        alignOffset={0}
-        alignItemWithTrigger={alignItemWithTrigger}
-        className="isolate z-50"
+    <BaseSelect.Root<string>
+      items={rootItems}
+      value={value}
+      defaultValue={defaultValue}
+      onValueChange={onValueChange ? (next) => onValueChange(next as string) : undefined}
+      disabled={disabled}
+      required={required}
+      name={name}
+      id={id}
+    >
+      <BaseSelect.Trigger
+        ref={ref}
+        className="ns-control ns-select"
+        data-size={size}
+        data-width={width}
+        aria-label={ariaLabel}
       >
-        <SelectPrimitive.Popup
-          data-slot="select-content"
-          {...motion}
-          {...material}
-          data-align-trigger={alignItemWithTrigger}
-          className="relative isolate z-50 max-h-(--available-height) w-auto max-w-(--available-width) min-w-[max(var(--anchor-width),9rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-3xl bg-popover text-popover-foreground shadow-lg ring-1 ring-foreground/5 data-[align-trigger=true]:animate-none dark:ring-foreground/10"
-          {...props}
+        <BaseSelect.Value className="ns-select-value" placeholder={placeholder}>
+          {(current: string | null) => {
+            const selected = flat.find((option) => option.value === current);
+            if (!selected) return placeholder ?? null;
+            return (
+              <>
+                {selected.icon ? (
+                  <span className="ns-select-value-icon" aria-hidden="true">
+                    {selected.icon}
+                  </span>
+                ) : null}
+                <span className="ns-select-value-text">{selected.label}</span>
+              </>
+            );
+          }}
+        </BaseSelect.Value>
+        <BaseSelect.Icon className="ns-control-adornment">
+          <CaretUpDown aria-hidden="true" />
+        </BaseSelect.Icon>
+      </BaseSelect.Trigger>
+      <BaseSelect.Portal container={container}>
+        <BaseSelect.Positioner
+          className="ns-popup-positioner"
+          alignItemWithTrigger={false}
+          sideOffset={6}
+          collisionPadding={8}
         >
-          <SelectScrollUpButton />
-          <SelectPrimitive.List aria-label={ariaLabel} aria-labelledby={ariaLabelledBy}>
-            {children}
-          </SelectPrimitive.List>
-          <SelectScrollDownButton />
-        </SelectPrimitive.Popup>
-      </SelectPrimitive.Positioner>
-    </SelectPrimitive.Portal>
+          <BaseSelect.Popup className="ns-popup ns-select-popup">
+            <BaseSelect.List className="ns-select-list">
+              {groups
+                ? groups.map((group, index) => (
+                    <BaseSelect.Group key={group.label}>
+                      {index > 0 ? <BaseSelect.Separator className="ns-popup-separator" /> : null}
+                      <BaseSelect.GroupLabel className="ns-popup-group-label">
+                        {group.label}
+                      </BaseSelect.GroupLabel>
+                      {group.items.map((option) => (
+                        <SelectRow key={option.value} option={option} />
+                      ))}
+                    </BaseSelect.Group>
+                  ))
+                : items.map((option) => <SelectRow key={option.value} option={option} />)}
+            </BaseSelect.List>
+          </BaseSelect.Popup>
+        </BaseSelect.Positioner>
+      </BaseSelect.Portal>
+    </BaseSelect.Root>
   );
 }
 
-export type SelectLabelProps = ClosedProps<Omit<SelectPrimitive.GroupLabel.Props, 'render'>>;
-
-export function SelectLabel(props: SelectLabelProps) {
+function SelectRow({ option }: { option: SelectOption }) {
   return (
-    <SelectPrimitive.GroupLabel
-      data-slot="select-label"
-      className="px-3 py-2.5 text-xs text-muted-foreground"
-      {...props}
-    />
-  );
-}
-
-export type SelectItemProps = ClosedProps<Omit<SelectPrimitive.Item.Props, 'render'>>;
-
-export function SelectItem({ children, ...props }: SelectItemProps) {
-  return (
-    <SelectPrimitive.Item
-      data-slot="select-item"
-      className="relative flex w-full cursor-default items-center gap-2.5 rounded-2xl py-2 pr-8 pl-3 text-sm font-medium outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2"
-      {...props}
+    <BaseSelect.Item
+      className="ns-popup-item ns-select-item"
+      value={option.value}
+      disabled={option.disabled}
     >
-      <SelectPrimitive.ItemText className="flex flex-1 shrink-0 gap-2 whitespace-nowrap">
-        {children}
-      </SelectPrimitive.ItemText>
-      <SelectPrimitive.ItemIndicator
-        render={
-          <span className="pointer-events-none absolute right-2 flex size-4 items-center justify-center" />
-        }
-      >
-        <CheckIcon className="pointer-events-none" />
-      </SelectPrimitive.ItemIndicator>
-    </SelectPrimitive.Item>
-  );
-}
-
-export type SelectSeparatorProps = ClosedProps<Omit<SelectPrimitive.Separator.Props, 'render'>>;
-
-export function SelectSeparator(props: SelectSeparatorProps) {
-  return (
-    <SelectPrimitive.Separator
-      data-slot="select-separator"
-      className="pointer-events-none -mx-1.5 my-1.5 h-px bg-border"
-      {...props}
-    />
-  );
-}
-
-function SelectScrollUpButton() {
-  return (
-    <SelectPrimitive.ScrollUpArrow
-      data-slot="select-scroll-up-button"
-      className="top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4"
-    >
-      <CaretUpIcon />
-    </SelectPrimitive.ScrollUpArrow>
-  );
-}
-
-function SelectScrollDownButton() {
-  return (
-    <SelectPrimitive.ScrollDownArrow
-      data-slot="select-scroll-down-button"
-      className="bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4"
-    >
-      <CaretDownIcon />
-    </SelectPrimitive.ScrollDownArrow>
+      <span className="ns-popup-item-indicator" aria-hidden="true">
+        <BaseSelect.ItemIndicator>
+          <Check weight="bold" />
+        </BaseSelect.ItemIndicator>
+      </span>
+      {option.icon ? (
+        <span className="ns-popup-item-icon" aria-hidden="true">
+          {option.icon}
+        </span>
+      ) : null}
+      <span className="ns-select-item-body">
+        <BaseSelect.ItemText className="ns-select-item-label">{option.label}</BaseSelect.ItemText>
+        {option.description ? (
+          <span className="ns-select-item-description">{option.description}</span>
+        ) : null}
+      </span>
+    </BaseSelect.Item>
   );
 }

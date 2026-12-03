@@ -1,0 +1,467 @@
+{
+  "$description": "Semantic colours, light theme. Components read only these.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "{color.stone.1}",
+        "$description": "The page ground behind everything."
+      },
+      "subtle": {
+        "$value": "{color.stone.2}",
+        "$description": "Sidebars, table headers, quiet panels."
+      },
+      "surface": {
+        "$value": "{color.white}",
+        "$description": "Cards, inputs, controls: the default object surface."
+      },
+      "raised": {
+        "$value": "{color.white}",
+        "$description": "Popovers, menus, dialogs, toasts."
+      },
+      "sunken": {
+        "$value": "{color.stone.2}",
+        "$description": "Inset wells: code blocks, empty drop zones."
+      },
+      "hover": {
+        "$value": "{color.stone.3}",
+        "$description": "Neutral hover on a surface: ghost buttons, rows, menu items."
+      },
+      "pressed": {
+        "$value": "{color.stone.4}",
+        "$description": "Neutral pressed state."
+      },
+      "selected": {
+        "$value": "{color.plum.3}",
+        "$description": "Selected rows and items."
+      },
+      "disabled": {
+        "$value": "{color.stone.3}",
+        "$description": "Disabled control fill."
+      },
+      "inverse": {
+        "$value": "{color.stone.12}",
+        "$description": "Tooltips and inverse surfaces."
+      },
+      "backdrop": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.27, 0.012, 70],
+          "alpha": 0.36
+        },
+        "$description": "Behind dialogs and sheets."
+      }
+    },
+    "fg": {
+      "default": {
+        "$value": "{color.stone.12}",
+        "$description": "Body text and headings."
+      },
+      "muted": {
+        "$value": "{color.stone.11}",
+        "$description": "Secondary text: descriptions, labels in tables, metadata."
+      },
+      "subtle": {
+        "$value": "{color.stone.10}",
+        "$description": "Placeholders, hints, timestamps. Still 4.5:1 on canvas and surface."
+      },
+      "disabled": {
+        "$value": "{color.stone.8}",
+        "$description": "Disabled text. Exempt from contrast rules."
+      },
+      "inverse": {
+        "$value": "{color.white}",
+        "$description": "Text on bg.inverse."
+      },
+      "link": {
+        "$value": "{color.plum.11}",
+        "$description": "Inline links."
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.stone.4}",
+        "$description": "Dividers inside a surface: rows, sections."
+      },
+      "default": {
+        "$value": "{color.stone.5}",
+        "$description": "Borders of surfaces that need one."
+      },
+      "strong": {
+        "$value": "{color.stone.7}",
+        "$description": "Emphasised dividers, table header rule."
+      },
+      "control": {
+        "$value": "{color.stone.9}",
+        "$description": "Edges of unfilled controls (inputs, checkboxes). 3:1 against surface (WCAG 1.4.11)."
+      },
+      "focus": {
+        "$value": "{color.plum.9}",
+        "$description": "Focus rings."
+      },
+      "card": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0
+        },
+        "$description": "Card edge. Transparent in light (the shadow draws the edge), visible in dark."
+      },
+      "control-hover": {
+        "$type": "color",
+        "$value": "{color.stone.11}",
+        "$description": "Border of a text field, checkbox or radio under the pointer: stronger than border.control."
+      }
+    },
+    "accent": {
+      "$description": "Plum accent: primary actions, selection, focus, links.",
+      "solid": {
+        "$value": "{color.plum.9}",
+        "$description": "Filled background: primary buttons, strong badges."
+      },
+      "solid-hover": {
+        "$value": "{color.plum.10}"
+      },
+      "soft": {
+        "$value": "{color.plum.3}",
+        "$description": "Tinted background: soft badges, alerts, selected rows."
+      },
+      "soft-hover": {
+        "$value": "{color.plum.4}"
+      },
+      "border": {
+        "$value": "{color.plum.7}",
+        "$description": "Border on a soft background."
+      },
+      "text": {
+        "$value": "{color.plum.11}",
+        "$description": "Text and icons on surfaces and on soft backgrounds."
+      },
+      "on-solid": {
+        "$value": "{color.white}",
+        "$description": "Text and icons on the solid background."
+      }
+    },
+    "critical": {
+      "$description": "Errors, failures, destructive actions.",
+      "solid": {
+        "$value": "{color.red.9}",
+        "$description": "Filled background: primary buttons, strong badges."
+      },
+      "solid-hover": {
+        "$value": "{color.red.10}"
+      },
+      "soft": {
+        "$value": "{color.red.3}",
+        "$description": "Tinted background: soft badges, alerts, selected rows."
+      },
+      "soft-hover": {
+        "$value": "{color.red.4}"
+      },
+      "border": {
+        "$value": "{color.red.7}",
+        "$description": "Border on a soft background."
+      },
+      "text": {
+        "$value": "{color.red.11}",
+        "$description": "Text and icons on surfaces and on soft backgrounds."
+      },
+      "on-solid": {
+        "$value": "{color.white}",
+        "$description": "Text and icons on the solid background."
+      }
+    },
+    "success": {
+      "$description": "Passing, healthy, completed.",
+      "solid": {
+        "$value": "{color.green.9}",
+        "$description": "Filled background: primary buttons, strong badges."
+      },
+      "solid-hover": {
+        "$value": "{color.green.10}"
+      },
+      "soft": {
+        "$value": "{color.green.3}",
+        "$description": "Tinted background: soft badges, alerts, selected rows."
+      },
+      "soft-hover": {
+        "$value": "{color.green.4}"
+      },
+      "border": {
+        "$value": "{color.green.7}",
+        "$description": "Border on a soft background."
+      },
+      "text": {
+        "$value": "{color.green.11}",
+        "$description": "Text and icons on surfaces and on soft backgrounds."
+      },
+      "on-solid": {
+        "$value": "{color.white}",
+        "$description": "Text and icons on the solid background."
+      }
+    },
+    "warning": {
+      "$description": "Degraded, slow, needs attention soon.",
+      "solid": {
+        "$value": "{color.amber.9}",
+        "$description": "Fill behind text (solid badges). Below 3:1 on white: icons, dots and progress fills use warning.text."
+      },
+      "solid-hover": {
+        "$value": "{color.amber.10}"
+      },
+      "soft": {
+        "$value": "{color.amber.3}",
+        "$description": "Tinted background: soft badges, alerts, selected rows."
+      },
+      "soft-hover": {
+        "$value": "{color.amber.4}"
+      },
+      "border": {
+        "$value": "{color.amber.7}",
+        "$description": "Border on a soft background."
+      },
+      "text": {
+        "$value": "{color.amber.11}",
+        "$description": "Text and icons on surfaces and on soft backgrounds."
+      },
+      "on-solid": {
+        "$value": "{color.stone.12}",
+        "$description": "Text and icons on the solid background."
+      }
+    },
+    "info": {
+      "$description": "Neutral information and running states.",
+      "solid": {
+        "$value": "{color.blue.9}",
+        "$description": "Filled background: primary buttons, strong badges."
+      },
+      "solid-hover": {
+        "$value": "{color.blue.10}"
+      },
+      "soft": {
+        "$value": "{color.blue.3}",
+        "$description": "Tinted background: soft badges, alerts, selected rows."
+      },
+      "soft-hover": {
+        "$value": "{color.blue.4}"
+      },
+      "border": {
+        "$value": "{color.blue.7}",
+        "$description": "Border on a soft background."
+      },
+      "text": {
+        "$value": "{color.blue.11}",
+        "$description": "Text and icons on surfaces and on soft backgrounds."
+      },
+      "on-solid": {
+        "$value": "{color.white}",
+        "$description": "Text and icons on the solid background."
+      }
+    },
+    "data": {
+      "1": {
+        "$value": "{color.plum.9}"
+      },
+      "2": {
+        "$value": "{color.teal.9}"
+      },
+      "3": {
+        "$value": "{color.orange.9}"
+      },
+      "4": {
+        "$value": "{color.indigo.9}"
+      },
+      "5": {
+        "$value": "{color.blue.9}"
+      },
+      "6": {
+        "$value": "{color.green.9}"
+      },
+      "$description": "Categorical data series. Use in order; never for status."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "xs": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.27, 0.03, 60],
+            "alpha": 0.06
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Controls: buttons, inputs, segmented thumbs."
+    },
+    "sm": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.27, 0.03, 60],
+            "alpha": 0.05
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.27, 0.03, 60],
+            "alpha": 0.07
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 12,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Cards."
+    },
+    "md": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.27, 0.03, 60],
+            "alpha": 0.05
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.27, 0.03, 60],
+            "alpha": 0.14
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 12,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 28,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -8,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Popovers, menus, selects, toasts."
+    },
+    "lg": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.27, 0.03, 60],
+            "alpha": 0.06
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.27, 0.03, 60],
+            "alpha": 0.2
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 24,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 56,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -12,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Dialogs and sheets."
+    }
+  }
+}

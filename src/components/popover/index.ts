@@ -1,16 +1,2 @@
-export {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-  type PopoverAlign,
-  type PopoverContentProps,
-  type PopoverDescriptionProps,
-  type PopoverHeaderProps,
-  type PopoverProps,
-  type PopoverSide,
-  type PopoverTitleProps,
-  type PopoverTriggerProps,
-} from './popover';
+export { Popover, PopoverClose } from './popover';
+export type { PopoverCloseProps, PopoverProps, PopupAlign, PopupSide } from './popover';

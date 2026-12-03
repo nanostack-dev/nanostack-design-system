@@ -1,152 +1,230 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react';
+import { useCallback, useState, type ReactNode, type Ref } from 'react';
 
-import { useMaterialAttributes } from '@/lib/material';
-import { useMotionAttributes } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
+import type { NoStyleProps } from '../../lib/types';
 
-export type TableCellAlign = 'start' | 'center' | 'end';
-export type TableCellTone = 'default' | 'muted';
-export type TableCellFont = 'sans' | 'mono';
-export type TableHeadWidth = 'auto' | 'min';
-export type TableCaptionSide = 'top' | 'bottom';
-
-const alignClass: Record<TableCellAlign, string> = {
-  start: 'text-start',
-  center: 'text-center',
-  end: 'text-end',
-};
-
-export type TableProps = ClosedProps<ComponentPropsWithRef<'table'>>;
-export type TableHeaderProps = ClosedProps<ComponentPropsWithRef<'thead'>>;
-export type TableBodyProps = ClosedProps<ComponentPropsWithRef<'tbody'>>;
-export type TableFooterProps = ClosedProps<ComponentPropsWithRef<'tfoot'>>;
-export type TableRowProps = ClosedProps<ComponentPropsWithRef<'tr'>>;
-export type TableHeadProps = ClosedProps<Omit<ComponentPropsWithRef<'th'>, 'align' | 'width'>> & {
-  align?: TableCellAlign;
-  width?: TableHeadWidth;
-};
-export type TableCellProps = ClosedProps<Omit<ComponentPropsWithRef<'td'>, 'align' | 'width'>> & {
-  align?: TableCellAlign;
-  numeric?: boolean;
-  tone?: TableCellTone;
-  font?: TableCellFont;
-};
-export type TableEmptyProps = ClosedProps<Omit<ComponentPropsWithRef<'tr'>, 'children'>> & {
-  colSpan: number;
+export interface TableProps extends NoStyleProps {
+  /** Names the table for screen readers. Shown as a caption only with `captionVisible`. */
+  caption: string;
+  /**
+   * Shows the caption above the table.
+   * @default false
+   */
+  captionVisible?: boolean;
+  /**
+   * Keeps the header visible while the table scrolls inside its container.
+   * @default false
+   */
+  stickyHeader?: boolean;
+  /**
+   * `fixed` uses the column widths you set and truncates; `auto` sizes columns to their content.
+   * @default 'auto'
+   */
+  layout?: 'auto' | 'fixed';
+  /** `TableHeader`, `TableBody` and optionally `TableFooter`. */
   children: ReactNode;
-};
-export type TableCaptionProps = ClosedProps<ComponentPropsWithRef<'caption'>> & {
-  side?: TableCaptionSide;
-};
+  ref?: Ref<HTMLTableElement>;
+}
 
-export function Table(props: TableProps) {
-  const material = useMaterialAttributes();
+/**
+ * Props for the frame around a table. The frame scrolls when a cell cannot shrink (identifiers and
+ * numbers stay on one line), and a scrollable region must be reachable by keyboard, so it becomes
+ * a focusable, named region only while it overflows. Internal: shared with DataTable.
+ */
+export function useScrollFrame(label: string) {
+  const [scrollable, setScrollable] = useState(false);
+  const ref = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const measure = () => setScrollable(node.scrollWidth > node.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    if (node.firstElementChild) observer.observe(node.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+  return {
+    ref,
+    tabIndex: scrollable ? 0 : undefined,
+    role: scrollable ? 'region' : undefined,
+    'aria-label': scrollable ? label : undefined,
+  };
+}
+
+/** A semantic table for a small, static set of rows. For sorting and selection, use DataTable. */
+export function Table({
+  caption,
+  captionVisible = false,
+  stickyHeader = false,
+  layout = 'auto',
+  children,
+  ...rest
+}: TableProps) {
+  const frame = useScrollFrame(caption);
   return (
-    <div data-slot="table-container" className="relative w-full overflow-x-auto" {...material}>
-      <table data-slot="table" className="w-full caption-bottom text-sm" {...props} />
+    <div
+      {...frame}
+      className="ns-table-scroll ns-focus-ring"
+      data-sticky={stickyHeader || undefined}
+    >
+      <table {...rest} className="ns-table" data-layout={layout}>
+        <caption className={captionVisible ? 'ns-table-caption' : 'ns-visually-hidden'}>
+          {caption}
+        </caption>
+        {children}
+      </table>
     </div>
   );
 }
 
-export function TableHeader(props: TableHeaderProps) {
-  return (
-    <thead
-      data-slot="table-header"
-      className="[&_tr]:border-b [&_tr]:border-border-strong"
-      {...props}
-    />
-  );
+export interface TableSectionProps extends NoStyleProps {
+  /** `TableRow` elements. */
+  children: ReactNode;
 }
 
-export function TableBody(props: TableBodyProps) {
-  return <tbody data-slot="table-body" className="[&_tr:last-child]:border-0" {...props} />;
+/** The header rows. */
+export function TableHeader({ children }: TableSectionProps) {
+  return <thead className="ns-table-header">{children}</thead>;
 }
 
-export function TableFooter(props: TableFooterProps) {
-  return (
-    <tfoot
-      data-slot="table-footer"
-      className="border-t bg-muted/50 font-medium [&>tr]:last:border-b-0"
-      {...props}
-    />
-  );
+/** The body rows. */
+export function TableBody({ children }: TableSectionProps) {
+  return <tbody className="ns-table-body">{children}</tbody>;
 }
 
-export function TableRow(props: TableRowProps) {
-  const motion = useMotionAttributes();
-  return (
-    <tr
-      data-slot="table-row"
-      className={cn(
-        'border-b transition-colors hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted',
-        props.onClick && 'cursor-pointer',
-      )}
-      {...props}
-      {...motion}
-    />
-  );
+/** Totals or a summary row. */
+export function TableFooter({ children }: TableSectionProps) {
+  return <tfoot className="ns-table-footer">{children}</tfoot>;
 }
 
-export function TableHead({ align = 'start', width = 'auto', ...props }: TableHeadProps) {
-  return (
-    <th
-      data-slot="table-head"
-      className={cn(
-        'h-12 px-3 align-middle font-medium whitespace-nowrap text-foreground [&:has([role=checkbox])]:pr-0',
-        alignClass[align],
-        width === 'min' && 'w-px',
-      )}
-      {...props}
-    />
-  );
+export interface TableRowProps extends NoStyleProps {
+  /** `TableHead` or `TableCell` elements. */
+  children: ReactNode;
+  /**
+   * Highlights the row. A plain table has no selection semantics, so say what is selected in the
+   * row itself, for example with a checkbox in its first cell.
+   * @default false
+   */
+  selected?: boolean;
+  ref?: Ref<HTMLTableRowElement>;
 }
 
-export function TableCell({
-  align,
-  numeric = false,
-  tone = 'default',
-  font = 'sans',
-  ...props
-}: TableCellProps) {
+/** One row. */
+export function TableRow({ children, selected = false, ...rest }: TableRowProps) {
   return (
-    <td
-      data-slot="table-cell"
-      className={cn(
-        'p-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0',
-        alignClass[align ?? (numeric ? 'end' : 'start')],
-        numeric && 'tabular-nums',
-        tone === 'muted' && 'text-muted-foreground',
-        font === 'mono' && 'font-mono text-xs',
-      )}
-      {...props}
-    />
-  );
-}
-
-export function TableEmpty({ colSpan, children, ...props }: TableEmptyProps) {
-  return (
-    <tr data-slot="table-empty" {...props}>
-      <td
-        colSpan={colSpan}
-        className="h-24 p-3 text-center align-middle whitespace-normal text-muted-foreground"
-      >
-        {children}
-      </td>
+    <tr {...rest} className="ns-table-row" data-selected={selected || undefined}>
+      {children}
     </tr>
   );
 }
 
-export function TableCaption({ side = 'bottom', ...props }: TableCaptionProps) {
+export type TableAlign = 'start' | 'center' | 'end';
+export type TableColumnWidth = 'xs' | 'sm' | 'md' | 'lg' | 'fill';
+
+interface CellOwnProps extends NoStyleProps {
+  /** The content. */
+  children?: ReactNode;
+  /**
+   * Horizontal alignment. Numbers align to the end.
+   * @default 'start'
+   */
+  align?: TableAlign;
+  /**
+   * Same-width digits and end alignment, for numbers and durations.
+   * @default false
+   */
+  numeric?: boolean;
+  /**
+   * Monospace, for IDs and paths.
+   * @default false
+   */
+  mono?: boolean;
+  /**
+   * Cuts the content to one line. Pair it with a `title` or a tooltip that shows the full value.
+   * @default false
+   */
+  truncate?: boolean;
+  /** Full value shown by the browser on hover; use it with `truncate`. */
+  title?: string;
+  /** Number of columns the cell spans. */
+  colSpan?: number;
+}
+
+export interface TableHeadProps extends CellOwnProps {
+  /**
+   * Column width with `layout="fixed"`: xs 64, sm 120, md 180, lg 280 px, or `fill` for the rest.
+   */
+  width?: TableColumnWidth;
+  /**
+   * `col` for a column header; `row` for the first cell of a row that names it.
+   * @default 'col'
+   */
+  scope?: 'col' | 'row';
+  /** Current sort, announced to screen readers. DataTable sets it. */
+  sort?: 'ascending' | 'descending' | 'none';
+}
+
+/** A header cell. */
+export function TableHead({
+  children,
+  align = 'start',
+  numeric = false,
+  mono = false,
+  truncate = false,
+  width,
+  scope = 'col',
+  sort,
+  title,
+  colSpan,
+}: TableHeadProps) {
   return (
-    <caption
-      data-slot="table-caption"
-      data-side={side}
-      className={cn(
-        'text-sm text-muted-foreground',
-        side === 'top' ? 'mb-3 caption-top text-start' : 'mt-4',
-      )}
-      {...props}
-    />
+    <th
+      className="ns-table-head"
+      scope={scope}
+      aria-sort={sort}
+      title={title}
+      colSpan={colSpan}
+      data-align={numeric ? 'end' : align}
+      data-mono={mono || undefined}
+      data-truncate={truncate || undefined}
+      data-width={width}
+    >
+      {children}
+    </th>
+  );
+}
+
+export interface TableCellProps extends CellOwnProps {
+  /**
+   * Makes the cell the header of its row, for the cell that names the row. Renders a `th` with
+   * `scope="row"`, styled as a data cell.
+   * @default false
+   */
+  rowHeader?: boolean;
+}
+
+/** A data cell. */
+export function TableCell({
+  rowHeader = false,
+  children,
+  align = 'start',
+  numeric = false,
+  mono = false,
+  truncate = false,
+  title,
+  colSpan,
+}: TableCellProps) {
+  const Cell = rowHeader ? 'th' : 'td';
+  return (
+    <Cell
+      className="ns-table-cell"
+      scope={rowHeader ? 'row' : undefined}
+      title={title}
+      colSpan={colSpan}
+      data-align={numeric ? 'end' : align}
+      data-numeric={numeric || undefined}
+      data-mono={mono || undefined}
+      data-truncate={truncate || undefined}
+    >
+      {children}
+    </Cell>
   );
 }

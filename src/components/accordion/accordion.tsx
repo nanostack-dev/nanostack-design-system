@@ -1,74 +1,102 @@
-import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
-import { CaretDownIcon, CaretUpIcon } from '@phosphor-icons/react';
+import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
+import { CaretDown } from '@phosphor-icons/react';
+import { createContext, useContext, type ReactNode } from 'react';
 
-import { useMotionAttributes } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
+import type { NoStyleProps } from '../../lib/types';
 
-export type AccordionProps = ClosedProps<Omit<AccordionPrimitive.Root.Props, 'render'>>;
-export type AccordionItemProps = ClosedProps<Omit<AccordionPrimitive.Item.Props, 'render'>>;
-export type AccordionTriggerProps = ClosedProps<
-  Omit<AccordionPrimitive.Trigger.Props, 'render' | 'nativeButton'>
->;
-export type AccordionContentProps = ClosedProps<Omit<AccordionPrimitive.Panel.Props, 'render'>>;
+const HeadingLevelContext = createContext<2 | 3 | 4 | 5>(3);
 
-export function Accordion(props: AccordionProps) {
-  return (
-    <AccordionPrimitive.Root
-      data-slot="accordion"
-      className="flex w-full flex-col overflow-hidden rounded-2xl border"
-      {...props}
-    />
-  );
+export interface AccordionProps extends NoStyleProps {
+  /**
+   * Lets several items stay open at once. Otherwise opening one closes the others.
+   * @default false
+   */
+  multiple?: boolean;
+  /** The values of the open items, when controlled. Pass an empty array for all closed. */
+  value?: string[];
+  /** The values of the items open on first render, when uncontrolled. */
+  defaultValue?: string[];
+  /** Called with the values of all open items when one opens or closes. */
+  onValueChange?: (value: string[]) => void;
+  /**
+   * Stops every item from opening or closing; say why nearby when the reason is not obvious.
+   * @default false
+   */
+  disabled?: boolean;
+  /**
+   * Document level of the item titles, one under the surrounding heading.
+   * @default 3
+   */
+  headingLevel?: 2 | 3 | 4 | 5;
+  /** `AccordionItem` elements. */
+  children: ReactNode;
 }
 
-export function AccordionItem(props: AccordionItemProps) {
+/** A stack of sections whose content people open one at a time, or several at once. */
+export function Accordion({
+  multiple = false,
+  value,
+  defaultValue,
+  onValueChange,
+  disabled = false,
+  headingLevel = 3,
+  children,
+}: AccordionProps) {
   return (
-    <AccordionPrimitive.Item
-      data-slot="accordion-item"
-      className="not-last:border-b data-open:bg-muted/50"
-      {...props}
-    />
-  );
-}
-
-export function AccordionTrigger({ children, ...props }: AccordionTriggerProps) {
-  const motion = useMotionAttributes();
-  return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-        data-slot="accordion-trigger"
-        className="group/accordion-trigger relative flex flex-1 items-start justify-between gap-6 border border-transparent p-4 text-left text-sm font-medium transition-[color,background-color,border-color,box-shadow,opacity] outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground"
-        {...props}
-        {...motion}
-      >
-        {children}
-        <CaretDownIcon
-          aria-hidden
-          data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
-        />
-        <CaretUpIcon
-          aria-hidden
-          data-slot="accordion-trigger-icon"
-          className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
-        />
-      </AccordionPrimitive.Trigger>
-    </AccordionPrimitive.Header>
-  );
-}
-
-export function AccordionContent({ children, ...props }: AccordionContentProps) {
-  const motion = useMotionAttributes();
-  return (
-    <AccordionPrimitive.Panel
-      data-slot="accordion-content"
-      className="h-(--accordion-panel-height) overflow-hidden px-4 text-sm  "
-      {...props}
-      {...motion}
+    <BaseAccordion.Root
+      className="ns-accordion"
+      multiple={multiple}
+      value={value}
+      defaultValue={defaultValue}
+      disabled={disabled}
+      onValueChange={onValueChange ? (next) => onValueChange(next as string[]) : undefined}
     >
-      <div className="pt-0 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4">
-        {children}
-      </div>
-    </AccordionPrimitive.Panel>
+      <HeadingLevelContext.Provider value={headingLevel}>{children}</HeadingLevelContext.Provider>
+    </BaseAccordion.Root>
+  );
+}
+
+export interface AccordionItemProps {
+  /** Identifies the item in `value`. */
+  value: string;
+  /** The section's name: one to five words. It is the button that opens the panel. */
+  title: ReactNode;
+  /** Context under the title that helps people decide whether to open it. */
+  description?: ReactNode;
+  /**
+   * Stops this item from opening or closing.
+   * @default false
+   */
+  disabled?: boolean;
+  /** The panel content, shown when the item is open. */
+  children: ReactNode;
+}
+
+/** One section of an `Accordion`. */
+export function AccordionItem({
+  value,
+  title,
+  description,
+  disabled = false,
+  children,
+}: AccordionItemProps) {
+  const Heading = `h${useContext(HeadingLevelContext)}` as 'h3';
+  return (
+    <BaseAccordion.Item className="ns-accordion-item" value={value} disabled={disabled}>
+      <BaseAccordion.Header className="ns-accordion-header" render={<Heading />}>
+        <BaseAccordion.Trigger className="ns-accordion-trigger ns-focus-ring">
+          <span className="ns-accordion-heading">
+            <span className="ns-accordion-title">{title}</span>
+            {description ? <span className="ns-accordion-description">{description}</span> : null}
+          </span>
+          <span className="ns-accordion-chevron" aria-hidden="true">
+            <CaretDown weight="bold" />
+          </span>
+        </BaseAccordion.Trigger>
+      </BaseAccordion.Header>
+      <BaseAccordion.Panel className="ns-accordion-panel">
+        <div className="ns-accordion-content">{children}</div>
+      </BaseAccordion.Panel>
+    </BaseAccordion.Item>
   );
 }

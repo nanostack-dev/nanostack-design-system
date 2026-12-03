@@ -1,0 +1,144 @@
+---
+title: Page templates
+description: Five page templates cover every screen in a Nanostack product.
+order: 1
+---
+
+Every screen starts from one of five templates. Pick the template first, then the components. Do not invent a sixth: if a screen does not fit, tell the design owner.
+
+| Template | Use it for                                   | Example                                        |
+| -------- | -------------------------------------------- | ---------------------------------------------- |
+| List     | Many objects of one kind                     | Runs, flows, monitors                          |
+| Detail   | One object and its sibling views             | A flow's Overview, Runs, Monitors and Settings |
+| Editor   | Building something on a canvas               | The flow editor                                |
+| Create   | Making a new object                          | New monitor                                    |
+| Settings | Changing an existing object or the workspace | API keys, monitor settings                     |
+
+Across all templates: one primary button per view, a `PageHeader` with a title and a short description, and content that stays inside the [page widths](/foundations/spacing-and-layout).
+
+## List
+
+**When:** people scan, filter and open many objects.
+
+**Anatomy:** header with the title, a short description and the primary action; saved views; a filters bar; the table; pagination. Selecting a row opens a side sheet with its detail, and the URL keeps the open row so the link can be shared.
+
+**Components:** `PageHeader`, link `Tabs` or `SegmentedControl` for saved views, `FilterBar` with `Menu` or `Popover` filters, `DataTable`, `Pagination`, `Sheet` for the open row, `EmptyState`.
+
+```tsx
+import {
+  Button,
+  DataTable,
+  EmptyState,
+  FilterBar,
+  PageHeader,
+  Pagination,
+  Sheet,
+  Stack,
+  type DataTableColumn,
+} from '@nanostackorg/design-system';
+import { Plus } from '@phosphor-icons/react';
+
+const columns: DataTableColumn<Monitor>[] = [
+  { id: 'name', header: 'Monitor', cell: (row) => row.name, sortValue: (row) => row.name },
+  { id: 'status', header: 'Status', cell: (row) => <MonitorStatus status={row.status} /> },
+  {
+    id: 'p95',
+    header: 'p95',
+    cell: (row) => `${row.p95} ms`,
+    sortValue: (row) => row.p95,
+    align: 'end',
+    numeric: true,
+  },
+];
+
+export function MonitorsPage() {
+  const { monitors, query, setQuery, page, setPage, total, openId, setOpenId } = useMonitorsPage();
+  return (
+    <Stack gap={6}>
+      <PageHeader
+        title="Monitors"
+        description="Flows that run on a schedule and alert when they fail."
+        actions={
+          <Button variant="solid" tone="accent" leading={<Plus />}>
+            Create monitor
+          </Button>
+        }
+      />
+      <Stack gap={3}>
+        <FilterBar
+          label="Filter monitors"
+          search={{ value: query, onChange: setQuery, placeholder: 'Search monitors' }}
+          activeCount={query ? 1 : 0}
+          onClear={() => setQuery('')}
+        />
+        <DataTable
+          caption="Monitors"
+          data={monitors}
+          columns={columns}
+          getRowId={(row) => row.id}
+          onRowOpen={(row) => setOpenId(row.id)}
+          activeRowId={openId}
+          empty={
+            <EmptyState
+              title="No monitors yet"
+              description="A monitor runs a flow on a schedule."
+            />
+          }
+        />
+        <Pagination page={page} onPageChange={setPage} total={total} pageSize={25} />
+      </Stack>
+      <Sheet
+        title="Monitor"
+        open={openId !== null}
+        onOpenChange={(open) => !open && setOpenId(null)}
+      >
+        <MonitorDetail id={openId} />
+      </Sheet>
+    </Stack>
+  );
+}
+```
+
+`MonitorStatus`, `MonitorDetail` and `useMonitorsPage` are product code: a status badge, the detail view and the data hook.
+
+See [tables and filters](/patterns/tables-and-filters).
+
+## Detail
+
+**When:** one object has several sibling views.
+
+**Anatomy:** header with the object's name, its status and one primary action ("Run flow"); tabs that are links to sibling views, such as Overview, Runs, Monitors and Settings; the content of the active tab. Tabs are never steps and never more than six.
+
+**Components:** `PageHeader`, `Badge`, `Breadcrumb`, `Tabs`, `DescriptionList`, `Stat`, `Card`.
+
+## Editor
+
+**When:** the work is spatial or sequential and needs the whole screen, like arranging flow steps.
+
+**Anatomy:** a full-bleed canvas with its own toolbar (name, unsaved state, test run, save), a step palette on one side and an inspector on the other. The app sidebar folds to a rail. The editor owns the screen: it has no page header and no max width.
+
+**Components:** the canvas and nodes are product components. The toolbar, inspector fields, palette search and popups use `Button`, `IconButton`, `Field`, `Tabs`, `Menu`, `Tooltip`.
+
+## Create
+
+**When:** making a new object with sections or more than four fields.
+
+**Anatomy:** a full page at its own URL (`/monitors/new`). A header with the title and one sentence. Sections, each with a title and a short explanation beside the fields. Actions in a sticky footer: Cancel on the left of the primary action, which names the object ("Create monitor"). A closing line says what can be changed later.
+
+**Components:** `PageHeader`, `FormSection`, `Field`, `Input`, `Select`, `RadioGroup`, `Switch`, `Button`.
+
+See [forms](/patterns/forms).
+
+## Settings
+
+**When:** editing an existing object or the workspace.
+
+**Anatomy:** section navigation on the left, one form per section on the right. Each section saves on its own. A save bar appears when something changes, and leaving with unsaved changes asks first. It reuses the Create form parts, so a monitor's Settings tab and New monitor feel the same.
+
+**Components:** `Tabs` or a navigation list, `FormSection`, `Field`, `Button`, `ConfirmDialog` for the danger zone.
+
+## Rules for all
+
+- One primary button per view.
+- Every list, detail and create page handles empty, loading and error states. See [empty states](/patterns/empty-states) and [loading and errors](/patterns/loading-and-errors).
+- The page title is the `h1`. Put the app sidebar and breadcrumbs around it, not in it. See [navigation](/patterns/navigation).

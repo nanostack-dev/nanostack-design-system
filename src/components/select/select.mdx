@@ -1,0 +1,30 @@
+## Variants
+
+<Example name="rich" />
+
+Add `icon` and `description` to an option when the label alone does not explain the difference. The trigger shows the icon and the label of the selected option.
+
+<Example name="groups" />
+
+Use `groups` when options fall into named sections such as regions.
+
+<Example name="sizes" />
+
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+The list opens below the trigger and is at least as wide as the trigger. It scrolls when there is not enough room. Select does not filter: past about fifteen options, use a Combobox.
+
+## Best practices
+
+<DoDont
+  do="Order options by how often they are chosen, or by their natural order (24h, 7d, 30d)."
+  dont="Sort long lists by accident of creation date."
+/>
+<DoDont
+  do="Show the current choice with a Select in a form."
+  dont="Use a Select for two options; use a Switch or a RadioGroup."
+/>

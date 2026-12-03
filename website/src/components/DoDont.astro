@@ -1,0 +1,17 @@
+---
+interface Props {
+  do: string;
+  dont: string;
+}
+const { do: doText, dont } = Astro.props;
+---
+<div class="dodont">
+  <div class="dodont-card" data-kind="do">
+    <p class="dodont-label">Do</p>
+    <p>{doText}</p>
+  </div>
+  <div class="dodont-card" data-kind="dont">
+    <p class="dodont-label">Don’t</p>
+    <p>{dont}</p>
+  </div>
+</div>

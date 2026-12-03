@@ -1,10 +1,2 @@
-export {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-  type AccordionContentProps,
-  type AccordionItemProps,
-  type AccordionProps,
-  type AccordionTriggerProps,
-} from './accordion';
+export { Accordion, AccordionItem } from './accordion';
+export type { AccordionItemProps, AccordionProps } from './accordion';

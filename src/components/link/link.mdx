@@ -1,0 +1,22 @@
+## Variants
+
+Use the default tone almost everywhere. `muted` suits links inside secondary text, where the accent would shout.
+
+<Example name="tones" />
+
+## Behaviour
+
+Internal links render the provider's `linkComponent`, so navigation stays inside the product router. `external` opens a new tab and adds `rel="noopener noreferrer"`.
+
+<Example name="external" />
+
+## Best practices
+
+<DoDont
+  do='Link the words that name the destination: "Read the signing guide".'
+  dont='Link the words "click here", or paste a bare URL into a sentence.'
+/>
+<DoDont
+  do="Use external only when the link leaves the product."
+  dont="Mark every link external, or open internal pages in a new tab."
+/>

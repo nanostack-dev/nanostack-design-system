@@ -1,0 +1,12 @@
+@layer ns.components {
+  .ns-code {
+    padding: 0 var(--ns-space-1);
+    border: 1px solid var(--ns-color-border-subtle);
+    border-radius: var(--ns-radius-xs);
+    background: var(--ns-color-bg-subtle);
+    color: var(--ns-color-fg-default);
+    font-family: var(--ns-font-family-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,25 @@
+## Variants
+
+<Example name="sizes" />
+
+## Behaviour
+
+Put the open row in the URL (`?run=run_2f9a41`) and control the sheet with `open` and `onOpenChange`. A reload, a shared link and the back button then restore the same view.
+
+<Example name="row" />
+
+By default the sheet is modal. Pass `modal={false}` when people compare rows: the list stays usable, a click outside does not close the sheet, and Escape or the close button does.
+
+<Example name="non-modal" />
+
+## Composition
+
+A sheet inspects or quickly edits one row. Creating an object belongs on its own page, and editing an existing object belongs in its Settings tab. Use a `Dialog` for up to three fields.
+
+## Best practices
+
+<DoDont
+  do="Use a sheet to look at one row and act on it without losing the list."
+  dont="Build a multi-step form or a wizard inside a sheet."
+/>
+<DoDont do="Keep one primary button in the footer." dont="Stack a dialog on top of a sheet." />

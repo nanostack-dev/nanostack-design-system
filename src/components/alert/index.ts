@@ -1,11 +1,2 @@
-export {
-  Alert,
-  AlertAction,
-  AlertDescription,
-  AlertTitle,
-  type AlertActionProps,
-  type AlertDescriptionProps,
-  type AlertProps,
-  type AlertTitleProps,
-  type AlertTone,
-} from './alert';
+export { Alert } from './alert';
+export type { AlertProps } from './alert';

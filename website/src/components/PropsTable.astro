@@ -1,0 +1,39 @@
+---
+import type { ComponentApi } from '../lib/registry';
+
+interface Props {
+  api: ComponentApi;
+}
+const { api } = Astro.props;
+const typeOf = (prop: ComponentApi['components'][number]['props'][number]) =>
+  prop.values?.length ? prop.values.join(' | ') : prop.type;
+---
+{api.components.map((component) => (
+  <section class="props" id={`props-${component.name.toLowerCase()}`}>
+    {api.components.length > 1 && <h3>{component.name}</h3>}
+    {component.props.length === 0 && component.description && <p>{component.description}</p>}
+    {component.props.length > 0 && <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th></tr>
+        </thead>
+        <tbody>
+          {component.props.map((prop) => (
+            <tr>
+              <th scope="row">
+                <code class="prop-name">{prop.name}</code>
+                {prop.required && <span class="prop-required">required</span>}
+                <p class="prop-description">{prop.description}</p>
+              </th>
+              <td><code class="prop-type">{typeOf(prop)}</code></td>
+              <td>{prop.default ? <code>{prop.default}</code> : <span class="muted">—</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>}
+    {component.inheritedCount > 0 && (
+      <p class="props-note">Also accepts the native attributes of its element{api.slug === 'box' ? '' : <>, except <code>className</code> and <code>style</code></>}.</p>
+    )}
+  </section>
+))}

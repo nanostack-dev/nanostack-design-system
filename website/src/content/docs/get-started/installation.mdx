@@ -1,0 +1,84 @@
+---
+title: Installation
+description: Add the package, load its styles and wrap the app in the provider.
+order: 1
+---
+
+## Install
+
+```bash
+pnpm add @nanostackorg/design-system
+```
+
+React 19 is a peer dependency. The package ships compiled CSS, so the product needs no Tailwind and no PostCSS setup.
+
+## Load the styles and fonts
+
+Import both stylesheets once, at the entry of the app. Fonts are Instrument Sans and Geist Mono, self-hosted by the package.
+
+```tsx
+import '@nanostackorg/design-system/fonts.css';
+import '@nanostackorg/design-system/styles.css';
+```
+
+The stylesheet uses cascade layers, and the first declaration of a layer fixes its place. If the product also uses Tailwind, import `layers.css` first in its main CSS file, so Tailwind's preflight sits below Field and its utilities above it:
+
+```css
+@import '@nanostackorg/design-system/layers.css';
+@import 'tailwindcss';
+@import '@nanostackorg/design-system/tailwind.css';
+```
+
+Without it, a Tailwind import that comes first still keeps preflight below Field, but Field's layers then sit above the utilities, so utility classes on `Box` lose to Box's own rules.
+
+Unlayered CSS beats every layer, whatever its selector. Put your global element rules (`a`, `button`, `table`, `h1`) in `@layer base`, or they restyle components:
+
+```css
+@layer base {
+  a {
+    color: var(--ns-color-fg-link);
+  }
+}
+```
+
+Components are closed; the way to change a look is a token.
+
+## Wrap the app
+
+```tsx
+import { DesignSystemProvider } from '@nanostackorg/design-system';
+import { Link } from 'react-router';
+
+export function App() {
+  return (
+    <DesignSystemProvider theme="system" linkComponent={Link}>
+      <Routes />
+    </DesignSystemProvider>
+  );
+}
+```
+
+The provider sets the theme, contrast and density, gives popups a themed portal, and renders every link through your router. Mount it once. Dialogs, menus and sheets portal inside it, which is how they get the right tokens.
+
+## Route links through your router
+
+`ButtonLink`, `Link`, `Breadcrumb` and navigation items never import a router. They render the component you pass as `linkComponent`. The component must accept `href` and a `ref`. Without it, links are plain `<a>` elements and cause full page loads.
+
+## Build a first screen
+
+<Example component="field" name="default" />
+
+Compose screens from layout primitives (`Stack`, `Inline`, `Grid`) and components. Spacing is a prop on the primitive, never a margin. Read [page templates](/patterns/page-templates) before building a full page.
+
+## Lint your product code
+
+The package exports an ESLint plugin that enforces the closed API in product code.
+
+```js
+// eslint.config.js
+import nanostack from '@nanostackorg/design-system/eslint';
+
+export default [nanostack.configs.recommended];
+```
+
+Run it in CI with the rest of your lint. See [for agents](/get-started/for-agents) for the other checks.

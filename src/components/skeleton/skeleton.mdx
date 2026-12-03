@@ -1,0 +1,22 @@
+## Variants
+
+Pick the shape that matches what will appear: `text` for copy, `rect` for cards and images, `circle` for avatars.
+
+<Example name="shapes" />
+
+## Behaviour
+
+Mark the loading container with `aria-busy="true"` and switch it off when the data arrives. The skeletons themselves are hidden from screen readers, so the container carries the state.
+
+<Example name="composition" />
+
+## Best practices
+
+<DoDont
+  do="Mirror the final layout: the same rows, the same text lines."
+  dont="Show a single grey block where a table will appear."
+/>
+<DoDont
+  do="Replace skeletons with content in one step."
+  dont="Mix skeletons and a spinner on the same view."
+/>

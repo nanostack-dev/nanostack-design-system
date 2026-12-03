@@ -1,0 +1,31 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import ExamplePreview from '../../components/ExamplePreview.tsx';
+import { components, componentsByCategory } from '../../lib/registry';
+import { url } from '../../lib/url';
+
+const headings = componentsByCategory().map((group) => ({ depth: 2, slug: group.id, text: group.title }));
+---
+<Docs title="Components" description="Every component in Nanostack Field, by category." headings={headings}>
+  <p class="eyebrow">Components</p>
+  <h1 class="page-title">Components</h1>
+  <p class="lead">{components.length} components built on Base UI. Each page shows when to use it, live examples in every theme, accessibility notes and the full props table.</p>
+  {componentsByCategory().map((group) => (
+    <>
+      <h2 id={group.id}>{group.title}</h2>
+      <div class="gallery">
+        {group.items.map((meta) => (
+          <article class="gallery-card">
+            <div class="gallery-thumb" aria-hidden="true" inert>
+              <ExamplePreview client:visible id={`${meta.slug}/${meta.examples[0]?.file ?? 'default'}`} />
+            </div>
+            <div class="gallery-text">
+              <a class="gallery-link" href={url(`/components/${meta.slug}`)}><strong>{meta.name}</strong></a>
+              <span>{meta.description}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  ))}
+</Docs>

@@ -1,15 +1,2 @@
-export {
-  Avatar,
-  AvatarBadge,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarGroupCount,
-  AvatarImage,
-  type AvatarBadgeProps,
-  type AvatarFallbackProps,
-  type AvatarGroupCountProps,
-  type AvatarGroupProps,
-  type AvatarImageProps,
-  type AvatarProps,
-  type AvatarSize,
-} from './avatar';
+export { Avatar, AvatarGroup } from './avatar';
+export type { AvatarGroupProps, AvatarProps, AvatarShape, AvatarSize } from './avatar';

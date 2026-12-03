@@ -1,0 +1,64 @@
+---
+title: Spacing and layout
+description: A 4 px scale, four layout primitives and fixed page widths.
+order: 3
+---
+
+## Scale
+
+Spacing is a 4 px scale. Layout props take the key, not the pixels: `gap={4}` is 16 px.
+
+<TokenTable prefix="space" />
+
+Use 1 to 2 inside controls, 3 to 4 between related items, 5 to 6 between groups, 8 and up between page sections. When in doubt, use 4.
+
+## Layout primitives
+
+Spacing is owned by layout components. Content components have no outer margin.
+
+| Component | Job                                                             |
+| --------- | --------------------------------------------------------------- |
+| `Stack`   | Children in a column with a `gap`                               |
+| `Inline`  | Children in a row that wraps, with `gap`, `align` and `justify` |
+| `Grid`    | Children in columns                                             |
+| `Box`     | A surface with padding. The one open escape hatch               |
+
+```tsx
+<Stack gap={6}>
+  <Inline gap={2} justify="between">
+    <Heading>Monitors</Heading>
+    <Button variant="solid" tone="accent">
+      New monitor
+    </Button>
+  </Inline>
+  <Grid gap={4}>{monitors}</Grid>
+</Stack>
+```
+
+Never add a margin to separate components. If the gap is wrong, change the `gap` of the parent.
+
+## Page widths
+
+| Content             | Width          | Token                       |
+| ------------------- | -------------- | --------------------------- |
+| Forms               | 640 px         | `--ns-layout-form-width`    |
+| Running text        | 68 characters  | `--ns-layout-reading-width` |
+| Page content        | 1440 px        | `--ns-layout-page-max`      |
+| Tables and canvases | The full width | none                        |
+
+Forms stay narrow so labels, fields and descriptions are read in one pass. Tables and the flow canvas use all the room and never get a max width.
+
+<TokenTable prefix="layout" />
+
+## Breakpoints
+
+<TokenTable prefix="breakpoint" />
+
+Design for the content, not the device. Below `md` (768 px), expect one column: stack side-by-side content, let the app sidebar collapse, and let tables scroll horizontally inside their own container. Never let the whole page scroll sideways.
+
+## Container sizes
+
+Dialogs, popovers and containers have named widths. Use the size prop, not a pixel width.
+
+<TokenTable prefix="size.container" />
+<TokenTable prefix="size.dialog" />

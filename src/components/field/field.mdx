@@ -1,0 +1,26 @@
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+Pass `error` when your form library or server has a message. Without `error`, the field shows the browser's own validation message after a failed submit (for `required`, `type="email"`, `pattern`). Use `validate` with `validationMode="onBlur"` for checks the browser cannot do.
+
+<Example name="validation" />
+
+## Composition
+
+A `Field` labels one control. `Input`, `Textarea`, `Select`, `Combobox` and `RadioGroup` are named by the `Field` label. `Checkbox` and `Switch` are too, when you leave their own `label` off: the `Field` label is then the single visible and accessible label. A `Checkbox` or `Switch` that has its own `label` is named by it, so do not wrap it in a `Field` that has a label; use the own label alone, or a `FieldGroup` for a set.
+
+Stack fields with `Stack gap={5}`. Put two short fields side by side with `Grid columns={2}` only when they belong together, such as a schedule and a time limit. Use `FieldGroup` for a set of checkboxes or radios, and `FormSection` to title a group of fields.
+
+<Example name="group" />
+
+## Best practices
+
+<DoDont do="Mark the optional fields." dont="Put an asterisk on required fields." />
+<DoDont do="Validate on blur or submit." dont="Show an error while people are still typing." />
+<DoDont
+  do="Keep the label visible above the control."
+  dont="Use the placeholder as the label; it disappears on input."
+/>

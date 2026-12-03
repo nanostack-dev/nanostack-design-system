@@ -1,0 +1,184 @@
+@layer ns.components {
+  .ns-button {
+    --_bg: transparent;
+    --_bg-hover: var(--ns-color-bg-hover);
+    --_bg-pressed: var(--ns-color-bg-pressed);
+    --_fg: var(--ns-color-fg-default);
+    --_border: transparent;
+    --_shadow: none;
+    --_height: var(--ns-size-control-md);
+    --_pad: var(--ns-space-3);
+    --_font: var(--ns-font-size-md);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: var(--ns-space-1-5);
+    block-size: var(--_height);
+    min-inline-size: var(--_height);
+    padding-inline: var(--_pad);
+    border: 1px solid var(--_border);
+    border-radius: var(--ns-radius-md);
+    background: var(--_bg);
+    color: var(--_fg);
+    box-shadow: var(--_shadow);
+    font: inherit;
+    font-size: var(--_font);
+    font-weight: var(--ns-font-weight-semibold);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--ns-duration-fast) var(--ns-easing-out),
+      border-color var(--ns-duration-fast) var(--ns-easing-out),
+      color var(--ns-duration-fast) var(--ns-easing-out),
+      transform var(--ns-duration-fast) var(--ns-easing-out);
+
+    &[data-size='sm'] {
+      --_height: var(--ns-size-control-sm);
+      --_pad: var(--ns-space-2-5);
+      --_font: var(--ns-font-size-sm);
+      gap: var(--ns-space-1);
+    }
+    &[data-size='lg'] {
+      --_height: var(--ns-size-control-lg);
+      --_pad: var(--ns-space-4);
+      --_font: var(--ns-font-size-lg);
+      gap: var(--ns-space-2);
+    }
+    &[data-width='fill'] {
+      inline-size: 100%;
+    }
+    &[data-icon-only] {
+      padding-inline: 0;
+      inline-size: var(--_height);
+    }
+
+    /* Neutral */
+    &[data-variant='solid'][data-tone='neutral'] {
+      --_bg: var(--ns-color-bg-inverse);
+      --_bg-hover: var(--ns-color-fg-muted);
+      --_bg-pressed: var(--ns-color-fg-muted);
+      --_fg: var(--ns-color-fg-inverse);
+    }
+    &[data-variant='soft'][data-tone='neutral'] {
+      --_bg: var(--ns-color-bg-hover);
+      --_bg-hover: var(--ns-color-bg-pressed);
+    }
+    &[data-variant='outline'][data-tone='neutral'] {
+      --_bg: var(--ns-color-bg-surface);
+      --_border: var(--ns-color-border-default);
+      --_shadow: var(--ns-shadow-xs);
+    }
+    &[data-variant='ghost'][data-tone='neutral'] {
+      --_fg: var(--ns-color-fg-muted);
+    }
+
+    /* Accent and critical share one recipe */
+    &[data-tone='accent'] {
+      --_solid: var(--ns-color-accent-solid);
+      --_solid-hover: var(--ns-color-accent-solid-hover);
+      --_on-solid: var(--ns-color-accent-on-solid);
+      --_soft: var(--ns-color-accent-soft);
+      --_soft-hover: var(--ns-color-accent-soft-hover);
+      --_text: var(--ns-color-accent-text);
+      --_edge: var(--ns-color-accent-border);
+    }
+    &[data-tone='critical'] {
+      --_solid: var(--ns-color-critical-solid);
+      --_solid-hover: var(--ns-color-critical-solid-hover);
+      --_on-solid: var(--ns-color-critical-on-solid);
+      --_soft: var(--ns-color-critical-soft);
+      --_soft-hover: var(--ns-color-critical-soft-hover);
+      --_text: var(--ns-color-critical-text);
+      --_edge: var(--ns-color-critical-border);
+    }
+    &:is([data-tone='accent'], [data-tone='critical']) {
+      &[data-variant='solid'] {
+        --_bg: var(--_solid);
+        --_bg-hover: var(--_solid-hover);
+        --_bg-pressed: var(--_solid-hover);
+        --_fg: var(--_on-solid);
+        --_shadow: var(--ns-shadow-xs);
+      }
+      &[data-variant='soft'] {
+        --_bg: var(--_soft);
+        --_bg-hover: var(--_soft-hover);
+        --_bg-pressed: var(--_soft-hover);
+        --_fg: var(--_text);
+      }
+      &[data-variant='outline'] {
+        --_bg: var(--ns-color-bg-surface);
+        --_bg-hover: var(--_soft);
+        --_bg-pressed: var(--_soft-hover);
+        --_border: var(--_edge);
+        --_fg: var(--_text);
+      }
+      &[data-variant='ghost'] {
+        --_bg-hover: var(--_soft);
+        --_bg-pressed: var(--_soft-hover);
+        --_fg: var(--_text);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-loading]) {
+        background: var(--_bg-hover);
+      }
+      &[data-variant='ghost'][data-tone='neutral']:hover:not([data-disabled], [data-loading]) {
+        color: var(--ns-color-fg-default);
+      }
+    }
+    &:active:not([data-disabled], [data-loading]) {
+      background: var(--_bg-pressed);
+      transform: scale(0.98);
+    }
+
+    &[data-disabled]:not([data-loading]) {
+      --_bg: var(--ns-color-bg-disabled);
+      --_fg: var(--ns-color-fg-disabled);
+      --_border: transparent;
+      --_shadow: none;
+      cursor: not-allowed;
+    }
+    &[data-variant='ghost'][data-disabled]:not([data-loading]) {
+      --_bg: transparent;
+    }
+    &[data-loading] {
+      cursor: progress;
+    }
+  }
+
+  .ns-button-content {
+    display: inline-flex;
+    align-items: center;
+    gap: inherit;
+    min-inline-size: 0;
+  }
+  .ns-button-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ns-button-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 1.15em;
+  }
+  .ns-button[data-icon-only] .ns-button-icon {
+    font-size: 1.3em;
+  }
+  .ns-button-spinner {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  /* Hidden by opacity, not visibility, so the label still names the button. */
+  .ns-button[data-loading] .ns-button-content {
+    opacity: 0;
+  }
+}

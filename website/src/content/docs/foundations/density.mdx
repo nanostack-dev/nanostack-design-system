@@ -1,0 +1,30 @@
+---
+title: Density
+description: Comfortable by default, compact for screens that scan lots of rows.
+order: 6
+---
+
+Density is one setting on the provider, `density="comfortable"` or `density="compact"`. It changes the size tokens, not the type or the colour.
+
+<TokenTable prefix="size.control" />
+<TokenTable prefix="size.row" />
+
+| Token             | Comfortable | Compact |
+| ----------------- | ----------- | ------- |
+| `size.control.xs` | 24 px       | 22 px   |
+| `size.control.sm` | 30 px       | 26 px   |
+| `size.control.md` | 36 px       | 32 px   |
+| `size.control.lg` | 44 px       | 40 px   |
+| `size.row`        | 48 px       | 40 px   |
+
+## When to choose compact
+
+- Screens where people scan and compare: the runs table, an audit log, a long list of variables.
+- Power users who work in the product all day.
+- Setting it for a whole product, or letting users pick it in their preferences.
+
+Stay comfortable for onboarding, create pages, settings and anything touched on a phone. Do not mix the two on one screen: set density on the provider, not on a section.
+
+## What you do
+
+Use `size` props only when the design calls for a different weight (`sm` buttons in a toolbar). Never set a pixel height. Because heights come from tokens, your screens work in both densities without changes.

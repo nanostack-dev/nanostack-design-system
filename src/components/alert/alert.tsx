@@ -1,76 +1,78 @@
-import type { Icon } from '@phosphor-icons/react';
-import { cva } from 'class-variance-authority';
-import type { ComponentPropsWithRef } from 'react';
+import { CheckCircle, Info, Warning, WarningOctagon, X } from '@phosphor-icons/react';
+import type { ReactNode } from 'react';
 
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
+import type { ClosedProps, StatusTone } from '../../lib/types';
+import { IconButton } from '../button/button';
 
-export type AlertTone = 'neutral' | 'critical' | 'success' | 'warning' | 'info';
+export type AlertLive = 'off' | 'polite' | 'assertive';
 
-const alertClasses = cva(
-  "group/alert relative grid w-full gap-0.5 rounded-2xl border px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      tone: {
-        neutral: 'bg-card text-card-foreground',
-        critical:
-          'border-destructive/30 bg-destructive/5 text-destructive-on-tint *:data-[slot=alert-description]:text-destructive-on-tint',
-        success:
-          'border-success/30 bg-success/5 text-success-on-tint *:data-[slot=alert-description]:text-success-on-tint',
-        warning:
-          'border-warning/30 bg-warning/5 text-warning-on-tint *:data-[slot=alert-description]:text-warning-on-tint',
-        info: 'border-info/30 bg-info/5 text-info-on-tint *:data-[slot=alert-description]:text-info-on-tint',
-      },
-    },
-    defaultVariants: { tone: 'neutral' },
-  },
-);
+interface AlertOwnProps {
+  /**
+   * Meaning, shown by the icon and the soft background. Pick the tone from the message, not the look.
+   * @default 'info'
+   */
+  tone?: StatusTone;
+  /** A short summary in one line: "Monitor paused". The details go in `children`. */
+  title: ReactNode;
+  /**
+   * How a screen reader announces the alert. `polite` (role `status`) waits for a pause and suits
+   * messages on the page at load; `assertive` (role `alert`) interrupts, so use it only for a
+   * `critical` or `warning` message that appears after an action; `off` adds no live role.
+   * @default 'polite'
+   */
+  live?: AlertLive;
+  /** A button the person can press to fix or follow up, such as "Retry". Pass a `Button` with `size="sm"`. */
+  action?: ReactNode;
+  /** Shows a close button when set, and calls it when pressed. The parent removes the alert. */
+  onDismiss?: () => void;
+  /**
+   * Accessible name of the close button; translate it for other languages.
+   * @default 'Dismiss'
+   */
+  dismissLabel?: string;
+  /** The description: one or two sentences that say what happened and what to do. */
+  children?: ReactNode;
+}
 
-type DivProps = ClosedProps<ComponentPropsWithRef<'div'>>;
+export type AlertProps = ClosedProps<'div', AlertOwnProps>;
 
-export type AlertProps = DivProps & {
-  tone?: AlertTone;
-  icon?: Icon;
-};
-export type AlertTitleProps = DivProps;
-export type AlertDescriptionProps = DivProps;
-export type AlertActionProps = DivProps;
+const ICONS = {
+  neutral: Info,
+  info: Info,
+  success: CheckCircle,
+  warning: Warning,
+  critical: WarningOctagon,
+} as const;
 
-export function Alert({ tone = 'neutral', icon: IconComponent, children, ...props }: AlertProps) {
+const ROLES = { off: undefined, polite: 'status', assertive: 'alert' } as const;
+
+/** An inline message about the page or a section of it, with an optional action. */
+export function Alert({
+  tone = 'info',
+  title,
+  live = 'polite',
+  action,
+  onDismiss,
+  dismissLabel = 'Dismiss',
+  children,
+  ...rest
+}: AlertProps) {
+  const Icon = ICONS[tone];
   return (
-    <div
-      data-slot="alert"
-      data-tone={tone}
-      role="alert"
-      className={cn(alertClasses({ tone }))}
-      {...props}
-    >
-      {IconComponent ? <IconComponent aria-hidden /> : null}
-      {children}
+    <div {...rest} className="ns-alert" role={ROLES[live]} data-tone={tone}>
+      <span className="ns-alert-icon" aria-hidden="true">
+        <Icon weight="fill" />
+      </span>
+      <div className="ns-alert-body">
+        <p className="ns-alert-title">{title}</p>
+        {children ? <div className="ns-alert-description">{children}</div> : null}
+        {action ? <div className="ns-alert-action">{action}</div> : null}
+      </div>
+      {onDismiss ? (
+        <span className="ns-alert-dismiss">
+          <IconButton icon={<X />} label={dismissLabel} size="sm" onClick={onDismiss} />
+        </span>
+      ) : null}
     </div>
   );
-}
-
-export function AlertTitle(props: AlertTitleProps) {
-  return (
-    <div
-      data-slot="alert-title"
-      className="font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground"
-      {...props}
-    />
-  );
-}
-
-export function AlertDescription(props: AlertDescriptionProps) {
-  return (
-    <div
-      data-slot="alert-description"
-      className="text-sm text-balance text-muted-foreground md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4"
-      {...props}
-    />
-  );
-}
-
-export function AlertAction(props: AlertActionProps) {
-  return <div data-slot="alert-action" className="absolute top-2.5 right-3" {...props} />;
 }

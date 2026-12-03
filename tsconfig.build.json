@@ -4,11 +4,12 @@
     "noEmit": false,
     "declaration": true,
     "emitDeclarationOnly": true,
-    "declarationDir": "dist",
-    "outDir": "dist",
+    "allowImportingTsExtensions": false,
     "rootDir": "src",
-    "types": ["vite/client"]
+    "outDir": "dist",
+    "types": ["node"],
+    "paths": {}
   },
-  "include": ["src"],
-  "exclude": ["src/**/*.stories.tsx", "src/**/*.test.ts", "src/**/*.test.tsx", "src/stories"]
+  "include": [],
+  "files": ["src/index.ts", "src/eslint/index.ts"]
 }

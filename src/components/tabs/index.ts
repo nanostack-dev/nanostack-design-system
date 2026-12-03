@@ -1,12 +1,2 @@
-export {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-  type TabsContentProps,
-  type TabsListProps,
-  type TabsProps,
-  type TabsSize,
-  type TabsTriggerProps,
-  type TabsWidth,
-} from './tabs';
+export { Tab, TabList, TabPanel, Tabs } from './tabs';
+export type { TabListProps, TabPanelProps, TabProps, TabsProps } from './tabs';

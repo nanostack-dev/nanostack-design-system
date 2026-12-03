@@ -1,0 +1,91 @@
+@layer ns.components {
+  .ns-segmented-control {
+    --_height: var(--ns-size-control-md);
+    --_font: var(--ns-font-size-md);
+
+    display: inline-flex;
+    align-items: stretch;
+    gap: var(--ns-space-0-5);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    block-size: var(--_height);
+    padding: var(--ns-space-0-5);
+    border-radius: var(--ns-radius-md);
+    background: var(--ns-color-bg-sunken);
+
+    &[data-size='sm'] {
+      --_height: var(--ns-size-control-sm);
+      --_font: var(--ns-font-size-sm);
+    }
+    &[data-width='fill'] {
+      display: flex;
+      inline-size: 100%;
+    }
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+  .ns-segmented-control-item {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ns-space-1-5);
+    min-inline-size: 0;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--ns-space-3);
+    border: 0;
+    border-radius: var(--ns-radius-sm);
+    background: transparent;
+    color: var(--ns-color-fg-muted);
+    font: inherit;
+    font-size: var(--_font);
+    font-weight: var(--ns-font-weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--ns-duration-fast) var(--ns-easing-out),
+      color var(--ns-duration-fast) var(--ns-easing-out);
+
+    @media (hover: hover) {
+      &:hover:not([data-disabled], [data-pressed]) {
+        color: var(--ns-color-fg-default);
+      }
+    }
+    &[data-pressed] {
+      background: var(--ns-color-bg-raised);
+      color: var(--ns-color-fg-default);
+      /* A hairline as well as the shadow, so the selection survives higher contrast and dark. */
+      box-shadow:
+        var(--ns-shadow-sm),
+        0 0 0 1px var(--ns-color-border-default);
+    }
+    &[data-disabled] {
+      color: var(--ns-color-fg-disabled);
+      cursor: not-allowed;
+    }
+  }
+  .ns-segmented-control[data-width='fill'] .ns-segmented-control-item {
+    flex: 1 1 0;
+  }
+  .ns-segmented-control-label {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ns-segmented-control-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    & svg {
+      inline-size: var(--ns-size-icon-md);
+      block-size: var(--ns-size-icon-md);
+    }
+  }
+  .ns-segmented-control-item:not(:has(.ns-segmented-control-label)) {
+    padding-inline: var(--ns-space-2);
+    aspect-ratio: 1;
+  }
+}

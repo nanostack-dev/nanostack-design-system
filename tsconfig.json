@@ -9,20 +9,14 @@
     "noEmit": true,
     "skipLibCheck": true,
     "isolatedModules": true,
-    "verbatimModuleSyntax": false,
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
-    "types": ["vite/client", "node"],
+    "noUncheckedIndexedAccess": true,
+    "types": ["vite/client", "node", "@vitest/browser-playwright"],
     "paths": {
+      "@nanostackorg/design-system": ["./src/index.ts"],
       "@/*": ["./src/*"]
     }
   },
-  "include": [
-    "src",
-    ".storybook",
-    "vite.config.ts",
-    "vitest.config.ts",
-    "eslint.config.js",
-    "scripts"
-  ]
+  "include": ["src", "vitest.config.ts"]
 }

@@ -1,0 +1,34 @@
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+Pass `onRowOpen` to open a row in a `Sheet` without leaving the list; keep the open row in the URL so it can be shared, and pass its id as `activeRowId` to highlight it.
+
+<Example name="open-row" />
+
+When a row is a page of its own (a run, a flow), pass `rowHref` instead of `onRowOpen`: the first cell becomes a real link through the provider's `linkComponent`, so middle-click, copy link and open in a new tab work, and a click elsewhere on the row follows it. Use `onRowOpen` only for a sheet or panel that has no URL. A first cell that already holds its own link or button is left alone, never nested.
+
+<Example name="link-rows" />
+
+With `selectable`, a bar above the table counts the selection and holds `bulkActions`. Selection survives sorting and paging, but ids that leave `data` (deleted, or filtered out) drop out of the count and the callbacks. Clear it after a bulk action runs.
+
+<Example name="selection" />
+
+Sorting is done on the rows you pass. When the server sorts and pages, set `sortMode="server"`, control `sort`, mark the sortable columns with `sortable`, and fetch again in `onSortChange`. In client mode, missing values sort last in both directions and ties keep the order of `data`.
+
+## Composition
+
+Put a `FilterBar` above the table and a `Pagination` in `footer`. The page header owns the primary action ("New flow"); the table never does.
+
+## Best practices
+
+<DoDont
+  do="Open rows in a sheet and keep people in the list."
+  dont="Put a row of action buttons in every row; use a menu in the last column."
+/>
+<DoDont
+  do="Show at most seven columns; move the rest to the sheet."
+  dont="Scroll a list page sideways."
+/>

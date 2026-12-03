@@ -1,0 +1,72 @@
+@layer ns.components {
+  /* The box and its states come from .ns-control, the list from styles/popup.css. */
+  .ns-select {
+    justify-content: space-between;
+    margin: 0;
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+    &[data-placeholder] .ns-select-value {
+      color: var(--ns-color-fg-subtle);
+    }
+  }
+  .ns-select-value {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--ns-space-2);
+    min-inline-size: 0;
+  }
+  .ns-select-value-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--ns-color-fg-muted);
+
+    & svg {
+      inline-size: var(--ns-size-icon-md);
+      block-size: var(--ns-size-icon-md);
+    }
+  }
+  .ns-select-value-text {
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ns-select-popup {
+    min-inline-size: max(var(--anchor-width), var(--ns-size-popover-min));
+    max-inline-size: var(--ns-size-popover-lg);
+  }
+  .ns-select-item {
+    align-items: flex-start;
+    padding-block: var(--ns-space-1-5);
+  }
+  .ns-select-item .ns-popup-item-indicator,
+  .ns-select-item .ns-popup-item-icon {
+    block-size: var(--ns-font-line-height-md);
+    align-items: center;
+  }
+  .ns-select-item-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  .ns-select-item-label {
+    overflow-wrap: anywhere;
+  }
+  .ns-select-item-description {
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+  .ns-select-item[data-disabled] .ns-select-item-description {
+    color: var(--ns-color-fg-disabled);
+  }
+}

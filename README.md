@@ -1,100 +1,91 @@
 # @nanostackorg/design-system
 
-Owned shadcn/ui components, layout blocks and design tokens for Nanostack products. React 19, Tailwind CSS v4, Base UI primitives and Phosphor icons, with a closed, typed public API.
+**Field**, the Nanostack design system: React components on [Base UI](https://base-ui.com), styled by design tokens, with a closed, typed API. It has warm stone neutrals, a plum accent, Instrument Sans and Geist Mono, light and dark themes with higher-contrast variants, and comfortable and compact densities.
 
-Storybook: https://nanostack-dev.github.io/nanostack-design-system/
+Documentation: the `website/` folder (`pnpm website`). Agents read `dist/llms/llms.txt` in the installed package.
 
 ## Install
 
-1. Add the package, its peers and the fonts:
+```bash
+pnpm add @nanostackorg/design-system
+```
 
-   ```bash
-   pnpm add @nanostackorg/design-system tailwindcss @tailwindcss/vite @fontsource-variable/plus-jakarta-sans @fontsource-variable/outfit @fontsource-variable/geist-mono
-   ```
+React 19 is a peer dependency. The package ships compiled CSS: no Tailwind or PostCSS setup is needed.
 
-2. Add the Tailwind plugin to `vite.config.ts`:
+```tsx
+// main.tsx
+import '@nanostackorg/design-system/fonts.css';
+import '@nanostackorg/design-system/styles.css';
 
-   ```ts
-   import tailwindcss from '@tailwindcss/vite';
-   export default defineConfig({ plugins: [react(), tailwindcss()] });
-   ```
+import { DesignSystemProvider } from '@nanostackorg/design-system';
+import { Link } from 'react-router';
 
-3. In the main CSS file, import Tailwind, then the library tokens, then register the package output so Tailwind generates the classes its components use. The `@source` path is relative to this CSS file:
+createRoot(root).render(
+  <DesignSystemProvider theme="system" linkComponent={Link}>
+    <App />
+  </DesignSystemProvider>,
+);
+```
 
-   ```css
-   @import 'tailwindcss';
-   @import '@nanostackorg/design-system/styles.css';
-   @source "../node_modules/@nanostackorg/design-system/dist";
-   ```
+The provider:
 
-4. Load the fonts once in the entry point:
-
-   ```ts
-   import '@fontsource-variable/plus-jakarta-sans';
-   import '@fontsource-variable/outfit';
-   import '@fontsource-variable/geist-mono';
-   ```
-
-5. Wrap the app:
-
-   ```tsx
-   import { DesignSystemProvider, ThemeProvider } from '@nanostackorg/design-system';
-
-   createRoot(root).render(
-     <ThemeProvider defaultTheme="system">
-       <DesignSystemProvider>
-         <App />
-       </DesignSystemProvider>
-     </ThemeProvider>,
-   );
-   ```
+- sets the theme (`light`, `dark`, `system`), contrast (`standard`, `more`) and density (`comfortable`, `compact`);
+- renders popups and toasts inside the themed root;
+- renders every link through your router.
 
 ## Use
 
 ```tsx
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@nanostackorg/design-system';
-import { DataTable } from '@nanostackorg/design-system/blocks/data-table';
+import { Button, Dialog, DialogClose, Field, Input, Stack } from '@nanostackorg/design-system';
 
-<Card>
-  <CardHeader>
-    <CardTitle>Deployments</CardTitle>
-  </CardHeader>
-  <CardContent>
-    <Badge tone="success">Healthy</Badge>
-    <Button variant="outline" size="sm">
-      Retry
+<Dialog
+  trigger={
+    <Button variant="solid" tone="accent">
+      Create API key
     </Button>
-  </CardContent>
-</Card>;
+  }
+  title="Create API key"
+  footer={
+    <>
+      <DialogClose />
+      <Button type="submit" variant="solid" tone="accent">
+        Create key
+      </Button>
+    </>
+  }
+  onSubmit={createKey}
+>
+  <Stack gap={5}>
+    <Field label="Name">
+      <Input required />
+    </Field>
+  </Stack>
+</Dialog>;
 ```
 
-- Components are owned and expose typed content, behavior and supported variants through `@nanostackorg/design-system/components/<name>` or the root import. Their public props reject `className` and `style`.
-- Blocks: `app-shell`, `page-header`, `empty-state`, `data-table`, `stat-card`, `confirm-dialog`, `theme`, under `@nanostackorg/design-system/blocks/<name>`.
-- `cn` merges Tailwind classes: `@nanostackorg/design-system/utils`.
-- Compose layout with `Box`, `Stack`, `Inline`, `Columns` and `Spread`. Box is the open primitive for building a product component with tokens; pages and routes use the closed public components and request missing variants here.
-- Supply `DesignSystemProvider linkComponent={RouterLink}` for product router links. Without an adapter, links render ordinary anchors.
-- Dark mode is the `dark` class on `<html>`; the colour theme and contrast level are `data-ns-palette` and `data-ns-contrast`. `ThemeProvider` manages all three, and `ThemePicker` lets people choose them ([theming](docs/technical/theming.md)).
+Components take typed props only; `className` and `style` are refused. Lay out with `Stack`, `Inline`, `Grid` and `Box`. Keep products on the API with the ESLint plugin:
+
+```js
+// eslint.config.js
+import nanostack from '@nanostackorg/design-system/eslint';
+
+export default [nanostack.configs.recommended];
+```
+
+## Exports
+
+| Path                          | What                                                                                                     |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `@nanostackorg/design-system` | Components, `DesignSystemProvider`, `useToast`, prop types                                               |
+| `/styles.css`                 | Tokens, base styles and every component's CSS, in cascade layers `ns.tokens`, `ns.base`, `ns.components` |
+| `/fonts.css`                  | Instrument Sans and Geist Mono (Fontsource, variable)                                                    |
+| `/tailwind.css`               | Optional Tailwind v4 theme mapped to the tokens, for product code that uses Tailwind                     |
+| `/tokens.json`                | Every token with its value per theme                                                                     |
+| `/eslint`                     | The ESLint plugin                                                                                        |
+| `/llms/*`                     | Docs for agents: `llms.txt`, `llms-full.txt`, one Markdown file per component and guide                  |
 
 ## Develop
 
-```bash
-pnpm install --frozen-lockfile
-pnpm exec playwright install chromium
-pnpm storybook
-```
+See [AGENTS.md](AGENTS.md) for the rules, the [component contract](docs/technical/component-contract.md), and [setup](docs/development/setup.md). `pnpm check` runs every gate.
 
-- `pnpm lint`, `pnpm typecheck`, `pnpm test` (Storybook play and a11y tests in Chromium, light and dark), `pnpm build`, `pnpm test:package`.
-- Add or update a shadcn component through `pnpm shadcn:update`; follow the committed [owned component procedure](.claude/skills/own-shadcn-component/SKILL.md) and preserve the upstream merge base.
-- Rules for contributors and consumer apps: [AGENTS.md](AGENTS.md).
-- Standalone setup, architecture, tests, release and rollback: [documentation index](docs/README.md). Canonical terms: [CONTEXT.md](CONTEXT.md).
-
-## License
-
-MIT. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for shadcn/ui and Base UI.
+Upgrading from 0.4: [migration guide](docs/migration/1.0.md).

@@ -1,0 +1,45 @@
+---
+title: Empty states
+description: First use, no results and errors each get their own empty state.
+order: 5
+---
+
+An empty area is a moment to explain what the area is for and what to do next. There are three kinds, and they are not interchangeable.
+
+<Example component="empty-state" name="default" />
+
+## First use
+
+Nothing exists yet. Explain the object in one sentence and offer the one action that creates it.
+
+- Title: what is missing, as a noun phrase: "No monitors yet".
+- Description: what it is for: "A monitor runs a flow on a schedule and tells you when it fails."
+- Action: the primary button that creates one: "Create monitor". Add a secondary link to docs only if it helps.
+
+## No results
+
+Something exists, but filters or a search hide it. Keep the controls on screen so the person can undo them.
+
+- Title: "No runs match these filters".
+- Description: say what was searched and one thing to try.
+- Action: "Clear filters". Never "Create" here.
+
+## Error
+
+The data could not be loaded. This is an error, not an empty list.
+
+- Say what failed and, when you know, why: "We could not load runs."
+- Action: "Try again". Keep any filters.
+- Use an inline `Alert` when the rest of the page still works. Use an empty state in a region only when it has no content at all.
+
+<DoDont
+  do="No monitors yet. A monitor runs a flow on a schedule and tells you when it fails. [Create monitor]"
+  dont="Nothing here! Click the button to get started."
+/>
+
+## Rules
+
+- One primary action at most.
+- Never show an empty state while data is loading. Show a skeleton.
+- Use a 20 px icon at most, in muted colour. No illustrations that do not say anything.
+- An empty state inside a card or panel is smaller than a page-level one, but keeps the same three parts.

@@ -1,0 +1,24 @@
+## Variants
+
+<Example name="sizes" />
+
+## Behaviour
+
+Pass `onSubmit` when the dialog holds a form: the content becomes a `<form>`, the footer's `type="submit"` button submits it, and Enter in a field submits too. Keep the dialog open while the request runs (`loading` on the button), then close it and confirm with a toast.
+
+<Example name="form" />
+
+Control the dialog with `open` and `onOpenChange` when something other than a trigger opens it, such as a menu item or a keyboard shortcut.
+
+<Example name="controlled" />
+
+## Best practices
+
+<DoDont
+  do="Keep dialogs to one short task; send anything longer to a page."
+  dont="Put tabs, steps or a second dialog inside a dialog."
+/>
+<DoDont
+  do="Turn off dismissible when people type into the dialog."
+  dont="Let a stray click outside discard what they typed."
+/>

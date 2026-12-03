@@ -1,0 +1,26 @@
+## Variants
+
+<Example name="cards" />
+
+The `card` variant turns each option into a bordered tile with room for a description. Use it for choices that carry consequences, such as a plan or an environment.
+
+<Example name="horizontal" />
+
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+Selecting an option changes the value of a form; it does not save anything. For a setting that applies at once, use a Switch or a SegmentedControl.
+
+## Best practices
+
+<DoDont
+  do="Preselect the most common option and list the options in a meaningful order."
+  dont="Leave the group empty so that the form can be submitted without a choice."
+/>
+<DoDont
+  do="Use a Select once there are more than five options."
+  dont="Stack ten radios in a form."
+/>

@@ -1,80 +1,86 @@
-import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
-import type * as React from 'react';
+import { Popover as BasePopover } from '@base-ui/react/popover';
+import type { ReactElement, ReactNode } from 'react';
 
-import { useMaterialAttributes } from '@/lib/material';
-import { useMotionAttributes, useMotionInput } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
+import type { NoStyleProps } from '../../lib/types';
+import { usePortalContainer } from '../../provider/provider';
 
-export type PopoverSide = NonNullable<PopoverPrimitive.Positioner.Props['side']>;
-export type PopoverAlign = NonNullable<PopoverPrimitive.Positioner.Props['align']>;
+/**
+ * Side of the trigger. `inline-start` and `inline-end` follow the reading direction, so they flip
+ * in right-to-left layouts; prefer them to `left` and `right`.
+ */
+export type PopupSide = 'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end';
+export type PopupAlign = 'start' | 'center' | 'end';
 
-export type PopoverProps = PopoverPrimitive.Root.Props;
-export type PopoverTriggerProps = ClosedProps<PopoverPrimitive.Trigger.Props>;
-export type PopoverContentProps = ClosedProps<Omit<PopoverPrimitive.Popup.Props, 'render'>> & {
-  side?: PopoverSide;
-  align?: PopoverAlign;
-};
-export type PopoverHeaderProps = ClosedProps<React.ComponentProps<'div'>>;
-export type PopoverTitleProps = ClosedProps<Omit<PopoverPrimitive.Title.Props, 'render'>>;
-export type PopoverDescriptionProps = ClosedProps<
-  Omit<PopoverPrimitive.Description.Props, 'render'>
->;
-
-function Popover({ ...props }: PopoverProps) {
-  useMotionInput();
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
+export interface PopoverProps extends NoStyleProps {
+  /** The element that opens the popover, usually a `Button`. */
+  trigger: ReactElement;
+  /** Heading of the popover, also its accessible name. */
+  title: ReactNode;
+  /** The content: a filter, a short form, a few values. */
+  children: ReactNode;
+  /**
+   * Width: sm 240 px, md 320 px, lg 400 px.
+   * @default 'md'
+   */
+  size?: 'sm' | 'md' | 'lg';
+  /**
+   * Side of the trigger to open on. Flips when there is no room.
+   * @default 'bottom'
+   */
+  side?: PopupSide;
+  /**
+   * Alignment along that side.
+   * @default 'start'
+   */
+  align?: PopupAlign;
+  /** Controlled open state. */
+  open?: boolean;
+  /** Called when the popover opens or closes. */
+  onOpenChange?: (open: boolean) => void;
 }
 
-function PopoverTrigger({ ...props }: PopoverTriggerProps) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
-}
-
-function PopoverContent({ align = 'center', side = 'bottom', ...props }: PopoverContentProps) {
-  const motion = useMotionAttributes();
-  const material = useMaterialAttributes();
+/** A floating panel anchored to a trigger, for choosing or editing a value in place. */
+export function Popover({
+  trigger,
+  title,
+  children,
+  size = 'md',
+  side = 'bottom',
+  align = 'start',
+  open,
+  onOpenChange,
+}: PopoverProps) {
+  const container = usePortalContainer();
   return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Positioner
-        align={align}
-        alignOffset={0}
-        side={side}
-        sideOffset={4}
-        className="isolate z-50"
-      >
-        <PopoverPrimitive.Popup
-          data-slot="popover-content"
-          className="z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-3xl bg-popover p-4 text-sm text-popover-foreground shadow-lg ring-1 ring-foreground/5 outline-hidden dark:ring-foreground/10"
-          {...props}
-          {...motion}
-          {...material}
-        />
-      </PopoverPrimitive.Positioner>
-    </PopoverPrimitive.Portal>
+    <BasePopover.Root
+      open={open}
+      onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
+    >
+      <BasePopover.Trigger render={trigger} />
+      <BasePopover.Portal container={container}>
+        <BasePopover.Positioner
+          className="ns-popup-positioner"
+          side={side}
+          align={align}
+          sideOffset={6}
+          collisionPadding={8}
+        >
+          <BasePopover.Popup className="ns-popup ns-popover" data-size={size}>
+            <BasePopover.Title className="ns-popover-title">{title}</BasePopover.Title>
+            {children}
+          </BasePopover.Popup>
+        </BasePopover.Positioner>
+      </BasePopover.Portal>
+    </BasePopover.Root>
   );
 }
 
-function PopoverHeader({ ...props }: PopoverHeaderProps) {
-  return <div data-slot="popover-header" className="flex flex-col gap-1 text-sm" {...props} />;
+export interface PopoverCloseProps extends NoStyleProps {
+  /** A `Button` that closes the popover when clicked, such as Apply. */
+  children: ReactElement;
 }
 
-function PopoverTitle({ ...props }: PopoverTitleProps) {
-  return (
-    <PopoverPrimitive.Title
-      data-slot="popover-title"
-      className="text-base font-medium"
-      {...props}
-    />
-  );
+/** Makes its child close the surrounding popover. */
+export function PopoverClose({ children }: PopoverCloseProps) {
+  return <BasePopover.Close render={children} />;
 }
-
-function PopoverDescription({ ...props }: PopoverDescriptionProps) {
-  return (
-    <PopoverPrimitive.Description
-      data-slot="popover-description"
-      className="text-muted-foreground"
-      {...props}
-    />
-  );
-}
-
-export { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger };

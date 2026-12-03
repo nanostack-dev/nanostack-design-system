@@ -1,43 +1,62 @@
 # Design system context
 
-The design system owns visual primitives that Nanostack products can use unchanged. Products own their domain-specific meaning and composition.
+The design system owns the visual language and the components that Nanostack products use unchanged. Products own their domain meaning and how they compose the parts.
 
 ## Language
 
-**Component:** An owned UI primitive with a closed, typed public contract for content, behavior and supported variations.
+**Field:** The name of the design system's visual language and of the 1.0 rebuild: warm stone neutrals, a plum accent, soft shadows, Instrument Sans and Geist Mono.
 
-**Variant:** The supported visual weight of a component, such as solid, soft, outline or ghost.
+**Component:** A UI part with a closed, typed public contract. It lives in its own folder with its styles, metadata, guidance, examples and tests.
 
-**Tone:** The semantic meaning of a component's appearance: neutral, brand, critical, success, warning or info.
+**Component contract:** The rules every component folder follows. `pnpm check:components` enforces them ([component-contract.md](docs/technical/component-contract.md)).
 
-**Layout block:** A primitive that arranges children and owns spacing, such as Stack, Inline, Columns or Spread.
+**Metadata:** The `<slug>.meta.ts` file. It holds a component's description, when to use it, accessibility notes and example list, and the website and `llms/` are generated from it.
 
-**Block:** A reusable composition of public components that a second Nanostack product could use unchanged.
+**Guidance:** The `<slug>.mdx` file. It is the narrative between the generated sections of a component page.
 
-**Product component:** A component whose meaning belongs to one product, such as a flow step or run bar. Its public API remains closed even when its implementation uses Box.
+**Example:** A file in `examples/` that renders one use of a component. It is the single source for the website and the accessibility test suite.
 
-**Design token:** A named visual role shared across components and themes, rather than a product's arbitrary styling value.
+**Variant:** The visual weight of a component: solid, soft, outline or ghost.
 
-**Owned component:** Shadcn-origin source maintained directly by this repository after applying its public API and token conventions.
+**Tone:** The meaning a component's colour carries: neutral, accent, critical, success, warning or info. Accent marks the primary or selected thing; status tones mark status only.
 
-**Upstream merge base:** The untouched shadcn source snapshot used to merge later upstream changes into owned source.
+**Layout primitive:** A component that arranges children and owns spacing: Stack, Inline, Grid, Box.
 
-**Story:** A maintained usage example and observable behavior test for a component or block.
+**Shared look:** A stylesheet several components use so they cannot drift apart:
 
-**Material:** The surface treatment of a whole product, chosen on the root provider: `solid` (the default) or `glass`.
+- `control.css` for text-entry boxes;
+- `popup.css` for floating layers and their rows;
+- `dialog.css` for dialog parts.
 
-**Chrome:** The surfaces that frame and float over the content: sidebar, top bar, popups, dialogs, sheets and toasts. Under glass they are translucent.
+**Product component:** A component whose meaning belongs to one product, such as a flow step or an HTTP method badge. It lives in the product and composes design-system parts.
 
-**Data surface:** A surface that holds dense content: card, stat card, table, form field. Under glass it stays near-opaque.
+**Design token:** A named value in `tokens/`, written in the W3C DTCG format. Tokens come in three tiers:
 
-**Backdrop:** The brand-hued background that the app frame paints under glass, so the translucent chrome has something to show.
+- _primitives_: OKLCH colour scales and dimension scales;
+- _semantic tokens_: roles such as `color.bg.surface` and `color.accent.solid`, per theme;
+- _density tokens_: control and row heights.
 
-**Nanostack mark:** The Nanostack logo symbol, drawn in the current text colour. The sidebar brand slot shows it next to the product name unless the product passes its own mark.
+Components read semantic tokens only, as `--ns-*` custom properties.
 
-**Palette:** A colour theme: the neutral hue, the accent and the backdrop glows, chosen by the person (Tide, Lagoon, Aurora or Ember). Tide is the default. Not a material: glass and solid apply to every palette.
+**Scale:** A 12-step OKLCH colour ramp (stone, plum, red, amber, green, blue, teal, indigo, orange). Steps 1–2 are backgrounds, 3–5 are interactive fills, 6–8 are borders, 9–10 are solid fills, and 11–12 are text. Light and dark have separate ramps.
 
-**Contrast level:** `standard` or `high`. High raises text contrast (darker text in light mode, brighter in dark) and strengthens borders and control edges in every palette.
+**Theme:** Light or dark, optionally with higher contrast (`data-ns-contrast="more"`). `system` follows the operating system.
 
-**Ground:** The page colour under the backdrop. It sits below `--background`, which is the lightest control surface.
+**Density:** Comfortable (36 px controls, 48 px rows) or compact (32 px controls, 40 px rows), set on the provider.
 
-**Segment:** The segmented control's track (`--segment`) and its raised thumb for the pressed item (`--segment-thumb`).
+**Contrast pair:** A foreground and background token pair with a minimum ratio, checked in all four themes ([tokens/contrast.json](tokens/contrast.json)).
+
+**Names lock:** [tokens/names.lock](tokens/names.lock), the list of public token names. Removing or renaming a token fails the check until the lock is updated on purpose.
+
+**Page pattern:** One of the page templates products build screens from: list, detail, editor, create and settings.
+
+**Container:** Where an interaction happens. The choices are a full page, tabs, a side sheet, a dialog, a confirm dialog, a popover, an inline edit, a toast or the command palette. The website's patterns section says which to use for which job.
+
+**Status:** A component's maturity:
+
+- `alpha`: may change in any release;
+- `beta`: used in a product;
+- `stable`: changes only with a major release;
+- `deprecated`: replaced, and removed in the next major.
+
+**llms docs:** The Markdown twin of the website (`llms.txt`, `llms-full.txt`, one `.md` per page). The package ships it in `dist/llms/`, so agents read docs that match the installed version.

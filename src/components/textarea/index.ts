@@ -1,1 +1,2 @@
-export { Textarea, type TextareaFont, type TextareaProps } from './textarea';
+export { Textarea } from './textarea';
+export type { TextareaProps } from './textarea';

@@ -1,0 +1,26 @@
+## Variants
+
+<Example name="mono" />
+
+Use `mono` for values where characters and spacing matter: JSON, headers, regular expressions.
+
+## States
+
+<Example name="states" />
+
+## Behaviour
+
+<Example name="rows" />
+
+`rows` sets how many lines show when the field is empty. In browsers that support `field-sizing`, the field grows with its content up to `maxRows`, then scrolls. Other browsers keep `rows` lines and let people drag the corner.
+
+## Best practices
+
+<DoDont
+  do="Use mono for JSON bodies and header lists."
+  dont="Use mono for descriptions or names."
+/>
+<DoDont
+  do="Set rows to the usual length of the value, and maxRows so one long paste cannot push the form away."
+  dont="Leave a long textarea unbounded in a dialog."
+/>

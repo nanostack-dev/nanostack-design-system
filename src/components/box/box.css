@@ -1,0 +1,81 @@
+@layer ns.components {
+  .ns-box {
+    min-inline-size: 0;
+    padding-inline: var(--_px, 0);
+    padding-block: var(--_py, 0);
+
+    &[data-background='canvas'] {
+      background: var(--ns-color-bg-canvas);
+    }
+    &[data-background='subtle'] {
+      background: var(--ns-color-bg-subtle);
+    }
+    &[data-background='surface'] {
+      background: var(--ns-color-bg-surface);
+    }
+    &[data-background='raised'] {
+      background: var(--ns-color-bg-raised);
+    }
+    &[data-background='sunken'] {
+      background: var(--ns-color-bg-sunken);
+    }
+
+    &[data-border='subtle'] {
+      border: 1px solid var(--ns-color-border-subtle);
+    }
+    &[data-border='default'] {
+      border: 1px solid var(--ns-color-border-default);
+    }
+    &[data-border='strong'] {
+      border: 1px solid var(--ns-color-border-strong);
+    }
+
+    &[data-radius='sm'] {
+      border-radius: var(--ns-radius-sm);
+    }
+    &[data-radius='md'] {
+      border-radius: var(--ns-radius-md);
+    }
+    &[data-radius='lg'] {
+      border-radius: var(--ns-radius-lg);
+    }
+    &[data-radius='xl'] {
+      border-radius: var(--ns-radius-xl);
+    }
+
+    &[data-shadow='xs'] {
+      box-shadow: var(--ns-shadow-xs);
+    }
+    &[data-shadow='sm'] {
+      box-shadow: var(--ns-shadow-sm);
+    }
+    &[data-shadow='md'] {
+      box-shadow: var(--ns-shadow-md);
+    }
+    &[data-shadow='lg'] {
+      box-shadow: var(--ns-shadow-lg);
+    }
+
+    &[data-max-width='xs'] {
+      max-inline-size: var(--ns-size-container-xs);
+    }
+    &[data-max-width='sm'] {
+      max-inline-size: var(--ns-size-container-sm);
+    }
+    &[data-max-width='md'] {
+      max-inline-size: var(--ns-size-container-md);
+    }
+    &[data-max-width='lg'] {
+      max-inline-size: var(--ns-size-container-lg);
+    }
+    &[data-max-width='form'] {
+      max-inline-size: var(--ns-layout-form-width);
+    }
+    &[data-max-width='reading'] {
+      max-inline-size: var(--ns-layout-reading-width);
+    }
+    &[data-max-width='page'] {
+      max-inline-size: var(--ns-layout-page-max);
+    }
+  }
+}

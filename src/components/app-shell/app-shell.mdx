@@ -1,0 +1,16 @@
+## Behaviour
+
+The sidebar folds to a rail of icons when people click the toggle at its bottom, or when a page needs the width, such as the flow editor. Control it with `collapsed` to remember the choice. Below 768 px the sidebar becomes a drawer opened from a top bar.
+
+<Example name="collapsed" />
+
+## Composition
+
+Put the product mark and the workspace switcher in `header`, the signed-in member in `footer`, and two or three `SidebarSection`s in between. Every page renders a `PageHeader` first inside the shell.
+
+## Best practices
+
+<DoDont
+  do="Mark the top-level item active on every page under it."
+  dont="Add a second level of navigation to the sidebar; use tabs on the page."
+/>

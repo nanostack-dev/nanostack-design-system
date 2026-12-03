@@ -1,0 +1,20 @@
+## Variants
+
+Pass `total` and `pageSize` for the range summary, or `pageCount` when only the number of pages is known.
+
+<Example name="page-count" />
+
+## Composition
+
+`pageSizeSlot` holds a page-size control, for example a `Select` of 25, 50 and 100. Pagination does not own that state: the product resets `page` to 1 when it changes.
+
+## Best practices
+
+<DoDont
+  do="Keep Pagination under the list, right-aligned, and reset to page 1 when a filter changes."
+  dont="Keep page 12 selected after a filter leaves only 3 pages."
+/>
+<DoDont
+  do="Store the page in the URL so back and reload keep it."
+  dont="Keep it only in component state."
+/>

@@ -1,0 +1,69 @@
+@layer ns.components {
+  .ns-form-section {
+    container-type: inline-size;
+    padding-block: var(--ns-space-6);
+    min-inline-size: 0;
+
+    & + & {
+      border-block-start: 1px solid var(--ns-color-border-subtle);
+    }
+  }
+  .ns-form-section-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--ns-space-6) var(--ns-space-8);
+    max-inline-size: calc(var(--ns-layout-form-width) * 1.5 + var(--ns-space-8));
+
+    @container (max-width: 768px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ns-form-section-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-1);
+    min-inline-size: 0;
+  }
+  .ns-form-section-description {
+    margin: 0;
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .ns-form-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-5);
+    min-inline-size: 0;
+    max-inline-size: var(--ns-layout-form-width);
+  }
+  .ns-form-section-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-5);
+    min-inline-size: 0;
+  }
+  .ns-form-section-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--ns-space-2);
+  }
+
+  .ns-form-actions {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--ns-z-sticky);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--ns-space-2);
+    padding-block: var(--ns-space-3);
+    padding-inline: var(--ns-space-4);
+    border-block-start: 1px solid var(--ns-color-border-subtle);
+    background: var(--ns-color-bg-canvas);
+  }
+}

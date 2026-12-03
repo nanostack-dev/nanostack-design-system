@@ -1,0 +1,4 @@
+/* Optional: loads Instrument Sans and Geist Mono from the installed fontsource packages.
+   Import once in the app entry: import '@nanostackorg/design-system/fonts.css'. */
+@import '@fontsource-variable/instrument-sans/wdth.css';
+@import '@fontsource-variable/geist-mono/index.css';

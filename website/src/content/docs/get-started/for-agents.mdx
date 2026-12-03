@@ -1,0 +1,67 @@
+---
+title: For agents
+description: How an LLM agent builds Field screens that pass review the first time.
+order: 3
+---
+
+Field is built to be used by agents. The API is closed, the examples are real, and the docs ship as Markdown that matches the installed version.
+
+## Where to read
+
+- `llms.txt` lists every page with a one-line summary. Start there. The site serves it at `/llms.txt`, and the package ships it at `@nanostackorg/design-system/llms/llms.txt`.
+- Every page and every component has a Markdown twin (add `.md` to the URL, or read `llms/components/<slug>.md` in the package).
+- `llms-full.txt` is everything in one file, for tools that can hold it.
+- `llms/tokens.md` lists every token.
+
+Prefer the package copy: it matches the version you are building against.
+
+## How to build a screen
+
+1. Pick the page template: List, Detail, Editor, Create or Settings. See [page templates](/patterns/page-templates).
+2. Pick containers with the [decision table](/patterns/containers).
+3. Read the component's page and copy its closest example. Examples are the source of truth for props.
+4. Build with layout primitives. Check the result with the commands below.
+
+## The closed API
+
+- No `className` and no `style` on any component. TypeScript refuses them.
+- One vocabulary: `variant` is `solid`, `soft`, `outline` or `ghost`; `tone` is `neutral`, `accent`, `critical`, `success`, `warning` or `info`; `size` is `sm`, `md` or `lg`.
+- Spacing props take scale keys (`1` is 4 px, `4` is 16 px), only on `Stack`, `Inline`, `Grid` and `Box`.
+- Icon-only controls require a `label`. Form controls live inside `Field`.
+- Links go through the provider. Never import a router in a component call.
+- If a prop does not exist, the design does not allow it. Do not work around it with a wrapper, a CSS override or `Box`.
+
+## Rules for agents
+
+1. Read `llms.txt` and the pages for the components you use before writing code.
+2. One primary button per view. The primary action uses `variant="solid" tone="accent"`.
+3. Create on a page, edit where you are. Dialogs are for tasks of up to three fields and for confirmations.
+4. Never put a dialog on a dialog, tabs in a dialog, or a wizard around something that fits on one page.
+5. Tabs are links with their own URLs, at most six, never steps.
+6. Destructive actions: undo toast if reversible, confirm dialog if not, type-to-confirm only when a lot is lost.
+7. Status colours show status and nothing else. Accent marks primary, selected and focus.
+8. Use tokens in product CSS. No raw colours, pixel values or shadows.
+9. Sentence case everywhere. Buttons start with a verb. Error messages say how to fix the problem.
+10. Show empty, loading and error states for every list and every request.
+11. Do not invent components. If nothing fits, say so and ask; a product-specific part lives in the product.
+12. Check your work with the commands below before you hand it over.
+
+## Check commands
+
+In a product:
+
+```bash
+pnpm lint        # runs the @nanostackorg/design-system/eslint rules
+pnpm typecheck   # catches closed-API violations
+```
+
+In the design system repository:
+
+```bash
+pnpm check:tokens       # token names, generated files, contrast pairs
+pnpm check:css          # no raw colours or spacing in component CSS
+pnpm check:components   # every component folder is complete
+pnpm docs:api           # every public prop is documented
+```
+
+An agent that changes or adds a component follows [contributing](/get-started/contributing).

@@ -1,0 +1,5 @@
+/* The cascade-layer order of a product that uses Tailwind with Field. Import this first,
+   before `tailwindcss`: the first declaration of a layer fixes its place, so this puts
+   Tailwind's preflight (base) below Field and its utilities above it. styles.css repeats
+   the same statement, which changes nothing once this one is in. */
+@layer theme, base, ns.tokens, ns.base, ns.components, components, utilities;

@@ -1,0 +1,59 @@
+---
+title: Forms
+description: Create on a page, edit in sections, validate on blur and never lose someone's changes.
+order: 3
+---
+
+## Create on a page
+
+A form with more than four fields, or sections, is a full page. Up to three fields that must finish now can be a dialog. Anything else, such as a wizard, is the wrong shape: show all sections on one page.
+
+<Example component="field" name="default" />
+
+A create page has:
+
+1. A `PageHeader` with the title and one sentence ("Runs a flow on a schedule and tells you when it fails.").
+2. Sections, each a `FormSection` with a title, a sentence of explanation beside the fields, and its fields.
+3. A sticky footer with Cancel and the primary action named for the object, "Create monitor".
+4. A closing line that says what can be changed later.
+
+## Edit in sections
+
+An existing object's form is its Settings tab. It reuses the create form, split into sections that save on their own, so a change to Alerts does not touch Schedule. A save bar appears when something in a section changes. It offers Save and Discard, and names what is unsaved.
+
+## Fields
+
+Every control lives in a `Field`, which wires the label, description and error to the control.
+
+- **Labels** sit above the control, in sentence case, and name the value ("Flow name").
+- **Descriptions** say what the value does or what format it takes, not what the label already says.
+- **Placeholders** are examples, never labels or instructions.
+- **Optional marking.** Mark the optional fields ("Optional"), not the required ones, and keep most forms to required fields.
+- **Defaults.** Set the safest or most common value. People should be able to submit a form without touching every field.
+
+<Example component="field" name="group" />
+
+## Validation
+
+- Validate on blur for a field's format, and on submit for everything.
+- Do not show an error while someone is still typing their first entry.
+- Once a field has an error, re-validate as they type, and clear the error as soon as the value is valid.
+- Put the message under the field. It says how to fix the problem: "Enter an email address like ops@acme.dev".
+- On a failed submit, move focus to the first invalid field. For a long form add an `Alert` at the top that lists the problems.
+- Server errors that belong to a field go on that field. Errors with no field go in an inline alert above the actions.
+
+<Example component="field" name="validation" />
+
+## Actions
+
+Cancel and the primary action sit together at the end of the form, in a sticky footer when the form scrolls. The primary action is the only solid button. While it works, it shows a spinner and stays disabled, and the label does not change.
+
+## Unsaved changes
+
+Leaving a form with unsaved changes asks first: "Leave without saving? Your changes to Checkout webhook will be lost." Buttons: "Stay" and "Leave". Do not ask when nothing changed. A browser's `beforeunload` covers closing the tab.
+
+## Dialog forms
+
+A dialog form has at most three fields, a title that names the task, a primary action that names the result ("Create key"), and does not close on a click outside while it holds input.
+
+<Example component="dialog" name="form" />

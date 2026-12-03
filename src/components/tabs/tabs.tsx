@@ -1,83 +1,157 @@
-import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
+import { Tabs as BaseTabs } from '@base-ui/react/tabs';
+import { Children, createContext, isValidElement, use, type ReactNode } from 'react';
 
-import { useMotionAttributes } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
+import type { NoStyleProps } from '../../lib/types';
+import { useDesignSystem } from '../../provider/provider';
 
-export type TabsSize = 'sm' | 'md';
-export type TabsWidth = 'auto' | 'fill';
+/** The selected value, for link tabs, which have no Base UI tab state to read it from. */
+const TabsValueContext = createContext<string | undefined>(undefined);
 
-export type TabsProps = ClosedProps<Omit<TabsPrimitive.Root.Props, 'render'>>;
+export interface TabsProps extends NoStyleProps {
+  /** The selected tab, when controlled. Pass the current route segment for link tabs. */
+  value?: string;
+  /** The selected tab on first render, when uncontrolled. */
+  defaultValue?: string;
+  /** Called with the value of the tab people select. */
+  onValueChange?: (value: string) => void;
+  /**
+   * A `TabList` followed by `TabPanel` elements. Tabs with `href` are navigation, not tabs: they
+   * render as links in a `nav` and need no panels.
+   */
+  children: ReactNode;
+}
 
-export type TabsListProps = ClosedProps<Omit<TabsPrimitive.List.Props, 'render'>> & {
-  size?: TabsSize;
-  width?: TabsWidth;
-};
-
-export type TabsTriggerProps = ClosedProps<Omit<TabsPrimitive.Tab.Props, 'render'>>;
-
-export type TabsContentProps = ClosedProps<Omit<TabsPrimitive.Panel.Props, 'render'>>;
-
-export function Tabs({ orientation = 'horizontal', ...props }: TabsProps) {
+/** Switches between sibling views of one object. */
+export function Tabs({ value, defaultValue, onValueChange, children }: TabsProps) {
   return (
-    <TabsPrimitive.Root
-      data-slot="tabs"
-      data-orientation={orientation}
-      orientation={orientation}
-      className="group/tabs flex min-h-0 gap-2 data-horizontal:flex-col"
-      {...props}
-    />
+    <TabsValueContext value={value}>
+      <BaseTabs.Root
+        className="ns-tabs"
+        value={value}
+        defaultValue={defaultValue}
+        onValueChange={onValueChange ? (next) => onValueChange(next as string) : undefined}
+      >
+        {children}
+      </BaseTabs.Root>
+    </TabsValueContext>
   );
 }
 
-const listSizeClass: Record<TabsSize, string> = {
-  sm: 'group-data-horizontal/tabs:h-8 p-0.5',
-  md: 'group-data-horizontal/tabs:h-9 p-1',
-};
+export interface TabListProps extends NoStyleProps {
+  /** Names the set of tabs, or the navigation landmark for link tabs, for screen readers: "Flow sections". */
+  label: string;
+  /**
+   * Tab height and text size: md under a page header, sm inside a card or a panel.
+   * @default 'md'
+   */
+  size?: 'sm' | 'md';
+  /** `Tab` elements, at most six. */
+  children: ReactNode;
+}
 
-const listWidthClass: Record<TabsWidth, string> = {
-  auto: 'w-fit',
-  fill: 'w-full min-w-0',
-};
-
-export function TabsList({ size = 'md', width = 'auto', ...props }: TabsListProps) {
+/**
+ * The row of tabs, with the moving indicator. When its `Tab` children have `href`, it renders a
+ * `nav` landmark of links instead of a tab list.
+ */
+export function TabList({ label, size = 'md', children }: TabListProps) {
+  const links = Children.toArray(children).some(
+    (child) => isValidElement<{ href?: string }>(child) && Boolean(child.props.href),
+  );
+  if (links) {
+    return (
+      <nav className="ns-tab-list" aria-label={label} data-size={size} data-links="">
+        {children}
+      </nav>
+    );
+  }
   return (
-    <TabsPrimitive.List
-      data-slot="tabs-list"
-      data-size={size}
-      data-width={width}
-      className={cn(
-        'group/tabs-list inline-flex items-center justify-center rounded-full bg-segment text-muted-foreground inset-ring inset-ring-segment-edge group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col group-data-vertical/tabs:rounded-2xl',
-        listSizeClass[size],
-        listWidthClass[width],
-      )}
-      {...props}
-    />
+    <BaseTabs.List className="ns-tab-list" aria-label={label} data-size={size}>
+      {children}
+      <BaseTabs.Indicator className="ns-tab-indicator" />
+    </BaseTabs.List>
   );
 }
 
-export function TabsTrigger(props: TabsTriggerProps) {
-  const motion = useMotionAttributes();
+export interface TabProps extends NoStyleProps {
+  /** Identifies the tab and its panel. */
+  value: string;
+  /** The view's name: one or two words. */
+  children: ReactNode;
+  /** Icon before the label. Use icons on every tab or on none. */
+  icon?: ReactNode;
+  /** A count after the label, such as open incidents. */
+  count?: number;
+  /**
+   * Makes the tab a link, rendered with the provider's `linkComponent`, so each view has its own URL.
+   * A row of link tabs is a `nav` of plain links, not a tab list: the active one, the tab whose
+   * `value` equals `Tabs value`, gets `aria-current="page"`. Set `Tabs value` from the route.
+   */
+  href?: string;
+  /**
+   * Shows the item but blocks it; say why nearby when the reason is not obvious.
+   * @default false
+   */
+  disabled?: boolean;
+}
+
+/** One tab. */
+export function Tab({ value, children, icon, count, href, disabled }: TabProps) {
+  const { linkComponent: Link } = useDesignSystem();
+  const current = use(TabsValueContext);
+  const content = (
+    <>
+      {icon ? (
+        <span className="ns-tab-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+      <span>{children}</span>
+      {count !== undefined ? <span className="ns-tab-count">{count}</span> : null}
+    </>
+  );
+  if (href) {
+    const active = current === value;
+    return (
+      <Link
+        href={href}
+        className="ns-tab ns-focus-ring"
+        aria-current={active ? 'page' : undefined}
+        aria-disabled={disabled || undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={
+          disabled ? (event: { preventDefault: () => void }) => event.preventDefault() : undefined
+        }
+        data-active={active || undefined}
+        data-disabled={disabled || undefined}
+      >
+        {content}
+      </Link>
+    );
+  }
   return (
-    <TabsPrimitive.Tab
-      data-slot="tabs-trigger"
-      className={cn(
-        "relative inline-flex h-[calc(100%-1px)] min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-transparent! px-3 py-1 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,border-color,box-shadow,opacity] group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-vertical/tabs:rounded-2xl group-data-vertical/tabs:px-3 group-data-vertical/tabs:py-1.5 hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        'group-data-[size=sm]/tabs-list:gap-1.5 group-data-[size=sm]/tabs-list:px-2 group-data-[size=sm]/tabs-list:text-xs',
-        'data-active:bg-segment-thumb data-active:text-foreground data-active:shadow-segment-thumb data-active:[&_svg]:text-primary',
-      )}
-      {...props}
-      {...motion}
-    />
+    <BaseTabs.Tab className="ns-tab ns-focus-ring" value={value} disabled={disabled}>
+      {content}
+    </BaseTabs.Tab>
   );
 }
 
-export function TabsContent(props: TabsContentProps) {
+export interface TabPanelProps extends NoStyleProps {
+  /** The value of the tab that shows this panel. */
+  value: string;
+  /** The view. */
+  children: ReactNode;
+  /**
+   * Keeps the panel in the DOM while hidden, to preserve its state.
+   * @default false
+   */
+  keepMounted?: boolean;
+}
+
+/** The content shown for one tab. */
+export function TabPanel({ value, children, keepMounted = false }: TabPanelProps) {
   return (
-    <TabsPrimitive.Panel
-      data-slot="tabs-content"
-      className="min-h-0 flex-1 text-sm outline-none"
-      {...props}
-    />
+    <BaseTabs.Panel className="ns-tab-panel ns-focus-ring" value={value} keepMounted={keepMounted}>
+      {children}
+    </BaseTabs.Panel>
   );
 }

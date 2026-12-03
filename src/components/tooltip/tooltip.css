@@ -1,0 +1,36 @@
+@layer ns.components {
+  .ns-tooltip-positioner {
+    z-index: var(--ns-z-tooltip);
+  }
+  .ns-tooltip {
+    display: flex;
+    align-items: center;
+    gap: var(--ns-space-2);
+    max-inline-size: var(--ns-size-tooltip-max);
+    padding: var(--ns-space-1) var(--ns-space-2);
+    border-radius: var(--ns-radius-sm);
+    background: var(--ns-color-bg-inverse);
+    color: var(--ns-color-fg-inverse);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+    font-weight: var(--ns-font-weight-medium);
+    transform-origin: var(--transform-origin);
+    transition:
+      transform var(--ns-duration-fast) var(--ns-easing-out),
+      opacity var(--ns-duration-fast) var(--ns-easing-out);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    /* Moving between triggers in a toolbar shows the next tooltip at once. */
+    &[data-instant] {
+      transition: none;
+    }
+  }
+  .ns-tooltip-shortcut {
+    opacity: 0.7;
+    font-weight: var(--ns-font-weight-regular);
+  }
+}

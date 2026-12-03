@@ -1,0 +1,13 @@
+@layer ns.components {
+  /* Rows, groups and separators come from styles/popup.css. */
+  .ns-menu {
+    max-inline-size: var(--ns-size-popover-md);
+  }
+  .ns-menu .ns-popup-item[data-popup-open] {
+    background: var(--ns-color-bg-hover);
+  }
+  .ns-menu .ns-popup-item-hint svg {
+    inline-size: var(--ns-size-icon-sm);
+    block-size: var(--ns-size-icon-sm);
+  }
+}

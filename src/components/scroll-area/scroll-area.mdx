@@ -1,0 +1,16 @@
+## Variants
+
+`maxHeight` presets limit the height; the area scrolls once the content is taller. Use `horizontal` or `both` for content that must not wrap, such as a wide response.
+
+<Example name="orientations" />
+
+## Best practices
+
+<DoDont
+  do="Always give the area a label that names its content."
+  dont="Nest scroll areas, or scroll a region that already fits."
+/>
+<DoDont
+  do="Limit the height with a preset when the content can be long."
+  dont="Let a log grow to thousands of rows inside a page that also scrolls."
+/>

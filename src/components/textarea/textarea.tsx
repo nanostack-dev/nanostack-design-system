@@ -1,44 +1,61 @@
-import { cva } from 'class-variance-authority';
-import type { ComponentProps } from 'react';
+import { Input as BaseInput } from '@base-ui/react/input';
+import type { ComponentPropsWithRef, CSSProperties } from 'react';
 
-import { useMaterialAttributes } from '@/lib/material';
-import { useMotionAttributes } from '@/lib/motion';
-import type { ClosedProps } from '@/lib/closed-props';
-import { cn } from '@/lib/utils';
+import type { NoStyleProps, Size, Width } from '../../lib/types';
 
-export type TextareaFont = 'sans' | 'mono';
+type NativeTextareaProps = ComponentPropsWithRef<'textarea'>;
 
-const textareaClasses = cva(
-  'flex field-sizing-content min-h-16 w-full resize-none rounded-2xl border border-control-edge bg-background px-3 py-3 transition-[color,box-shadow,background-color] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40',
-  {
-    variants: {
-      font: {
-        sans: 'font-sans text-base md:text-sm',
-        mono: 'font-mono text-base md:text-xs',
-      },
-    },
-    defaultVariants: { font: 'sans' },
-  },
-);
-
-export function textareaStyles(options: Parameters<typeof textareaClasses>[0]) {
-  return cn(textareaClasses(options));
+export interface TextareaProps
+  extends NoStyleProps, Omit<NativeTextareaProps, 'className' | 'style' | 'size'> {
+  /**
+   * Text size and padding. Follows the density of the provider.
+   * @default 'md'
+   */
+  size?: Size;
+  /**
+   * `fill` takes the width of the field; `auto` keeps the native width.
+   * @default 'fill'
+   */
+  width?: Width;
+  /**
+   * Lines shown when the field is empty. Where the browser supports it, the field then grows with its content.
+   * @default 3
+   */
+  rows?: number;
+  /** Largest height in lines before the field scrolls. Without it the field grows with its content. */
+  maxRows?: number;
+  /**
+   * Monospace text, for JSON bodies, headers and other code-like values.
+   * @default false
+   */
+  mono?: boolean;
+  /** Called with the new value on every change. */
+  onValueChange?: ComponentPropsWithRef<typeof BaseInput>['onValueChange'];
 }
 
-export type TextareaProps = ClosedProps<ComponentProps<'textarea'>> & {
-  font?: TextareaFont;
-};
-
-export function Textarea({ font, ...props }: TextareaProps) {
-  const motion = useMotionAttributes();
-  const material = useMaterialAttributes();
+/** A multi-line text input that grows with its content. Put it in a `Field` for its label. */
+export function Textarea({
+  size = 'md',
+  width = 'fill',
+  rows = 3,
+  maxRows,
+  mono = false,
+  ...rest
+}: TextareaProps) {
+  const vars = { '--_rows': rows, '--_max-rows': maxRows } as CSSProperties;
   return (
-    <textarea
-      data-slot="textarea"
-      className={textareaStyles({ font })}
-      {...props}
-      {...motion}
-      {...material}
-    />
+    <span
+      className="ns-control ns-textarea"
+      data-size={size}
+      data-width={width}
+      data-mono={mono || undefined}
+      style={vars}
+    >
+      <BaseInput
+        {...(rest as object)}
+        render={<textarea rows={rows} />}
+        className="ns-control-input ns-textarea-input"
+      />
+    </span>
   );
 }

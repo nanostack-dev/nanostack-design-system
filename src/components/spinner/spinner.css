@@ -1,0 +1,36 @@
+@layer ns.components {
+  .ns-spinner {
+    display: inline-flex;
+    flex-shrink: 0;
+    inline-size: var(--ns-size-icon-md);
+    block-size: var(--ns-size-icon-md);
+    color: currentColor;
+
+    &[data-size='sm'] {
+      inline-size: var(--ns-size-icon-sm);
+      block-size: var(--ns-size-icon-sm);
+    }
+    &[data-size='lg'] {
+      inline-size: var(--ns-size-icon-lg);
+      block-size: var(--ns-size-icon-lg);
+    }
+    & svg {
+      inline-size: 100%;
+      block-size: 100%;
+      animation: ns-spin var(--ns-duration-spin) linear infinite;
+    }
+  }
+
+  /* A spinner keeps turning under reduced motion, slower, so loading stays visible. */
+  @media (prefers-reduced-motion: reduce) {
+    .ns-spinner svg {
+      animation-duration: var(--ns-duration-spin-reduced);
+    }
+  }
+
+  @keyframes ns-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

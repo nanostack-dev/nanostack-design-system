@@ -1,27 +1,45 @@
 # Development troubleshooting
 
-## Fresh clone resolves a parent shadcn installation
+## Browser tests fail with `Cannot read properties of null (reading 'useRef')`
 
-Install with `pnpm install --frozen-lockfile` in this repository before invoking tooling. A parent `node_modules` can otherwise supply a version different from the lockfile. Confirm the resolved tool with `pnpm exec shadcn --version`, then rerun the component update/check procedure.
+Two copies of React were loaded: Vite re-optimised a dependency in the middle of a run (it prints "Vite unexpectedly reloaded a test"). [vitest.config.ts](../../vitest.config.ts) pre-bundles React, Phosphor and every Base UI entry so this should not happen. If a new dependency triggers it, add it to `optimizeDeps.include`, delete `node_modules/.vite`, and rerun.
 
-## Consumer styles are missing
+## A test file fails to import with `Failed to resolve import "./components/<slug>"`
 
-Verify the consumer imports Tailwind before library CSS and that its `@source` points at the installed library `dist`, relative to the CSS file. Run the consumer build and verify the affected component in the browser. The [installation guide](../../README.md#install) and packed-package tests own this contract.
-
-## Router links behave like ordinary anchors
-
-Supply the consumer router adapter through `DesignSystemProvider linkComponent={RouterLink}`. The default intentionally renders anchors. Verify navigation, keyboard activation and tooltip behavior in the consuming app; do not hard-code an application router into the library.
+`src/index.ts` lists a folder that has no `index.ts` yet (a half-written component). Finish the folder or run `pnpm sync` after removing it.
 
 ## Browser tests cannot find Chromium
 
-Run `pnpm exec playwright install chromium`; on a Linux host missing system libraries, use the host-appropriate `--with-deps` installation. Rerun the affected story and confirm both theme projects execute. Report browser/sandbox failures as verification limits rather than passing checks.
+Run `pnpm exec playwright install chromium` (on Linux CI, `--with-deps`). Report sandbox or browser failures as verification limits, not passes.
+
+## A product's components look unstyled
+
+The product did not import `@nanostackorg/design-system/styles.css`, or rendered components outside `DesignSystemProvider`. The provider sets the theme attributes and the `.ns-root` element defaults. Popups that render outside it lose the theme.
+
+## A product's CSS overrides a component
+
+Product CSS outside a cascade layer beats every `ns` layer. That only matters when the product targets `ns-` classes or bare elements inside components. The ESLint plugin flags `ns-` class names. Scope bare element rules, such as `h2 { … }` in prose styles, to the product's own containers.
+
+## Router links behave like plain anchors
+
+Pass the router's link as `DesignSystemProvider linkComponent={Link}`. The default is `<a>`.
 
 ## Package release identity fails
 
-The tag must be `v` followed by the exact package version, and the release commit must be reachable from `origin/main`. The changelog must contain that version and nonempty notes. Follow [publishing](../runbooks/deployment.md); fix identity in a reviewed source change instead of moving a published tag.
+The tag must be `v` plus the exact package version, the commit must be on `origin/main`, and `CHANGELOG.md` must have that version with notes. Fix the source in a reviewed change; never move a published tag. See [publishing](../runbooks/deployment.md).
 
 ## Every CI check fails with `start engine: new client: context deadline exceeded`
 
-Symptom (2026-11-17): every `dagger check` job on a GitHub-hosted runner waits 10 minutes, then fails at `connecting to engine`. A freshly started `registry.dagger.io/engine:v1.0.0-beta.27` container exits at once with `failed to create engine: merge the engine image's entries: root 4875 did not merge (expired true, retained false)` (`docker logs dagger-engine-v1.0.0-beta.27`). An engine started before that point keeps working, so a warm self-hosted engine hides it; a fresh `v1.0.0-beta.24` engine starts normally.
+Seen on 2026-11-17: a fresh `registry.dagger.io/engine:v1.0.0-beta.27` container exits at once. CI pins engine `v1.0.0-beta.24` (`engineVersion` in `.dagger/modules/designsystem/dagger-module.toml` and the `setup-dagger` SHA in `.github/workflows/ci.yml`). Move forward only to an engine whose fresh start works: `docker run --rm --privileged registry.dagger.io/engine:<version>` must stay up.
 
-Fix: CI pins engine `v1.0.0-beta.24` again (`engineVersion` in `.dagger/modules/designsystem/dagger-module.toml` and the `setup-dagger` SHA in `.github/workflows/ci.yml`). Move forward again only to an engine release whose fresh start works: `docker run --rm --privileged registry.dagger.io/engine:<version>` must stay up.
+## `pnpm docs:api` takes minutes
+
+Seen on 2026-12-02: building the props JSON took over ten minutes, because `react-docgen-typescript` built a new TypeScript program for each component file. `scripts/docs/api.mjs` now parses every component in one `parse` call (about 20 seconds). Keep it that way when changing the script.
+
+## `dagger check` fails in a git worktree
+
+Seen on 2026-12-02: in a linked worktree with `extensions.worktreeConfig`, Dagger stops at `core.repositoryformatversion does not support extension: worktreeconfig` before running any check. Run the checks from the primary checkout, or run the underlying `pnpm` scripts directly; CI is unaffected.
+
+## The website works locally but its links 404 on GitHub Pages
+
+Pages serves the site under `/nanostack-design-system`. A hand-written root-absolute `href` in a page or component skips that base. Use `url()` from `website/src/lib/url.ts` in `.astro` and `.tsx` files; Markdown links in content pages go through `BaseLink` automatically. Check the built site with `grep -rho 'href="/[^"]*"' website/dist | grep -v '^href="/nanostack-design-system'`.

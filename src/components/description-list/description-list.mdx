@@ -1,0 +1,22 @@
+## Variants
+
+Use `stacked` where space is tight: in a card beside other content or in a sheet. Use `inline` for a page of details: the terms line up in one column, which makes scanning easy. The inline layout measures the list itself, not the screen, so it stacks inside a narrow card even on a wide page.
+
+<Example name="inline" />
+
+## Composition
+
+Inside a `Card`, a description list replaces a stack of labelled rows.
+
+<Example name="in-card" />
+
+## Best practices
+
+<DoDont
+  do='Show "—" for an attribute with no value, or "None" when none is a fact.'
+  dont="Hide the row so the list changes shape between objects."
+/>
+<DoDont
+  do="Put long identifiers in monospace with Text mono; they wrap anywhere."
+  dont="Truncate an ID someone needs to copy."
+/>

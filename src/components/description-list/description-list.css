@@ -1,0 +1,62 @@
+@layer ns.components {
+  .ns-description-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-4);
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    container-type: inline-size;
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+
+    &[data-layout='inline'] {
+      gap: 0;
+    }
+  }
+  .ns-description-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-0-5);
+    min-inline-size: 0;
+  }
+  .ns-description-term {
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    font-weight: var(--ns-font-weight-medium);
+    line-height: var(--ns-font-line-height-sm);
+    overflow-wrap: anywhere;
+  }
+  .ns-description-value {
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--ns-color-fg-default);
+    overflow-wrap: anywhere;
+
+    &[data-empty] {
+      color: var(--ns-color-fg-subtle);
+    }
+  }
+
+  .ns-description-list[data-layout='inline'] .ns-description-item {
+    padding-block: var(--ns-space-3);
+    border-block-end: 1px solid var(--ns-color-border-subtle);
+  }
+  .ns-description-list[data-layout='inline'] .ns-description-item:first-child {
+    padding-block-start: 0;
+  }
+  .ns-description-list[data-layout='inline'] .ns-description-item:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+
+  /* Wide enough for two columns: term on the left, value on the right. */
+  @container (min-width: 640px) {
+    .ns-description-list[data-layout='inline'] .ns-description-item {
+      display: grid;
+      grid-template-columns: var(--ns-size-popover-min) minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: var(--ns-space-4);
+    }
+  }
+}

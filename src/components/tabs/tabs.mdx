@@ -1,0 +1,13 @@
+## Behaviour
+
+Give each view of a detail page its own URL: pass `href` to each `Tab` and set `Tabs value` from the route. Link tabs are navigation, not the tab pattern: they render a `nav` landmark (named by the `TabList` `label`) of plain links, with `aria-current="page"` on the active one, no `tab` or `tabpanel` roles and no panels, because the routes are the panels. They look the same. Use all link tabs or none in one `TabList`.
+
+<Example name="links" />
+
+## Best practices
+
+<DoDont
+  do="Use at most six tabs, in the order people use them; Settings last."
+  dont="Use tabs for the steps of a form."
+/>
+<DoDont do="Show a count when it tells people where to look." dont="Put a count on every tab." />

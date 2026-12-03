@@ -1,0 +1,50 @@
+@layer ns.components {
+  .ns-page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-3);
+    min-inline-size: 0;
+  }
+  .ns-page-header-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ns-space-4);
+  }
+  .ns-page-header-heading {
+    display: flex;
+    flex: 1 1 var(--ns-size-container-xs);
+    flex-direction: column;
+    gap: var(--ns-space-1-5);
+    min-inline-size: 0;
+  }
+  .ns-page-header-description {
+    max-inline-size: var(--ns-layout-reading-width);
+    margin: 0;
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-md);
+    line-height: var(--ns-font-line-height-md);
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .ns-page-header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ns-space-2) var(--ns-space-3);
+    margin-block-start: var(--ns-space-1);
+    color: var(--ns-color-fg-muted);
+    font-size: var(--ns-font-size-sm);
+    line-height: var(--ns-font-line-height-sm);
+  }
+  .ns-page-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ns-space-2);
+  }
+  .ns-page-header-tabs {
+    margin-block-start: var(--ns-space-2);
+  }
+}
