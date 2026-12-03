@@ -10,6 +10,8 @@ A `CheckboxGroup` keeps the checked values as a list. Wrap it in a `FieldGroup` 
 
 <Example name="states" />
 
+`disabled` blocks the checkbox and takes it out of the Tab order. `readOnly` blocks changes but keeps it focusable and announced, so people can still reach a value they cannot change, such as a permission every owner has. Say why in its `description`.
+
 ## Behaviour
 
 A checkbox changes a value that is saved with the form, unlike a Switch, which applies at once. Use `indeterminate` for a parent that stands for a partly chosen list; give the group `allValues` and the parent `parent` and the group keeps them in sync.

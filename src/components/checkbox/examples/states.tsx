@@ -12,6 +12,12 @@ export default function Example() {
         disabled
         defaultChecked
       />
+      <Checkbox
+        label="Manage members"
+        description="Owners always manage members."
+        readOnly
+        defaultChecked
+      />
       <Checkbox label="Select all runs" indeterminate />
     </Stack>
   );

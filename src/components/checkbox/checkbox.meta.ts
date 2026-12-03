@@ -21,7 +21,7 @@ export default defineMeta({
     { file: 'default', title: 'Default' },
     { file: 'group', title: 'CheckboxGroup in a FieldGroup' },
     { file: 'select-all', title: 'Select all with a mixed state' },
-    { file: 'states', title: 'Description, error and disabled' },
+    { file: 'states', title: 'Description, error, disabled and read-only' },
     { file: 'worst-case', title: 'Long labels' },
   ],
   accessibility: [
@@ -29,6 +29,7 @@ export default defineMeta({
     'The checkbox is named by its own label, so a Checkbox in a Field is named "I accept the terms", not by the Field label. The Field description and error are still connected.',
     'The description is the accessible description. A mixed box reports aria-checked="mixed".',
     'Inside a FieldGroup, the legend is read before each checkbox.',
+    'A read-only checkbox stays in the Tab order and is announced as read-only (aria-readonly); Space and clicks do not change it. A disabled one is skipped by Tab.',
   ],
   content: [
     'Labels are short phrases that read true when ticked: "Email me when a run fails".',

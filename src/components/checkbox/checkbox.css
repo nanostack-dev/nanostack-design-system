@@ -18,6 +18,9 @@
       color: var(--ns-color-fg-disabled);
       cursor: not-allowed;
     }
+    &[data-readonly] {
+      cursor: default;
+    }
   }
   .ns-checkbox-label:has(> .ns-visually-hidden) {
     gap: 0;
@@ -47,11 +50,11 @@
       border-color var(--ns-duration-fast) var(--ns-easing-out);
 
     @media (hover: hover) {
-      &:hover:not([data-disabled], [data-checked], [data-indeterminate]) {
+      &:hover:not([data-disabled], [data-readonly], [data-checked], [data-indeterminate]) {
         border-color: var(--ns-color-border-control-hover);
       }
-      &:hover:not([data-disabled])[data-checked],
-      &:hover:not([data-disabled])[data-indeterminate] {
+      &:hover:not([data-disabled], [data-readonly])[data-checked],
+      &:hover:not([data-disabled], [data-readonly])[data-indeterminate] {
         background: var(--ns-color-accent-solid-hover);
       }
     }
