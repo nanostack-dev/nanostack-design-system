@@ -1,6 +1,8 @@
 ---
 import { codeToHtml } from 'shiki';
 
+import { codeTheme } from '../lib/code-theme.mjs';
+
 interface Props {
   code: string;
   lang?: string;
@@ -8,8 +10,7 @@ interface Props {
 const { code, lang = 'tsx' } = Astro.props;
 const html = await codeToHtml(code, {
   lang,
-  themes: { light: 'github-light', dark: 'github-dark-dimmed' },
-  defaultColor: false,
+  theme: codeTheme,
 });
 ---
 <div class="code">
