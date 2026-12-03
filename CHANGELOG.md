@@ -18,6 +18,8 @@
 - A `Table` or `DataTable` placed directly in a `Card padding="none"` or a `Sheet padding="none"` drops its own border, radius and shadow, instead of drawing a second frame just inside the container's edge.
 - Higher contrast also strengthens `--ns-color-bg-sunken` (the SegmentedControl track and inset wells: stone 3 in light, stone 1 in dark, 1.14:1 against the surface instead of 1.08) and the `critical`, `success`, `warning` and `info` `-border` tokens (step 8 instead of 7, about 1.8 to 2.5:1 on their soft fill instead of 1.4 to 1.7). `pnpm check:tokens` fails if they fall back.
 
+Upgrade: no breaking API change. New optional props: `Checkbox` `readOnly`, `SegmentedControl` item `aria-label`, `Sheet` `padding`. Recheck screens in higher contrast, where muted text, the accent and tone borders are stronger; at exactly 768 px `AppShell` now shows the sidebar, so a product inset keyed to the drawer should use `max-md` (`width < 768px`).
+
 ## 1.0.0-beta.0
 
 A rebuild of the system as **Field** ([ADR 0005](docs/adr/0005-rebuild-as-field.md)). Every component, token and class name changed.
