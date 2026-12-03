@@ -75,45 +75,55 @@ test('a row header cell is a th with scope row', async () => {
   await expect.element(screen.getByRole('rowheader', { name: 'name' })).toBeInTheDocument();
 });
 
-test('a table filling a padding="none" card or sheet draws no second frame', async () => {
-  const table = (
-    <Table caption="Recent runs">
-      <TableBody>
-        <TableRow>
-          <TableCell>run_2f9a41</TableCell>
-          <TableCell numeric>6.4 s</TableCell>
-        </TableRow>
-      </TableBody>
-    </Table>
-  );
+const runsTable = (
+  <Table caption="Recent runs">
+    <TableBody>
+      <TableRow>
+        <TableCell>run_2f9a41</TableCell>
+        <TableCell numeric>6.4 s</TableCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+);
+
+test('a table filling a padding="none" card draws no second frame', async () => {
   const screen = await render(
     <Stack gap={4}>
       <Card title="Runs" padding="none">
-        {table}
+        {runsTable}
+      </Card>
+      <Card padding="none" footer="Updated today">
+        {runsTable}
       </Card>
       <Card title="Runs" padding="md">
-        {table}
+        {runsTable}
       </Card>
     </Stack>,
   );
-  const [bleed, inset] = [...screen.container.querySelectorAll('.ns-table-scroll')].map((frame) =>
-    getComputedStyle(frame),
+  const [titled, untitled, inset] = [...screen.container.querySelectorAll('.ns-table-scroll')].map(
+    (frame) => getComputedStyle(frame),
   );
-  expect(bleed!.borderTopWidth).toBe('0px');
-  expect(bleed!.borderInlineStartWidth).toBe('0px');
-  expect(bleed!.boxShadow).toBe('none');
+  expect(titled!.borderTopWidth).toBe('0px');
+  expect(titled!.borderInlineStartWidth).toBe('0px');
+  expect(titled!.boxShadow).toBe('none');
+  // Corners the card's edge exposes keep the card's curve, so cell fills stay inside it.
+  expect(titled!.borderStartStartRadius).toBe('0px');
+  expect(parseFloat(titled!.borderEndStartRadius)).toBeGreaterThan(0);
+  expect(parseFloat(untitled!.borderStartStartRadius)).toBeGreaterThan(0);
+  expect(untitled!.borderEndStartRadius).toBe('0px');
   // Inside a padded card the table keeps its own frame.
   expect(inset!.borderTopWidth).toBe('1px');
-  screen.unmount();
+});
 
-  const sheet = await render(
+test('a table filling a padding="none" sheet draws no second frame', async () => {
+  const screen = await render(
     <DesignSystemProvider>
       <Sheet title="Runs" padding="none" defaultOpen>
-        {table}
+        {runsTable}
       </Sheet>
     </DesignSystemProvider>,
   );
-  const dialog = sheet.getByRole('dialog', { name: 'Runs' });
+  const dialog = screen.getByRole('dialog', { name: 'Runs' });
   await expect.element(dialog).toBeVisible();
   const frame = dialog.element().querySelector('.ns-table-scroll')!;
   expect(getComputedStyle(frame).borderInlineEndWidth).toBe('0px');

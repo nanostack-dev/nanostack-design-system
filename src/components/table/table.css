@@ -21,6 +21,20 @@
     background: transparent;
     box-shadow: none;
   }
+  /* Where the card's rounded edge is the table's own (no header above, no footer below), the
+     frame keeps that curve, so a head or selected row's fill stays inside the card's corners. */
+  .ns-card[data-padding='none']
+    > .ns-card-body:first-child
+    > :is(.ns-table-scroll, .ns-data-table > .ns-table-scroll:first-child) {
+    border-start-start-radius: calc(var(--ns-radius-lg) - 1px);
+    border-start-end-radius: calc(var(--ns-radius-lg) - 1px);
+  }
+  .ns-card[data-padding='none']
+    > .ns-card-body:last-child
+    > :is(.ns-table-scroll, .ns-data-table > .ns-table-scroll:last-child) {
+    border-end-start-radius: calc(var(--ns-radius-lg) - 1px);
+    border-end-end-radius: calc(var(--ns-radius-lg) - 1px);
+  }
   .ns-table {
     inline-size: 100%;
     border-collapse: separate;
