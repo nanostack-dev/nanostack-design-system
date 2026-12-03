@@ -46,8 +46,12 @@
   }
   /*
    * The viewport's ring is inset, so content at its edge (a sticky heading with a background, a
-   * full-bleed row) paints over it. The ring is drawn again on a layer above the content.
+   * full-bleed row) paints over it. The ring is drawn again on a layer above the content. The
+   * area isolates while focused, so the layer ranks only against the area's own content.
    */
+  .ns-scroll-area:has(> .ns-scroll-area-viewport:focus-visible) {
+    isolation: isolate;
+  }
   .ns-scroll-area:has(> .ns-scroll-area-viewport:focus-visible)::after {
     content: '';
     position: absolute;

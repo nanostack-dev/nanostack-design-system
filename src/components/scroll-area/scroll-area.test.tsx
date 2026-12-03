@@ -244,4 +244,5 @@ test('the focus ring is drawn above content that covers the viewport edge', asyn
   const ring = getComputedStyle(area, '::after');
   expect(ring.outlineStyle).toBe('solid');
   expect(Number(ring.zIndex)).toBeGreaterThan(10);
+  expect(getComputedStyle(area).isolation).toBe('isolate');
 });

@@ -116,6 +116,8 @@ test('a sheet opened inside another in the same commit stays reachable to assist
   const child = screen.getByRole('dialog', { name: 'Run 2f9a41' });
   await expect.element(child).toBeVisible();
   await expect.poll(() => hiddenFromAssistiveTech(child.element())).toBe(false);
+  // Nested, the child still renders inside the themed root's portal.
+  expect(child.element().closest('.ns-portal')).not.toBeNull();
   const parent = screen
     .getByRole('dialog', { name: 'Run history', includeHidden: true })
     .element() as HTMLElement;
