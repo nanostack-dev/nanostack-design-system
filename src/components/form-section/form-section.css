@@ -1,8 +1,7 @@
 @layer ns.components {
   .ns-form-section {
-    container-type: inline-size;
-    /* A size container has no intrinsic width, so it fills its parent instead of collapsing to
-       zero in a shrink-to-fit context such as a centred flex row. */
+    /* Fills its parent instead of collapsing to zero in a shrink-to-fit context such as a centred
+       flex row. */
     inline-size: 100%;
     padding-block: var(--ns-space-6);
     min-inline-size: 0;
@@ -11,15 +10,13 @@
       border-block-start: 1px solid var(--ns-color-border-subtle);
     }
   }
+  /* The title and description sit above the fields, at every width: one column the eye reads
+     straight down, with labels, descriptions and fields on the same edge. */
   .ns-form-section-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    gap: var(--ns-space-6) var(--ns-space-8);
-    max-inline-size: calc(var(--ns-layout-form-width) * 1.5 + var(--ns-space-8));
-
-    @container (max-width: 768px) {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    display: flex;
+    flex-direction: column;
+    gap: var(--ns-space-5);
+    max-inline-size: var(--ns-layout-form-width);
   }
   .ns-form-section-intro {
     display: flex;

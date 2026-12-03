@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `FormSection` puts its title and description above its fields at every width, instead of beside them on wide screens. A form reads in one column, with titles, labels and fields on the same edge.
+
 ## 1.0.0-beta.0
 
 A rebuild of the system as **Field** ([ADR 0005](docs/adr/0005-rebuild-as-field.md)). Every component, token and class name changed.
