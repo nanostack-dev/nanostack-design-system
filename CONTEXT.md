@@ -4,7 +4,7 @@ The design system owns the visual language and the components that Nanostack pro
 
 ## Language
 
-**Field:** The name of the design system's visual language and of the 1.0 rebuild: warm stone neutrals, a plum accent, soft shadows, Instrument Sans and Geist Mono.
+**Field:** The name of the design system's visual language and of the 1.0 rebuild: warm stone neutrals in light themes and cool ink neutrals in dark themes, a plum accent, soft shadows, Instrument Sans and Geist Mono.
 
 **Component:** A UI part with a closed, typed public contract. It lives in its own folder with its styles, metadata, guidance, examples and tests.
 
@@ -38,7 +38,7 @@ The design system owns the visual language and the components that Nanostack pro
 
 Components read semantic tokens only, as `--ns-*` custom properties.
 
-**Scale:** A 12-step OKLCH colour ramp (stone, plum, red, amber, green, blue, teal, indigo, orange). Steps 1–2 are backgrounds, 3–5 are interactive fills, 6–8 are borders, 9–10 are solid fills, and 11–12 are text. Light and dark have separate ramps.
+**Scale:** A 12-step OKLCH colour ramp (stone for light themes, ink for dark themes, plum, red, amber, green, blue, teal, indigo, orange). Steps 1–2 are backgrounds, 3–5 are interactive fills, 6–8 are borders, 9–10 are solid fills, and 11–12 are text. Light and dark have separate ramps.
 
 **Theme:** Light or dark, optionally with higher contrast (`data-ns-contrast="more"`). `system` follows the operating system.
 

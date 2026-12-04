@@ -14,7 +14,7 @@ Field has two themes, light and dark, each with a higher-contrast variant, and t
 
 Sources are W3C Design Tokens (DTCG 2025.10) JSON in `tokens/`:
 
-- `primitives/color.tokens.json`: twelve-step OKLCH scales for stone, plum, red, amber, green, blue, teal, indigo and orange, separate for light and dark. **Generated** from [palette.config.mjs](../../scripts/tokens/palette.config.mjs) by `scripts/tokens/generate-primitives.mjs`: a lightness ladder per theme, a chroma curve per scale and gamut mapping into sRGB. Never edit the JSON by hand.
+- `primitives/color.tokens.json`: twelve-step OKLCH scales for stone (light only), ink (dark only), plum, red, amber, green, blue, teal, indigo and orange, separate for light and dark. A scale can take its own hue, chroma or ladder for dark themes (`darkHue`, `darkChroma`, `darkL`); plum uses that to be a deep violet solid in dark ([ADR 0006](../adr/0006-dark-themes-on-an-ink-neutral.md)). **Generated** from [palette.config.mjs](../../scripts/tokens/palette.config.mjs) by `scripts/tokens/generate-primitives.mjs`: a lightness ladder per theme, a chroma curve per scale and gamut mapping into sRGB. Never edit the JSON by hand.
 - `primitives/dimension.tokens.json`: space, radius, font, duration, easing, z-index and breakpoints.
 - `semantic/light.tokens.json`, `dark.tokens.json`: the roles components read (`color.bg.*`, `color.fg.*`, `color.border.*`, `color.<tone>.{solid, solid-hover, soft, soft-hover, border, text, on-solid}`, `color.data.1–6`, `shadow.*`), as aliases to primitives.
 - `semantic/light-contrast.tokens.json`, `dark-contrast.tokens.json`: overrides for `data-ns-contrast="more"`.
