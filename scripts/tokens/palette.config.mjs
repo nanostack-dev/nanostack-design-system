@@ -61,7 +61,7 @@ export const SCALES = {
     chroma: 0.17,
     darkChroma: 0.14,
     light: [0.49, 0.44, 0.47],
-    dark: [0.55, 0.51, 0.8],
+    dark: [0.55, 0.52, 0.8],
   },
   // Status.
   red: { hue: 27, chroma: 0.2, light: [0.56, 0.51, 0.5], dark: [0.67, 0.72, 0.8] },

@@ -76,7 +76,7 @@
       ["color.fg.default", "color.bg.surface"],
       ["color.fg.muted", "color.bg.surface"],
       ["color.fg.subtle", "color.bg.surface"],
-      ["color.accent.solid", "color.bg.surface"],
+      ["color.accent.on-solid", "color.accent.solid"],
       ["color.accent.border", "color.accent.soft"],
       ["color.critical.border", "color.critical.soft"],
       ["color.success.border", "color.success.soft"],

@@ -44,19 +44,16 @@
     },
     "accent": {
       "solid": {
-        "$value": "{color.plum-dark.11}"
+        "$value": "{color.plum-dark.10}"
       },
       "solid-hover": {
-        "$value": "{color.plum-dark.12}"
+        "$value": "{color.plum-dark.9}"
       },
       "border": {
         "$value": "{color.plum-dark.8}"
       },
       "text": {
         "$value": "{color.plum-dark.12}"
-      },
-      "on-solid": {
-        "$value": "{color.ink-dark.1}"
       }
     },
     "critical": {
