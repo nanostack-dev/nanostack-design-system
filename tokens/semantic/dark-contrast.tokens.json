@@ -12,31 +12,31 @@
         "$value": "{color.white}"
       },
       "muted": {
-        "$value": "{color.stone-dark.12}"
+        "$value": "{color.ink-dark.12}"
       },
       "subtle": {
-        "$value": "{color.stone-dark.11}"
+        "$value": "{color.ink-dark.11}"
       }
     },
     "border": {
       "subtle": {
-        "$value": "{color.stone-dark.7}"
+        "$value": "{color.ink-dark.7}"
       },
       "default": {
-        "$value": "{color.stone-dark.8}"
+        "$value": "{color.ink-dark.8}"
       },
       "strong": {
-        "$value": "{color.stone-dark.9}"
+        "$value": "{color.ink-dark.9}"
       },
       "control": {
-        "$value": "{color.stone-dark.11}"
+        "$value": "{color.ink-dark.11}"
       },
       "card": {
-        "$value": "{color.stone-dark.8}"
+        "$value": "{color.ink-dark.8}"
       },
       "control-hover": {
         "$type": "color",
-        "$value": "{color.stone-dark.12}"
+        "$value": "{color.ink-dark.12}"
       },
       "focus": {
         "$value": "{color.plum-dark.11}"
@@ -44,16 +44,19 @@
     },
     "accent": {
       "solid": {
-        "$value": "{color.plum-dark.10}"
+        "$value": "{color.plum-dark.11}"
       },
       "solid-hover": {
-        "$value": "{color.plum-dark.11}"
+        "$value": "{color.plum-dark.12}"
       },
       "border": {
         "$value": "{color.plum-dark.8}"
       },
       "text": {
         "$value": "{color.plum-dark.12}"
+      },
+      "on-solid": {
+        "$value": "{color.ink-dark.1}"
       }
     },
     "critical": {

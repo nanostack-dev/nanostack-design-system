@@ -4,43 +4,43 @@
     "$type": "color",
     "bg": {
       "canvas": {
-        "$value": "{color.stone-dark.1}",
+        "$value": "{color.ink-dark.1}",
         "$description": "The page ground behind everything."
       },
       "subtle": {
-        "$value": "{color.stone-dark.2}",
+        "$value": "{color.ink-dark.2}",
         "$description": "Sidebars, table headers, quiet panels."
       },
       "surface": {
-        "$value": "{color.stone-dark.3}",
+        "$value": "{color.ink-dark.3}",
         "$description": "Cards, inputs, controls: the default object surface."
       },
       "raised": {
-        "$value": "{color.stone-dark.4}",
+        "$value": "{color.ink-dark.4}",
         "$description": "Popovers, menus, dialogs, toasts."
       },
       "sunken": {
-        "$value": "{color.stone-dark.2}",
+        "$value": "{color.ink-dark.2}",
         "$description": "Inset wells: code blocks, empty drop zones."
       },
       "hover": {
-        "$value": "{color.stone-dark.6}",
+        "$value": "{color.ink-dark.6}",
         "$description": "Neutral hover on a surface: ghost buttons, rows, menu items."
       },
       "pressed": {
-        "$value": "{color.stone-dark.7}",
+        "$value": "{color.ink-dark.7}",
         "$description": "Neutral pressed state."
       },
       "selected": {
-        "$value": "{color.plum-dark.5}",
+        "$value": "{color.plum-dark.4}",
         "$description": "Selected rows and items."
       },
       "disabled": {
-        "$value": "{color.stone-dark.2}",
+        "$value": "{color.ink-dark.2}",
         "$description": "Disabled control fill."
       },
       "inverse": {
-        "$value": "{color.stone-dark.12}",
+        "$value": "{color.ink-dark.12}",
         "$description": "Tooltips and inverse surfaces."
       },
       "backdrop": {
@@ -54,23 +54,23 @@
     },
     "fg": {
       "default": {
-        "$value": "{color.stone-dark.12}",
+        "$value": "{color.ink-dark.12}",
         "$description": "Body text and headings."
       },
       "muted": {
-        "$value": "{color.stone-dark.11}",
+        "$value": "{color.ink-dark.11}",
         "$description": "Secondary text: descriptions, labels in tables, metadata."
       },
       "subtle": {
-        "$value": "{color.stone-dark.10}",
+        "$value": "{color.ink-dark.10}",
         "$description": "Placeholders, hints, timestamps. Still 4.5:1 on canvas and surface."
       },
       "disabled": {
-        "$value": "{color.stone-dark.8}",
+        "$value": "{color.ink-dark.8}",
         "$description": "Disabled text. Exempt from contrast rules."
       },
       "inverse": {
-        "$value": "{color.stone-dark.1}",
+        "$value": "{color.ink-dark.1}",
         "$description": "Text on bg.inverse."
       },
       "link": {
@@ -80,19 +80,19 @@
     },
     "border": {
       "subtle": {
-        "$value": "{color.stone-dark.5}",
+        "$value": "{color.ink-dark.5}",
         "$description": "Dividers inside a surface: rows, sections."
       },
       "default": {
-        "$value": "{color.stone-dark.6}",
+        "$value": "{color.ink-dark.6}",
         "$description": "Borders of surfaces that need one."
       },
       "strong": {
-        "$value": "{color.stone-dark.7}",
+        "$value": "{color.ink-dark.7}",
         "$description": "Emphasised dividers, table header rule."
       },
       "control": {
-        "$value": "{color.stone-dark.9}",
+        "$value": "{color.ink-dark.9}",
         "$description": "Edges of unfilled controls (inputs, checkboxes). 3:1 against surface (WCAG 1.4.11)."
       },
       "focus": {
@@ -100,12 +100,12 @@
         "$description": "Focus rings."
       },
       "card": {
-        "$value": "{color.stone-dark.5}",
+        "$value": "{color.ink-dark.5}",
         "$description": "Card edge. Transparent in light (the shadow draws the edge), visible in dark."
       },
       "control-hover": {
         "$type": "color",
-        "$value": "{color.stone-dark.11}"
+        "$value": "{color.ink-dark.11}"
       }
     },
     "accent": {
@@ -133,7 +133,7 @@
         "$description": "Text and icons on surfaces and on soft backgrounds."
       },
       "on-solid": {
-        "$value": "{color.stone-dark.1}",
+        "$value": "{color.white}",
         "$description": "Text and icons on the solid background."
       }
     },
@@ -162,7 +162,7 @@
         "$description": "Text and icons on surfaces and on soft backgrounds."
       },
       "on-solid": {
-        "$value": "{color.stone-dark.1}",
+        "$value": "{color.ink-dark.1}",
         "$description": "Text and icons on the solid background."
       }
     },
@@ -191,7 +191,7 @@
         "$description": "Text and icons on surfaces and on soft backgrounds."
       },
       "on-solid": {
-        "$value": "{color.stone-dark.1}",
+        "$value": "{color.ink-dark.1}",
         "$description": "Text and icons on the solid background."
       }
     },
@@ -220,7 +220,7 @@
         "$description": "Text and icons on surfaces and on soft backgrounds."
       },
       "on-solid": {
-        "$value": "{color.stone-dark.1}",
+        "$value": "{color.ink-dark.1}",
         "$description": "Text and icons on the solid background."
       }
     },
@@ -249,7 +249,7 @@
         "$description": "Text and icons on surfaces and on soft backgrounds."
       },
       "on-solid": {
-        "$value": "{color.stone-dark.1}",
+        "$value": "{color.ink-dark.1}",
         "$description": "Text and icons on the solid background."
       }
     },

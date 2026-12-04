@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Dark themes are no longer pink ([ADR 0006](docs/adr/0006-dark-themes-on-an-ink-neutral.md)). The ground, surfaces, borders and text use a new cool `ink` neutral (hue 295) instead of warm stone: canvas is darker (OKLCH 0.155) and the surface 0.2. Plum in dark themes is a deep violet solid (lightness 0.55, hue 302, chroma 0.14) with white text, 5.2:1, instead of a pastel with dark text; links and accent text stay a light lilac (9.3:1 on the surface). `--ns-color-bg-selected` is a step quieter. In dark higher contrast the solid stays light with dark text (10.1:1). Light themes do not change.
+
+Upgrade: no API change. Recheck dark screens: anything that set its own colour next to the accent or the warm ground will look different.
+
 ## 1.0.0-beta.1
 
 - `FormSection` puts its title and description above its fields at every width, instead of beside them on wide screens. A form reads in one column, with titles, labels and fields on the same edge.

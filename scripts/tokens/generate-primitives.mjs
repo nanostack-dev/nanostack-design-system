@@ -10,13 +10,16 @@ const target = fileURLToPath(new URL('../../tokens/primitives/color.tokens.json'
 const round = (n) => Math.round(n * 1000) / 1000;
 
 function scale(name, cfg, mode) {
-  const base = mode === 'light' ? LIGHT_L : DARK_L;
+  const base =
+    mode === 'light' ? LIGHT_L : [...(cfg.darkL ?? DARK_L.slice(0, 8)), ...DARK_L.slice(8)];
+  const hue = mode === 'dark' ? (cfg.darkHue ?? cfg.hue) : cfg.hue;
+  const chroma = mode === 'dark' ? (cfg.darkChroma ?? cfg.chroma) : cfg.chroma;
   const [solid, hover, text] = cfg[mode];
   const out = {};
   base.forEach((l, i) => {
     const L = l ?? [solid, hover, text][i - 8];
     const share = cfg.flatChroma ? (i === 11 ? 0.8 : 0.6 + i * 0.04) : CHROMA_CURVE[i];
-    const [fl, fc, fh] = fitGamut([L, cfg.chroma * share, cfg.hue]);
+    const [fl, fc, fh] = fitGamut([L, chroma * share, hue]);
     out[i + 1] = {
       $type: 'color',
       $value: { colorSpace: 'oklch', components: [round(fl), round(fc), fh] },
@@ -37,8 +40,8 @@ const tokens = {
   },
 };
 for (const [name, cfg] of Object.entries(SCALES)) {
-  tokens.color[name] = scale(name, cfg, 'light');
-  tokens.color[`${name}-dark`] = scale(name, cfg, 'dark');
+  if (!cfg.darkOnly) tokens.color[name] = scale(name, cfg, 'light');
+  if (!cfg.lightOnly) tokens.color[`${name}-dark`] = scale(name, cfg, 'dark');
 }
 
 const next = JSON.stringify(tokens, null, 2) + '\n';
