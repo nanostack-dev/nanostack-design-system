@@ -1,6 +1,6 @@
 # 0006: Dark themes use an ink neutral and a deep plum solid
 
-Status: accepted, 2026-12-03. Ships in 1.0.0-beta.2. Amends [0005](0005-rebuild-as-field.md) point 1 for dark themes; light themes are unchanged.
+Status: accepted, 2026-12-03. Ships in 1.0.0-beta.2. Point 4 superseded by [0007](0007-higher-contrast-dark-keeps-the-deep-plum-solid.md) in 1.0.0-beta.3. Amends [0005](0005-rebuild-as-field.md) point 1 for dark themes; light themes are unchanged.
 
 ## Context
 

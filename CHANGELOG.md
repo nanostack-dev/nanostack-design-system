@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-beta.3
+
+- Dark higher contrast (`data-ns-contrast="more"`) keeps the deep plum button with white text instead of switching to a light lavender one ([ADR 0007](docs/adr/0007-higher-contrast-dark-keeps-the-deep-plum-solid.md)). Its label is 5.9:1 (5.2:1 in the standard dark theme) and its edge 3.1:1 against the surface. `pnpm check:tokens` now requires the accent's label, not its edge, to be stronger in the higher-contrast themes. Plum's dark step 10 is a touch lighter (0.52), so the standard dark solid's hover moves with it.
+
+Upgrade: no API change.
+
 ## 1.0.0-beta.2
 
 - Dark themes are no longer pink ([ADR 0006](docs/adr/0006-dark-themes-on-an-ink-neutral.md)). The ground, surfaces, borders and text use a new cool `ink` neutral (hue 295) instead of warm stone: canvas is darker (OKLCH 0.155) and the surface 0.2. Plum in dark themes is a deep violet solid (lightness 0.55, hue 302, chroma 0.14) with white text, 5.2:1, instead of a pastel with dark text; links and accent text stay a light lilac (9.3:1 on the surface). `--ns-color-bg-selected` is a step quieter. In dark higher contrast the solid stays light with dark text (10.1:1). Light themes do not change.

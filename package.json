@@ -1,6 +1,6 @@
 {
   "name": "@nanostackorg/design-system",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "description": "Field, the Nanostack design system: accessible React components on Base UI, design tokens and the docs agents need",
   "type": "module",
   "license": "MIT",
