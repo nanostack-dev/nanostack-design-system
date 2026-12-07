@@ -1,5 +1,7 @@
 # Architectural decisions
 
+The code is the source of truth. Each record here is a dated snapshot of a plan Alexis agreed before the work. It explains why; it stays as written after its change merges. When a record and the code disagree, the code wins.
+
 - [0001: Own the shadcn code and close the component API](0001-own-shadcn-with-a-closed-api.md): accepted in 0.2.0. Points 1, 2 and 7 superseded by 0005; the closed API stands.
 - [0002: Ship glass as an opt-in material, set on the provider](0002-glass-material-through-the-provider.md): accepted in 0.3.0. Superseded by 0005 (glass removed).
 - [0003: Let a product put its own mark in the brand slot](0003-product-mark-in-the-brand-slot.md): accepted in 0.3.4, still in force.

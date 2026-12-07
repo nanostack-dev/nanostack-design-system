@@ -99,4 +99,4 @@ Fetch `origin/main` and edit in an isolated worktree. Use Conventional Commits. 
 - vocabulary in `CONTEXT.md`;
 - product guidance in `website/src/content/docs/`.
 
-Preserve ADR numbers; a reversal adds a superseding record. Keep [the index](docs/README.md) current. `AGENTS.md` is the only agent guide filename.
+The code is the source of truth. An [ADR](docs/adr/README.md) is a dated snapshot of a plan Alexis agreed before the work, with a diagram first that reads in 10 seconds; leave it as written after the merge. Preserve ADR numbers. Keep [the index](docs/README.md) current. `AGENTS.md` is the only agent guide filename.
