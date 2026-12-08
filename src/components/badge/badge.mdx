@@ -2,7 +2,7 @@
 
 <Example name="variants" />
 
-`soft` is the default. `solid` draws the eye, so keep it for one signal per view, such as an unread count. `outline` suits metadata such as an environment name.
+`soft` is the default. `solid` draws the eye, so keep it for one signal per view, such as an unread count. `outline` suits a category that tells rows apart, such as an environment name.
 
 ## Best practices
 
@@ -15,6 +15,6 @@
   dont="Put a dot on static categories."
 />
 <DoDont
-  do="Badge the exception: Failing, Paused, Syncing 3."
-  dont="Badge a normal or permanent state such as Active, Live or Verified, or a result every row shares. Write it as text, or leave it out."
+  do="Badge a state that needs attention or can change while the page is open: Failing, Paused, Syncing 3, a monitor that is Passing."
+  dont="Badge a permanent state such as Active, Live or Verified, or a final result such as a run that passed. Write it as text, or leave it out."
 />
