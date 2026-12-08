@@ -7,12 +7,15 @@ export default defineMeta({
   status: 'beta',
   description: 'A short, non-interactive label for a status or a category.',
   whenToUse: [
-    'The status of an object (Active, Paused, Failing).',
+    'A state that is exceptional or changing (Failing, Paused, Syncing 3).',
     'A count or a short category next to a title.',
   ],
   whenNotToUse: [
     { text: 'Something people click to filter or remove.', use: 'button' },
     { text: 'A message that needs a sentence.', use: 'alert' },
+    {
+      text: 'A normal or permanent state (Active, Live, Verified, a finished run that passed): write it as text or leave it out.',
+    },
   ],
   exports: ['Badge'],
   examples: [

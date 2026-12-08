@@ -7,7 +7,7 @@ export default function Example() {
     <EmptyState
       icon={<Path />}
       title="No flows yet"
-      description="A flow calls your API step by step and checks every response. Create one to run it on a schedule."
+      description="A flow calls your API step by step, checks every response and can run on a schedule."
       actions={
         <>
           <Button variant="solid" tone="accent" leading={<Plus />}>
