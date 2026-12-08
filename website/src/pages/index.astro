@@ -39,26 +39,28 @@ const sections = [
 
     <section class="home-section">
       <h2>Principles</h2>
-      <div class="home-grid">
+      <ul class="home-list">
         {principles.map((item) => (
-          <div class="home-card">
+          <li class="home-item">
             <h3>{item.title}</h3>
             <p>{item.text}</p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
 
     <section class="home-section">
       <h2>Explore</h2>
-      <div class="home-grid">
+      <ul class="home-list">
         {sections.map((item) => (
-          <a class="home-card" data-link href={item.href}>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </a>
+          <li class="home-item">
+            <a href={item.href}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </a>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
 
     <section class="home-section home-agents">

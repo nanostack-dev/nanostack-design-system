@@ -10,7 +10,7 @@ export default function Example() {
         headingLevel={4}
         icon={<Key />}
         title="No API keys"
-        description="Create a key to call Echopoint from CI."
+        description="A key lets CI run flows and read their results."
         actions={<Button size="sm">Create API key</Button>}
       />
     </Box>

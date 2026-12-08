@@ -7,7 +7,7 @@ import DoDont from '../../components/DoDont.astro';
 import Callout from '../../components/Callout.astro';
 import PropsTable from '../../components/PropsTable.astro';
 import { Badge } from '@nanostackorg/design-system';
-import { components, examplesInGuidance, getApi, getComponent, loadGuidance } from '../../lib/registry';
+import { components, componentsByCategory, examplesInGuidance, getApi, getComponent, loadGuidance } from '../../lib/registry';
 
 export function getStaticPaths() {
   return components.map((meta) => ({ params: { slug: meta.slug } }));
@@ -32,14 +32,15 @@ const headings = [
 ];
 const href = (target: string) => (getComponent(target) ? url(`/components/${target}`) : undefined);
 const label = (target: string) => getComponent(target)?.name ?? target;
+const category = componentsByCategory().find((group) => group.id === meta.category)?.title;
 ---
 <Docs title={meta.name} description={meta.description} markdown={`components/${slug}.md`} headings={headings}>
-  <p class="eyebrow">Component</p>
+  <p class="eyebrow">{category ?? 'Component'}</p>
   <h1 class="page-title">{meta.name}</h1>
   <p class="lead">{meta.description}</p>
   <div class="page-meta">
-    <Badge tone={meta.status === 'stable' ? 'success' : meta.status === 'alpha' ? 'warning' : 'info'}>{meta.status}</Badge>
-    {meta.baseUi && <Badge variant="outline">Base UI {meta.baseUi}</Badge>}
+    {meta.status === 'alpha' && <Badge tone="warning">Alpha</Badge>}
+    {meta.baseUi && <span class="page-meta-text">Base UI {meta.baseUi}</span>}
     <code>{`import { ${meta.exports.join(', ')} } from '@nanostackorg/design-system'`}</code>
   </div>
   {meta.deprecated && (

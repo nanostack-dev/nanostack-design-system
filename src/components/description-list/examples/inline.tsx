@@ -10,9 +10,7 @@ export default function Example() {
           </Text>
         </DescriptionItem>
         <DescriptionItem term="Status">
-          <Badge tone="success" dot>
-            Active
-          </Badge>
+          <Badge>Paused</Badge>
         </DescriptionItem>
         <DescriptionItem term="Environment">Production</DescriptionItem>
         <DescriptionItem term="Schedule">Every 5 minutes</DescriptionItem>

@@ -13,11 +13,8 @@ const columns = [
   {
     id: 'status',
     header: 'Status',
-    cell: (run: Run) => (
-      <Badge tone={run.status === 'passed' ? 'success' : 'critical'} dot>
-        {run.status === 'passed' ? 'Passed' : 'Failed'}
-      </Badge>
-    ),
+    cell: (run: Run) =>
+      run.status === 'passed' ? 'Passed' : <Badge tone="critical">Failed</Badge>,
   },
   {
     id: 'duration',

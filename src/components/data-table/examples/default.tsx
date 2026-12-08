@@ -9,17 +9,10 @@ const runs = [
 
 type Run = (typeof runs)[number];
 
+// A finished run that passed is the normal outcome: plain text. Only the failure gets a badge.
 const STATUS = {
-  passed: (
-    <Badge tone="success" dot>
-      Passed
-    </Badge>
-  ),
-  failed: (
-    <Badge tone="critical" dot>
-      Failed
-    </Badge>
-  ),
+  passed: 'Passed',
+  failed: <Badge tone="critical">Failed</Badge>,
 };
 
 const columns = [

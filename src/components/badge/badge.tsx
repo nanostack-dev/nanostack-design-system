@@ -19,7 +19,7 @@ export interface BadgeProps extends NoStyleProps {
    */
   size?: 'sm' | 'md';
   /**
-   * Shows a dot before the label, for live status (running, healthy, failing).
+   * Shows a dot before the label, for a live state that can change while the page is open (running, syncing, failing).
    * @default false
    */
   dot?: boolean;

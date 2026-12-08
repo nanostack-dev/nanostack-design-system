@@ -1,6 +1,6 @@
 ## Variants
 
-`padding` sets the space inside: `md` for most cards, `sm` for tiles in a dense grid, `lg` for a card that holds a single focus such as a sign-in form. With `none` the content touches the edges, which suits tables and lists; the header and footer keep their padding.
+`padding` sets the space inside: `md` for most cards, `sm` for a compact card in a side panel, `lg` for a card that holds a single focus such as a sign-in form. With `none` the content touches the edges, which suits tables and lists; the header and footer keep their padding.
 
 <Example name="padding" />
 
@@ -33,4 +33,8 @@ A side panel whose list scrolls is a card with `height="fill"` around a `ScrollA
 <DoDont
   do="Make a card a link only when the whole card leads to one place."
   dont="Add several buttons and a link target to the same card, so people cannot tell what a click does."
+/>
+<DoDont
+  do="Show a list of like objects, such as monitors or keys, in a DataTable or a list with dividers."
+  dont="Lay out a grid of identical cards, one per object."
 />

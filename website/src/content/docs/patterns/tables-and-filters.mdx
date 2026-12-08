@@ -33,7 +33,7 @@ A saved view is a named set of filters, sort and columns. The first view is alwa
 - **Row click opens a side sheet** with the object's detail, so the list stays in place: `DataTable onRowOpen` with `activeRowId` marking the open row, and a `Sheet`. The URL keeps the open row. Give rows a real link (`rowHref`) when the detail is also a page, so new-tab and middle-click work.
 - Sort only columns people compare: give them `sortValue`, or `sortable` with `sortMode="server"` when the API sorts.
 - Show the identifier in mono beside the name (`run_8f3a1c`).
-- Status is a `Badge` with text, in its own column.
+- Status has its own column. A state that needs attention or is still changing (Failed, Paused, Running) is a `Badge`; the normal outcome, such as a run that passed, is plain text.
 - Right-align numbers and durations; use tabular figures.
 - Truncate long names and give the full value in a tooltip.
 - Row actions go in a `Menu` behind an `IconButton` labelled for the row ("More actions for run_8f3a1c").

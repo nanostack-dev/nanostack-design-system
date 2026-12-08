@@ -7,7 +7,6 @@ import { url } from '../../lib/url';
 const headings = componentsByCategory().map((group) => ({ depth: 2, slug: group.id, text: group.title }));
 ---
 <Docs title="Components" description="Every component in Nanostack Field, by category." headings={headings}>
-  <p class="eyebrow">Components</p>
   <h1 class="page-title">Components</h1>
   <p class="lead">{components.length} components built on Base UI. Each page shows when to use it, live examples in every theme, accessibility notes and the full props table.</p>
   {componentsByCategory().map((group) => (

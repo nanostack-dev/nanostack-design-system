@@ -9,7 +9,6 @@ export default function Example() {
           12
         </Badge>
         <Badge variant="outline">production</Badge>
-        <Badge variant="solid">Owner</Badge>
       </Inline>
       <Inline gap={2}>
         <Badge size="sm">Small</Badge>

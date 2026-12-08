@@ -7,6 +7,7 @@ import '../styles/site.css';
 import { componentsByCategory } from '../lib/registry';
 import { SECTIONS, pagesIn } from '../lib/docs';
 import type { Heading } from '../lib/registry';
+import { CircleHalf, List, Moon, Sun } from '@phosphor-icons/react';
 
 interface Props {
   title: string;
@@ -59,7 +60,7 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
   <body class="ns-root">
     <a class="skip" href="#content">Skip to content</a>
     <header class="site-header">
-      <button class="menu-button" type="button" data-nav-open aria-label="Open navigation" aria-haspopup="dialog">☰</button>
+      <button class="menu-button" type="button" data-nav-open aria-label="Open navigation" aria-haspopup="dialog"><List size={16} aria-hidden="true" /></button>
       <a class="brand" href={url('/')}>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="var(--ns-color-accent-solid)"/><path d="M7 16V8l5 5 5-5v8" stroke="var(--ns-color-accent-on-solid)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>Nanostack <strong>Field</strong></span>
@@ -75,9 +76,9 @@ const pageTitle = title === 'Nanostack Field' ? title : `${title} · Nanostack F
           <span>Search</span><kbd>/</kbd>
         </button>
         <div class="theme-switch" role="group" aria-label="Theme">
-          <button type="button" data-theme-set="light" aria-label="Light theme">☀</button>
-          <button type="button" data-theme-set="system" aria-label="System theme">◐</button>
-          <button type="button" data-theme-set="dark" aria-label="Dark theme">☾</button>
+          <button type="button" data-theme-set="light" aria-label="Light theme"><Sun size={16} aria-hidden="true" /></button>
+          <button type="button" data-theme-set="system" aria-label="System theme"><CircleHalf size={16} aria-hidden="true" /></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme"><Moon size={16} aria-hidden="true" /></button>
         </div>
         <button class="contrast-button" type="button" data-contrast-toggle aria-pressed="false">Contrast</button>
         <button class="contrast-button" type="button" data-density-toggle aria-pressed="false" title="Show examples in compact density">Compact</button>

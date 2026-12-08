@@ -46,8 +46,7 @@
   gap: var(--ns-space-6);
   block-size: var(--site-header);
   padding-inline: var(--ns-space-5);
-  background: color-mix(in oklch, var(--ns-color-bg-canvas) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(12px);
+  background: var(--ns-color-bg-canvas);
   border-block-end: 1px solid var(--ns-color-border-subtle);
 }
 .brand {
@@ -273,6 +272,10 @@
   align-items: center;
   gap: var(--ns-space-2);
   margin-block-start: var(--ns-space-4);
+}
+.page-meta-text {
+  color: var(--ns-color-fg-muted);
+  font-size: var(--ns-font-size-sm);
 }
 .content > h2,
 .use-card h2 {
@@ -853,29 +856,33 @@ pre.shiki {
   letter-spacing: var(--ns-font-tracking-tight);
   font-weight: var(--ns-font-weight-semibold);
 }
-.home-grid {
+/* Principles and sections are lists divided by hairlines, not a grid of cards. */
+.home-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: var(--ns-space-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  column-gap: var(--ns-space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.home-card {
-  padding: var(--ns-space-5);
-  border: 1px solid var(--ns-color-border-card);
-  border-radius: var(--ns-radius-lg);
-  background: var(--ns-color-bg-surface);
-  color: inherit;
-  text-decoration: none;
+.home-item {
+  padding-block: var(--ns-space-4);
+  border-block-start: 1px solid var(--ns-color-border-subtle);
 }
-.home-card[data-link]:hover {
-  border-color: var(--ns-color-border-strong);
-}
-.home-card h3 {
+.home-item h3 {
   margin: 0;
   font-size: var(--ns-font-size-lg);
   font-weight: var(--ns-font-weight-semibold);
 }
-.home-card p {
-  margin: var(--ns-space-2) 0 0;
+.home-item a {
+  color: inherit;
+  text-decoration: none;
+}
+.home-item a:hover h3 {
+  color: var(--ns-color-accent-text);
+}
+.home-item p {
+  margin: var(--ns-space-1) 0 0;
   color: var(--ns-color-fg-muted);
 }
 .home-agents {
