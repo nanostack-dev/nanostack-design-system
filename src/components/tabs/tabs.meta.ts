@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Tabs',
   slug: 'tabs',
   category: 'navigation',
-  status: 'beta',
+  status: 'stable',
   description: 'Switches between sibling views of one object.',
   whenToUse: ['The views of one object under its page header: Overview, Runs, Monitors, Settings.'],
   whenNotToUse: [

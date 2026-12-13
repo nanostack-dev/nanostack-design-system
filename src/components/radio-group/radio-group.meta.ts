@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'RadioGroup',
   slug: 'radio-group',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description: 'A set of options where exactly one is chosen, as a list or as selectable cards.',
   whenToUse: [
     'Two to five options that people should compare at a glance, such as a plan or a retry policy.',

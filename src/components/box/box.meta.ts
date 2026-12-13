@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Box',
   slug: 'box',
   category: 'layout',
-  status: 'beta',
+  status: 'stable',
   description:
     'A plain element with token-based padding, background, border, radius and width; the one open component.',
   whenToUse: [

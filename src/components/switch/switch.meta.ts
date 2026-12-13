@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Switch',
   slug: 'switch',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description: 'A setting that is on or off and takes effect as soon as it changes.',
   whenToUse: ['Settings that apply immediately, such as pausing a monitor or enabling alerts.'],
   whenNotToUse: [

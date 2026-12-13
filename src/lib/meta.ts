@@ -1,5 +1,5 @@
 /** Schema of `<slug>.meta.ts`. The website, llms/ and the checks read it. */
-export type ComponentStatus = 'alpha' | 'beta' | 'stable' | 'deprecated';
+export type ComponentStatus = 'alpha' | 'stable' | 'deprecated';
 
 export type ComponentCategory =
   | 'actions'

@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Inline',
   slug: 'inline',
   category: 'layout',
-  status: 'beta',
+  status: 'stable',
   description: 'Places children in a row with even gaps and wraps them when space runs out.',
   whenToUse: [
     'Button groups, badges, filter chips, a title next to its status.',

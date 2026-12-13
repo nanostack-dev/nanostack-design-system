@@ -24,7 +24,7 @@ const CATEGORIES = [
   'typography',
   'app-structure',
 ];
-const STATUSES = ['alpha', 'beta', 'stable', 'deprecated'];
+const STATUSES = ['alpha', 'stable', 'deprecated'];
 const HEADINGS = ['Variants', 'States', 'Behaviour', 'Composition', 'Best practices'];
 const NEEDS_WORST_CASE = new Set(['forms', 'data-display', 'navigation', 'app-structure']);
 const EXAMPLE_IMPORTS = new Set(['@nanostackorg/design-system', '@phosphor-icons/react', 'react']);

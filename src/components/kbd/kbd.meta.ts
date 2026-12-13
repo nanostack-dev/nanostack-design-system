@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Kbd',
   slug: 'kbd',
   category: 'typography',
-  status: 'beta',
+  status: 'stable',
   description: 'A keyboard shortcut shown as key caps.',
   whenToUse: ['Next to a menu item, a tooltip or a hint that has a shortcut.'],
   whenNotToUse: [{ text: 'Code or a value people type.', use: 'code' }],

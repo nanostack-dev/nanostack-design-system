@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Heading',
   slug: 'heading',
   category: 'typography',
-  status: 'beta',
+  status: 'stable',
   description: 'A page or section title whose level keeps the document outline correct.',
   whenToUse: [
     'The title of a page (level 1, once per page), of a section (2) and of groups inside it (3, 4).',

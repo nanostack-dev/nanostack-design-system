@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Stack',
   slug: 'stack',
   category: 'layout',
-  status: 'beta',
+  status: 'stable',
   description: 'Places children in a column with even gaps from the spacing scale.',
   whenToUse: ['Spacing the sections of a page, the fields of a form, the items of a card.'],
   whenNotToUse: [

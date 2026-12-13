@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Breadcrumb',
   slug: 'breadcrumb',
   category: 'navigation',
-  status: 'beta',
+  status: 'stable',
   description:
     'Shows the path from the workspace to the current page, with a link for every parent.',
   whenToUse: [

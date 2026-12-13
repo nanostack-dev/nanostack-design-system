@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Skeleton',
   slug: 'skeleton',
   category: 'feedback',
-  status: 'beta',
+  status: 'stable',
   description: 'A placeholder shaped like the content that is loading, shown while data arrives.',
   whenToUse: [
     'A page, card or table whose layout is known before its data arrives: the runs table, a flow summary.',

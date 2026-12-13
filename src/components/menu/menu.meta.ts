@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Menu',
   slug: 'menu',
   category: 'overlays',
-  status: 'beta',
+  status: 'stable',
   description: 'A list of actions or options that opens from a button.',
   whenToUse: [
     'Secondary actions on an object or a row, behind a "More" button.',

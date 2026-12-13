@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Pagination',
   slug: 'pagination',
   category: 'navigation',
-  status: 'beta',
+  status: 'stable',
   description: 'Moves through a long list page by page, with a summary of what is shown.',
   whenToUse: [
     'Under a table of runs, webhooks or members that has more rows than one page holds.',

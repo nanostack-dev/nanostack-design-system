@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Avatar',
   slug: 'avatar',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description:
     'A person, workspace or organization shown as a picture, or as initials on a stable colour when there is none.',
   whenToUse: [

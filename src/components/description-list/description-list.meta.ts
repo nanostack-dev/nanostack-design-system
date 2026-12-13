@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'DescriptionList',
   slug: 'description-list',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description:
     'The attributes of one object as term and value pairs, such as the Flow ID, creation date and environment.',
   whenToUse: [

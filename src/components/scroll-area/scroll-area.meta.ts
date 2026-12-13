@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'ScrollArea',
   slug: 'scroll-area',
   category: 'layout',
-  status: 'beta',
+  status: 'stable',
   description: 'A scroll container with thin overlay scrollbars and a keyboard-reachable viewport.',
   whenToUse: [
     'A bounded region inside a page: a run log, a list of steps in a panel, a wide response preview.',

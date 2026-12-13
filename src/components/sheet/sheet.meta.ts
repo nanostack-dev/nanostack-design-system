@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Sheet',
   slug: 'sheet',
   category: 'overlays',
-  status: 'beta',
+  status: 'stable',
   description:
     'A side panel that slides in to inspect or quickly edit a row without leaving the list.',
   whenToUse: [

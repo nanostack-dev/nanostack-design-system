@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Badge',
   slug: 'badge',
   category: 'feedback',
-  status: 'beta',
+  status: 'stable',
   description: 'A short, non-interactive label for a status or a category.',
   whenToUse: [
     'A state that needs attention or can change (Failing, Paused, Syncing 3).',

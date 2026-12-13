@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Divider',
   slug: 'divider',
   category: 'layout',
-  status: 'beta',
+  status: 'stable',
   description: 'A thin line that separates groups of content inside a surface.',
   whenToUse: ['Separating sections of a card, a menu or a form when spacing alone is not enough.'],
   whenNotToUse: [

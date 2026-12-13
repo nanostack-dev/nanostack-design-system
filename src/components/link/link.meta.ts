@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Link',
   slug: 'link',
   category: 'navigation',
-  status: 'beta',
+  status: 'stable',
   description:
     'An inline text link that goes through the product router; external links open in a new tab.',
   whenToUse: [

@@ -54,8 +54,7 @@ Components read semantic tokens only, as `--ns-*` custom properties.
 
 **Status:** A component's maturity:
 
-- `alpha`: may change in any release;
-- `beta`: used in a product;
+- `alpha`: may change in any release; becomes `stable` once a product uses it;
 - `stable`: changes only with a major release;
 - `deprecated`: replaced, and removed in the next major.
 

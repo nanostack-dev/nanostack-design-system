@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'AppShell',
   slug: 'app-shell',
   category: 'app-structure',
-  status: 'beta',
+  status: 'stable',
   description: 'The frame of an app: a sidebar for navigation and the page beside it.',
   whenToUse: ['Once, at the root of a signed-in product, around every page.'],
   whenNotToUse: [

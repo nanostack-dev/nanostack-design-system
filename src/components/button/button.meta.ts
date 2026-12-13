@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Button',
   slug: 'button',
   category: 'actions',
-  status: 'beta',
+  status: 'stable',
   description:
     'Starts an action: saves, runs, creates, deletes. ButtonLink looks the same and navigates.',
   whenToUse: [

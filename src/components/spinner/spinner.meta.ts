@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Spinner',
   slug: 'spinner',
   category: 'feedback',
-  status: 'beta',
+  status: 'stable',
   description: 'A turning ring that shows a short wait of unknown length.',
   whenToUse: [
     'An action takes up to a few seconds and you cannot show progress.',
