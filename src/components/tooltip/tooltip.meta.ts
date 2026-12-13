@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Tooltip',
   slug: 'tooltip',
   category: 'overlays',
-  status: 'beta',
+  status: 'stable',
   description: 'A short label that appears on hover and focus.',
   whenToUse: [
     'Naming an icon button, with its shortcut.',

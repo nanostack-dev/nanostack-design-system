@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Field',
   slug: 'field',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description:
     'Labels a form control and shows its help text and error; FieldGroup labels a set of controls.',
   whenToUse: [

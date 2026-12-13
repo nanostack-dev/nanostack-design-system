@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Card',
   slug: 'card',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description:
     'A soft-shadowed surface that groups related content, with an optional header, footer and link.',
   whenToUse: [

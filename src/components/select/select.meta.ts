@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Select',
   slug: 'select',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description: 'A dropdown for choosing one value from a short, known list of options.',
   whenToUse: [
     'Environments, regions, roles, intervals and other lists of up to about fifteen options.',

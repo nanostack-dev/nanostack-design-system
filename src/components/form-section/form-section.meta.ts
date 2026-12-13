@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'FormSection',
   slug: 'form-section',
   category: 'app-structure',
-  status: 'beta',
+  status: 'stable',
   description:
     'A titled group of fields on a create or settings page, with FormActions as the sticky footer of a create page.',
   whenToUse: [

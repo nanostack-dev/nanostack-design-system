@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'DataTable',
   slug: 'data-table',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description: 'A table of records people sort, select and open.',
   whenToUse: ['The list page of a collection: runs, flows, monitors, API keys, members.'],
   whenNotToUse: [

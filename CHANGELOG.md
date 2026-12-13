@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0
+
+The first stable release of Field. The API and styles are those of 1.0.0-beta.4.
+
+- Every component a product uses is `stable`: breaking changes only in a major release, after a deprecation. `CommandPalette` stays `alpha`. The `beta` component status is gone; a component goes from `alpha` to `stable` once a product uses it.
+- Releases publish to npm's `latest` tag, which moves from 0.4.2 to 1.0.0. The release workflow no longer accepts `X.Y.Z-beta.N` versions.
+
+Upgrade: no API change from 1.0.0-beta.4. Pin `1.0.0`. From 0.4, follow the [migration guide](docs/migration/1.0.md).
+
 ## 1.0.0-beta.4
 
 - A read-only `Input`, `Textarea`, `Select` or `Combobox` keeps the surface of an editable control instead of the sunken `bg-subtle` fill; only the shadow goes. A value to copy, such as an organization ID, sits level with the fields around it and no longer reads as disabled.

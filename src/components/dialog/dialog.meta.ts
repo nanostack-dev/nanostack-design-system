@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Dialog',
   slug: 'dialog',
   category: 'overlays',
-  status: 'beta',
+  status: 'stable',
   description: 'A modal window for a short task that must finish before people move on.',
   whenToUse: [
     'A short task of up to three fields: create an API key, invite a member, rename.',

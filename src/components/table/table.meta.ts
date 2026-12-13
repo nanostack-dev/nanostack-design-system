@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Table',
   slug: 'table',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description: 'A semantic table for a small, static set of rows.',
   whenToUse: [
     'Up to about twenty rows that people read and compare: response headers, plan limits, the steps of a run.',

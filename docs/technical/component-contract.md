@@ -72,7 +72,7 @@ A shared class may be used by another component's markup; its rules stay in the 
 
 ## Metadata (`<slug>.meta.ts`)
 
-`export default defineMeta({...})` imported from `'../../lib/meta.ts'` (with the extension, so Node scripts can import the file). The type is the schema; the check validates it at runtime too. Fields: `name`, `slug`, `category`, `status` (`alpha`, `beta`, `stable`, `deprecated`), `description` (one sentence), `whenToUse`, `whenNotToUse` (each can point to the component to use instead), `exports`, `examples` (file, title, optional description, in page order), `accessibility` (keyboard and screen-reader notes), `content` (writing rules), `related`, `since`, optional `baseUi` (the Base UI part) and `deprecated` (`{ since, use, reason }`).
+`export default defineMeta({...})` imported from `'../../lib/meta.ts'` (with the extension, so Node scripts can import the file). The type is the schema; the check validates it at runtime too. Fields: `name`, `slug`, `category`, `status` (`alpha`, `stable`, `deprecated`), `description` (one sentence), `whenToUse`, `whenNotToUse` (each can point to the component to use instead), `exports`, `examples` (file, title, optional description, in page order), `accessibility` (keyboard and screen-reader notes), `content` (writing rules), `related`, `since`, optional `baseUi` (the Base UI part) and `deprecated` (`{ since, use, reason }`).
 
 ## Guidance (`<slug>.mdx`)
 
@@ -100,8 +100,7 @@ Export the components and their prop types, nothing internal. `src/index.ts` re-
 
 ## Status
 
-- `alpha`: the API can change in any release; not for production screens.
-- `beta`: used in a product; breaking changes only in a minor release with a migration note.
+- `alpha`: the API can change in any release; not for production screens. A component becomes `stable` once a product uses it.
 - `stable`: breaking changes only in a major release, after a deprecation.
 - `deprecated`: still works and is removed in the next major. It is marked in `meta.deprecated`, which the website and `llms/` show with its replacement; there is no runtime warning in development.
 

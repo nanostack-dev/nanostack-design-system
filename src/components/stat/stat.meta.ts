@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Stat',
   slug: 'stat',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description: 'A key figure with its label and, optionally, its change over a period.',
   whenToUse: [
     'The two to four numbers at the top of an overview: success rate, p95 duration, runs today.',

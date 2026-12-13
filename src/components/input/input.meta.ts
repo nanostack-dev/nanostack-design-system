@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Input',
   slug: 'input',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description: 'A single-line text input with optional leading and trailing content.',
   whenToUse: ['Names, URLs, emails, short values and search.'],
   whenNotToUse: [

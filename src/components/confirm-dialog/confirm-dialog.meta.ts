@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'ConfirmDialog',
   slug: 'confirm-dialog',
   category: 'overlays',
-  status: 'beta',
+  status: 'stable',
   description: 'Asks for confirmation before a destructive or irreversible action.',
   whenToUse: ['Deleting, revoking, resetting or publishing something that cannot be taken back.'],
   whenNotToUse: [

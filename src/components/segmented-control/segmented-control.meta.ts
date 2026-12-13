@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'SegmentedControl',
   slug: 'segmented-control',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description:
     'A compact control for switching a view or a range in place, with one segment always selected.',
   whenToUse: [

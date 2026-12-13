@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Code',
   slug: 'code',
   category: 'typography',
-  status: 'beta',
+  status: 'stable',
   description: 'Inline code for identifiers, paths and values inside a sentence.',
   whenToUse: ['A field name, an event name, a header or a command mentioned in running text.'],
   whenNotToUse: [

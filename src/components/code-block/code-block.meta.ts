@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'CodeBlock',
   slug: 'code-block',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description:
     'A multi-line code sample in plain monospace text, with an optional title, language label and copy button.',
   whenToUse: [

@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Combobox',
   slug: 'combobox',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description: 'A select with a search box, for choosing one value from a long list.',
   whenToUse: [
     'Workspaces, members, flows and other lists of more than about fifteen options.',

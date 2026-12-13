@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Text',
   slug: 'text',
   category: 'typography',
-  status: 'beta',
+  status: 'stable',
   description: 'Body text with a size, colour role and weight from the type scale.',
   whenToUse: [
     'Every paragraph, description, label and value outside a component that sets its own text.',

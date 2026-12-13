@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'EmptyState',
   slug: 'empty-state',
   category: 'feedback',
-  status: 'beta',
+  status: 'stable',
   description: 'Fills a page, panel, table or card that has no content, and says what to do next.',
   whenToUse: [
     'First use: nothing has been created yet, such as a workspace with no flows.',

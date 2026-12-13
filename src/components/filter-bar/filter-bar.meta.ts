@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'FilterBar',
   slug: 'filter-bar',
   category: 'app-structure',
-  status: 'beta',
+  status: 'stable',
   description: 'The row of search, filters and view options above a data table.',
   whenToUse: [
     'Above every DataTable that people narrow down: runs by status, flows by environment.',

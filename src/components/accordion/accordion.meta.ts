@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Accordion',
   slug: 'accordion',
   category: 'data-display',
-  status: 'beta',
+  status: 'stable',
   description:
     'A stack of titled sections whose content people open and close, one at a time or several together.',
   whenToUse: [

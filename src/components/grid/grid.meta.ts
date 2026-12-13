@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Grid',
   slug: 'grid',
   category: 'layout',
-  status: 'beta',
+  status: 'stable',
   description: 'Lays children out in equal columns that collapse on narrow screens.',
   whenToUse: ['Rows of metrics, cards, form fields side by side.'],
   whenNotToUse: [

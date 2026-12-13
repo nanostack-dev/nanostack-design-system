@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Textarea',
   slug: 'textarea',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description:
     'A multi-line text input that grows with its content, with a monospace option for JSON and headers.',
   whenToUse: ['Descriptions, notes, request bodies, JSON payloads and headers.'],

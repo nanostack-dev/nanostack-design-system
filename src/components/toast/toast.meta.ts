@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Toast',
   slug: 'toast',
   category: 'feedback',
-  status: 'beta',
+  status: 'stable',
   description: 'A brief message confirming something that just happened, shown with useToast.',
   whenToUse: [
     'Confirming an action that finished: "Run started", "Key revoked".',

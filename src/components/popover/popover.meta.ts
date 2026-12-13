@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Popover',
   slug: 'popover',
   category: 'overlays',
-  status: 'beta',
+  status: 'stable',
   description: 'A floating panel anchored to a trigger, for choosing or editing a value in place.',
   whenToUse: [
     'A filter, a date range or a small setting that people change without leaving the page.',

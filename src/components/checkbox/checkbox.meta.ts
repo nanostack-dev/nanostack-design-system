@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Checkbox',
   slug: 'checkbox',
   category: 'forms',
-  status: 'beta',
+  status: 'stable',
   description:
     'A box people tick to turn an option on, alone or as a list of choices in a CheckboxGroup.',
   whenToUse: [

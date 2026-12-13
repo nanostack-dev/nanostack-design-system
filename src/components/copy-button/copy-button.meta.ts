@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'CopyButton',
   slug: 'copy-button',
   category: 'actions',
-  status: 'beta',
+  status: 'stable',
   description: 'An icon button that copies a value to the clipboard and confirms it.',
   whenToUse: [
     'A value people paste elsewhere: a webhook URL, an API key prefix, a run id, a cURL command.',

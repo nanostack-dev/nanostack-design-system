@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'PageHeader',
   slug: 'page-header',
   category: 'app-structure',
-  status: 'beta',
+  status: 'stable',
   description: 'The top of every page: breadcrumb, title, description, status, actions and tabs.',
   whenToUse: [
     'The first thing on every page of the product, so title, actions and navigation are always in the same place.',

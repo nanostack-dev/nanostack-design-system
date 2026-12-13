@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Progress',
   slug: 'progress',
   category: 'feedback',
-  status: 'beta',
+  status: 'stable',
   description:
     'A bar that shows how far a long task has come, or that one is running when the total is unknown.',
   whenToUse: [

@@ -4,7 +4,7 @@ export default defineMeta({
   name: 'Alert',
   slug: 'alert',
   category: 'feedback',
-  status: 'beta',
+  status: 'stable',
   description: 'An inline message about the page or a section of it, with an optional action.',
   whenToUse: [
     'A state the person should know about while they work: a paused monitor, an expiring API key, a failed import.',
