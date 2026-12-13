@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-beta.4
+
+- A read-only `Input`, `Textarea`, `Select` or `Combobox` keeps the surface of an editable control instead of the sunken `bg-subtle` fill; only the shadow goes. A value to copy, such as an organization ID, sits level with the fields around it and no longer reads as disabled.
+- A small button at the end of an `Input` (`trailing`, such as a `CopyButton` at `size="sm"`) sits as far from the right edge as from the top and bottom.
+
+Upgrade: no API change.
+
 ## 1.0.0-beta.3
 
 - Dark higher contrast (`data-ns-contrast="more"`) keeps the deep plum button with white text instead of switching to a light lavender one ([ADR 0007](docs/adr/0007-higher-contrast-dark-keeps-the-deep-plum-solid.md)). Its label is 5.9:1 (5.2:1 in the standard dark theme) and its edge 3.1:1 against the surface. `pnpm check:tokens` now requires the accent's label, not its edge, to be stronger in the higher-contrast themes. Plum's dark step 10 is a touch lighter (0.52), so the standard dark solid's hover moves with it.

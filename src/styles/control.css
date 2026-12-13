@@ -83,9 +83,10 @@
       box-shadow: none;
       cursor: not-allowed;
     }
+    /* Read-only keeps the surface of an editable control, so a value to copy sits level with
+       the fields around it instead of looking sunken or disabled. Only the lift goes. */
     &[data-readonly],
     &:has(> .ns-control-input:read-only:not(:disabled)) {
-      background: var(--ns-color-bg-subtle);
       box-shadow: none;
     }
   }
@@ -112,6 +113,16 @@
       cursor: not-allowed;
       color: var(--ns-color-fg-disabled);
     }
+  }
+
+  /* A small button at the end of the box (copy, clear, reveal) sits as far from the right edge
+     as from the top and bottom, so it reads as part of the control rather than pushed against
+     its padding. */
+  .ns-control:has(> .ns-control-adornment:last-child :is(button, [role='button'])) {
+    padding-inline-end: max(
+      var(--ns-space-0-5),
+      calc((var(--_height) - var(--ns-size-control-sm)) / 2 - 1px)
+    );
   }
 
   .ns-control-adornment {
