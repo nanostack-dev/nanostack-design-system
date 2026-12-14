@@ -30,7 +30,7 @@ The tag must be `v` plus the exact package version, the commit must be on `origi
 
 ## Every CI check fails with `start engine: new client: context deadline exceeded`
 
-Seen on 2026-11-17: a fresh `registry.dagger.io/engine:v1.0.0-beta.27` container exits at once. CI pins engine `v1.0.0-beta.24` (`engineVersion` in `.dagger/modules/designsystem/dagger-module.toml` and the `setup-dagger` SHA in `.github/workflows/ci.yml`). Move forward only to an engine whose fresh start works: `docker run --rm --privileged registry.dagger.io/engine:<version>` must stay up.
+Seen on 2026-11-17: a fresh `registry.dagger.io/engine:v1.0.0-beta.27` container exits at once. CI went back to engine `v1.0.0-beta.24`, and since 2026-12-13 pins `v1.0.0-beta.32` (`engineVersion` in `.dagger/modules/designsystem/dagger-module.toml` and the `setup-dagger` SHA in `.github/workflows/ci.yml`). Never use beta.27. Move forward only to an engine whose fresh start works: `docker run --rm --privileged registry.dagger.io/engine:<version>` must stay up.
 
 ## `pnpm docs:api` takes minutes
 
