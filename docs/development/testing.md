@@ -22,6 +22,8 @@ pnpm website:build   # the documentation site
 | `test`             | A component test fails; axe reports a violation for any example in light, dark, light higher-contrast or dark higher-contrast; or axe reports a violation in an open overlay (`src/test/overlays.test.tsx` opens every Dialog, Sheet, Menu, Select, Combobox, Popover, Tooltip, Toast and the CommandPalette in the four themes)                                                                                   |
 | `test:package`     | An export is missing from the tarball, the tarball ships tests or examples, `styles.css` lacks a component or still has nesting, `llms/` lacks a component, the tarball installed into a temporary project fails to import or its types fail a consumer `tsc` check, or a script test (`scripts/test/*.test.mjs`: the ESLint plugin, the CSS, contract and token checks) fails                                     |
 
+`pnpm test` runs at most 4 Chromium pages at once ([vitest.config.ts](../../vitest.config.ts)); `pnpm test --maxWorkers=2` leaves more memory to other work.
+
 Run the script tests alone with `node --test scripts/test/*.test.mjs` (a glob: `node --test scripts/test/` fails on Node 24 with "Cannot find module"). The ESLint test imports the built plugin from `dist/`; build first, or set `NS_ESLINT_PLUGIN=src/eslint/index.ts`.
 
 ## Writing tests

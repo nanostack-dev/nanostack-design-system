@@ -1,3 +1,4 @@
+import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 import react from '@vitejs/plugin-react';
@@ -37,6 +38,9 @@ export default defineConfig({
   test: {
     include: ['src/**/*.test.tsx'],
     setupFiles: ['./src/test/setup.ts'],
+    // Each worker is a Chromium page of up to 700 MB: past 4, memory grows and the run is
+    // about as long.
+    maxWorkers: Math.min(4, availableParallelism() - 1),
     browser: {
       enabled: true,
       headless: true,

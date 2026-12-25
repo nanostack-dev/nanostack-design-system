@@ -61,7 +61,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . && prettier --check . && pnpm check:tokens && pnpm check:css && pnpm check:components",
     "test": "vitest run",
-    "test:package": "pnpm build && node scripts/test-package.mjs",
+    "test:package": "node scripts/test-package.mjs",
     "format": "prettier --write .",
     "check": "pnpm lint && pnpm typecheck && pnpm docs:api --check && pnpm test && pnpm test:package",
     "website": "pnpm --filter ./website dev",
