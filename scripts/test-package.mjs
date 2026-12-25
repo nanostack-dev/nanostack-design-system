@@ -1,4 +1,4 @@
-// Checks the built package the way a consumer sees it: packs it, installs the tarball into a
+// Checks the package the way a consumer sees it: packs it (`prepack` builds it), installs the tarball into a
 // temporary project, then checks that every export resolves, the CSS holds every component,
 // the docs ship, Node imports the installed package, a TypeScript consumer type-checks against
 // its published types, and the ESLint plugin (from the install) passes its tests, with the
