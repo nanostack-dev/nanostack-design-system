@@ -128,3 +128,28 @@ test('a table filling a padding="none" sheet draws no second frame', async () =>
   const frame = dialog.element().querySelector('.ns-table-scroll')!;
   expect(getComputedStyle(frame).borderInlineEndWidth).toBe('0px');
 });
+
+test('a sticky-header table that scrolls down is a named region the keyboard reaches', async () => {
+  const screen = await render(
+    <div style={{ height: 120 }}>
+      <Table caption="Recent runs" stickyHeader>
+        <TableBody>
+          {Array.from({ length: 20 }, (_, index) => (
+            <TableRow key={index}>
+              <TableCell>{`Run ${index + 1}`}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>,
+  );
+  const region = screen.getByRole('region', { name: 'Recent runs' });
+  await expect.element(region).toHaveAttribute('tabindex', '0');
+  expect(region.element().scrollWidth).toBe(region.element().clientWidth);
+});
+
+test('a table that fits is not a region', async () => {
+  const screen = await render(runsTable);
+  await expect.element(screen.getByRole('table', { name: 'Recent runs' })).toBeVisible();
+  await expect.element(screen.getByRole('region')).not.toBeInTheDocument();
+});

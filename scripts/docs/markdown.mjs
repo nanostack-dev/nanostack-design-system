@@ -240,13 +240,14 @@ export function relativeLinks(markdown, depth = 1) {
   );
 }
 
-export function docMarkdown(page) {
+export function docMarkdown(page, depth = 1) {
   return relativeLinks(
     `# ${page.title}\n\n> ${page.description}\n\n${mdxToMarkdown(page.source)}\n`,
+    depth,
   );
 }
 
-export async function llmsIndex({ base = '' } = {}) {
+export async function llmsIndex() {
   const lines = [
     '# Nanostack Field',
     '',
@@ -261,7 +262,7 @@ export async function llmsIndex({ base = '' } = {}) {
     if (!inSection.length) continue;
     lines.push(`## ${section.title}`, '');
     for (const page of inSection)
-      lines.push(`- [${page.title}](${base}/${page.path}.md): ${page.description}`);
+      lines.push(`- [${page.title}](./${page.path}.md): ${page.description}`);
     lines.push('');
   }
   const metas = await Promise.all(componentSlugs().map(loadMeta));
@@ -270,14 +271,14 @@ export async function llmsIndex({ base = '' } = {}) {
     if (!inCategory.length) continue;
     lines.push(`## Components: ${title}`, '');
     for (const meta of inCategory)
-      lines.push(`- [${meta.name}](${base}/components/${meta.slug}.md): ${meta.description}`);
+      lines.push(`- [${meta.name}](./components/${meta.slug}.md): ${meta.description}`);
     lines.push('');
   }
   lines.push(
     '## Optional',
     '',
-    `- [Design tokens](${base}/tokens.md): every public token with its light and dark value`,
-    `- [Full documentation in one file](${base}/llms-full.txt)`,
+    `- [Design tokens](./tokens.md): every public token with its light and dark value`,
+    `- [Full documentation in one file](./llms-full.txt)`,
     '',
   );
   return lines.join('\n');
@@ -310,9 +311,13 @@ export function tokensMarkdown() {
 }
 
 export async function llmsFull() {
+  // The file sits beside llms.txt, so every link starts from the root of the docs.
   const parts = [await llmsIndex()];
-  for (const page of docPages()) parts.push(docMarkdown(page));
-  for (const slug of componentSlugs()) parts.push(await componentMarkdown(slug));
+  for (const page of docPages()) parts.push(docMarkdown(page, 0));
+  for (const slug of componentSlugs())
+    parts.push(
+      (await componentMarkdown(slug)).replace(/\]\((?=[a-z0-9-]+\.md\))/g, '](./components/'),
+    );
   parts.push(tokensMarkdown());
   return parts.join('\n\n---\n\n');
 }

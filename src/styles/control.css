@@ -1,6 +1,6 @@
-/* The shared box of every text-entry control: Input, Textarea, Select, Combobox,
-   NumberField. One place decides height, border, focus and invalid looks, so the
-   controls cannot drift apart. Components put `ns-control` on their outer box. */
+/* The shared box of every text-entry control: Input, Textarea, Select and
+   Combobox. One place decides height, border, focus and invalid looks, so the controls
+   cannot drift apart. Components put `ns-control` on their outer box. */
 @layer ns.components {
   .ns-control {
     --_height: var(--ns-size-control-md);

@@ -21,7 +21,7 @@ const write = (path, content) => {
   writeFileSync(join(out, path), content);
 };
 
-write('llms.txt', await llmsIndex({ base: '.' }));
+write('llms.txt', await llmsIndex());
 write('llms-full.txt', await llmsFull());
 write('tokens.md', tokensMarkdown());
 for (const slug of componentSlugs()) write(`components/${slug}.md`, await componentMarkdown(slug));

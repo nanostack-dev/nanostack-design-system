@@ -238,3 +238,14 @@ test('height fill stops at a parent max height and its scroll area scrolls insid
     screen.unmount();
   }
 });
+
+test('actions that render nothing leave no empty header', async () => {
+  const canEdit = false;
+  const screen = await render(
+    <Card actions={canEdit && <Button>Edit</Button>}>
+      <p>Content</p>
+    </Card>,
+  );
+  await expect.element(screen.getByText('Content')).toBeVisible();
+  expect(screen.container.querySelector('.ns-card-header')).toBeNull();
+});

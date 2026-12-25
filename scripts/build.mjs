@@ -4,7 +4,7 @@
 //   fonts.css, tailwind.css, tokens.json   copied as they are
 //   llms/        Markdown docs for agents (written by scripts/docs/llms.mjs)
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import react from '@vitejs/plugin-react';
@@ -66,8 +66,6 @@ for (const file of ['fonts.css', 'layers.css', 'tailwind.css'])
   cpSync(join(root, 'src/styles', file), join(dist, file));
 cpSync(join(root, 'src/tokens/tokens.json'), join(dist, 'tokens.json'));
 
-const llms = join(root, 'generated/llms');
-if (existsSync(llms)) cpSync(llms, join(dist, 'llms'), { recursive: true });
-else mkdirSync(join(dist, 'llms'), { recursive: true });
+cpSync(join(root, 'generated/llms'), join(dist, 'llms'), { recursive: true });
 
 console.log(`build: dist/ written (styles.css ${(code.length / 1024).toFixed(1)} KiB)`);

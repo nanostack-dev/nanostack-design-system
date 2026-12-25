@@ -110,3 +110,29 @@ test('passes ref, id, name, onBlur and aria-describedby to the group', async () 
   await userEvent.tab();
   expect(onBlur).toHaveBeenCalled();
 });
+
+test.each([
+  ['its group', { group: true, field: false }],
+  ['its Field', { group: false, field: true }],
+])('options disabled by %s look disabled', async (_, disabled) => {
+  const screen = await render(
+    <>
+      <Field label="Plan" disabled={disabled.field}>
+        <RadioGroup variant="card" disabled={disabled.group}>
+          <Radio value="team" label="Team" />
+        </RadioGroup>
+      </Field>
+      <RadioGroup aria-label="Own" variant="card">
+        <Radio value="own" label="Own" disabled />
+      </RadioGroup>
+    </>,
+  );
+  const look = (name: string) => {
+    const style = getComputedStyle(
+      screen.getByText(name, { exact: true }).element().closest('label')!,
+    );
+    return [style.cursor, style.color, style.backgroundColor, style.borderTopColor];
+  };
+  await expect.poll(() => look('Team')).toEqual(look('Own'));
+  expect(look('Team')[0]).toBe('not-allowed');
+});

@@ -26,15 +26,17 @@ export interface TableProps extends NoStyleProps {
 }
 
 /**
- * Props for the frame around a table. The frame scrolls when a cell cannot shrink (identifiers and
- * numbers stay on one line), and a scrollable region must be reachable by keyboard, so it becomes
- * a focusable, named region only while it overflows. Internal: shared with DataTable.
+ * Props for the frame around a table. The frame scrolls sideways when a cell cannot shrink
+ * (identifiers and numbers stay on one line), and down when a sticky-header table is taller than
+ * its container. A scrollable region must be reachable by keyboard, so it becomes a focusable,
+ * named region only while it overflows. Internal: shared with DataTable.
  */
 export function useScrollFrame(label: string) {
   const [scrollable, setScrollable] = useState(false);
   const ref = useCallback((node: HTMLDivElement | null) => {
     if (!node) return;
-    const measure = () => setScrollable(node.scrollWidth > node.clientWidth);
+    const measure = () =>
+      setScrollable(node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(node);

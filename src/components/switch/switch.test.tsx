@@ -101,3 +101,14 @@ test('passes ref, id, name, onBlur and aria-describedby to the switch', async ()
   await userEvent.tab();
   expect(onBlur).toHaveBeenCalled();
 });
+
+test('a switch disabled by its Field shows that it cannot be clicked', async () => {
+  const screen = await render(
+    <Field label="Enable monitor" disabled>
+      <Switch />
+    </Field>,
+  );
+  const control = screen.getByRole('switch', { name: 'Enable monitor' });
+  await expect.element(control).toHaveAttribute('aria-disabled', 'true');
+  expect(getComputedStyle(control.element()).cursor).toBe('not-allowed');
+});

@@ -29,7 +29,8 @@
     line-height: var(--ns-font-line-height-md);
     cursor: pointer;
 
-    &[data-disabled] {
+    /* The button knows every way to be disabled: its own prop, the group and the Field. */
+    &:has(.ns-radio-button[data-disabled]) {
       color: var(--ns-color-fg-disabled);
       cursor: not-allowed;
     }
@@ -108,7 +109,7 @@
       background-color var(--ns-duration-fast) var(--ns-easing-out);
 
     @media (hover: hover) {
-      &:hover:not([data-disabled]) {
+      &:hover:not(:has(.ns-radio-button[data-disabled])) {
         border-color: var(--ns-color-border-control-hover);
       }
     }
@@ -120,7 +121,7 @@
       outline: var(--ns-focus-width) solid var(--ns-color-border-focus);
       outline-offset: var(--ns-focus-offset);
     }
-    &[data-disabled] {
+    &:has(.ns-radio-button[data-disabled]) {
       border-color: var(--ns-color-border-subtle);
       background: var(--ns-color-bg-disabled);
       box-shadow: none;

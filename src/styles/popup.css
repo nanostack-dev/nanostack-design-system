@@ -1,6 +1,6 @@
-/* The shared surface of every floating layer: Menu, Popover, Select and Combobox lists,
-   Tooltip, Dialog and Sheet. One place decides the elevation, the border, the motion and
-   the item rows, so overlays cannot drift apart. */
+/* The shared surface of Menu, Popover, and the Select and Combobox lists, with their item
+   rows, and the backdrop behind a modal layer. One place decides the elevation, the
+   border and the motion, so overlays cannot drift apart. */
 @layer ns.components {
   .ns-popup {
     min-inline-size: var(--ns-size-popover-min);

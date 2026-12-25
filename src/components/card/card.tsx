@@ -72,7 +72,7 @@ export function Card({
 }: CardProps) {
   const { linkComponent: LinkComponent } = useDesignSystem();
   const titleId = useId();
-  const hasHeader = title !== undefined || description !== undefined || actions !== undefined;
+  const hasHeader = title !== undefined || description !== undefined || Boolean(actions);
   const linked = href !== undefined && title !== undefined;
   return (
     <Element

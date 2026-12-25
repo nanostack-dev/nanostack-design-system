@@ -23,7 +23,7 @@ export default defineMeta({
     { file: 'promise', title: 'Following a promise' },
   ],
   accessibility: [
-    'Toasts are announced politely; critical ones are announced at once.',
+    'Every toast is announced politely, critical ones too. Show an error that needs attention at once in an inline `Alert`.',
     'F6 moves focus into the toast region, where Tab reaches the action and the dismiss button. The dismiss button is exposed once the region is hovered or focused.',
     'Hovering or focusing the region pauses the timers.',
     'Toasts with an action stay at least 8 seconds. Never put the only way to do something in a toast.',
