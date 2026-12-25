@@ -40,7 +40,7 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     // Each worker is a Chromium page of up to 700 MB: past 4, memory grows and the run is
     // about as long.
-    maxWorkers: Math.min(4, availableParallelism() - 1),
+    maxWorkers: Math.min(4, Math.max(1, availableParallelism() - 1)),
     browser: {
       enabled: true,
       headless: true,
