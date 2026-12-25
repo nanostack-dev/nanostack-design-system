@@ -19,7 +19,8 @@
       font-size: var(--ns-font-size-sm);
       line-height: var(--ns-font-line-height-sm);
     }
-    &[data-disabled] {
+    /* The track knows both ways to be disabled: its own prop and the Field. */
+    &:has(.ns-switch-track[data-disabled]) {
       color: var(--ns-color-fg-disabled);
       cursor: not-allowed;
     }

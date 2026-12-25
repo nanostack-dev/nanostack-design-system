@@ -10,20 +10,10 @@ import {
   openProps,
   portalsWithoutContainer,
 } from './checks/components.mjs';
+import { CATEGORIES } from '../src/lib/meta.ts';
 
 const root = new URL('../', import.meta.url).pathname;
 const dir = join(root, 'src/components');
-const CATEGORIES = [
-  'actions',
-  'forms',
-  'feedback',
-  'overlays',
-  'navigation',
-  'data-display',
-  'layout',
-  'typography',
-  'app-structure',
-];
 const STATUSES = ['alpha', 'stable', 'deprecated'];
 const HEADINGS = ['Variants', 'States', 'Behaviour', 'Composition', 'Best practices'];
 const NEEDS_WORST_CASE = new Set(['forms', 'data-display', 'navigation', 'app-structure']);
@@ -63,7 +53,7 @@ for (const slug of slugs) {
   if (meta.slug !== slug) fail(slug, `meta.slug is "${meta.slug}"`);
   if (meta.name !== pascal(slug) && !meta.exports?.includes(pascal(slug)))
     fail(slug, `meta.name "${meta.name}" does not match the folder`);
-  if (!CATEGORIES.includes(meta.category)) fail(slug, `unknown category "${meta.category}"`);
+  if (!Object.hasOwn(CATEGORIES, meta.category)) fail(slug, `unknown category "${meta.category}"`);
   if (!STATUSES.includes(meta.status)) fail(slug, `unknown status "${meta.status}"`);
   if (!meta.description?.endsWith('.'))
     fail(slug, 'description must be one sentence ending with a full stop');

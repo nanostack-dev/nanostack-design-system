@@ -74,11 +74,9 @@ export interface CommandPaletteProps extends NoStyleProps {
 }
 
 function isMacPlatform() {
-  if (typeof navigator === 'undefined') return false;
   const platform =
     (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform ??
-    navigator.platform ??
-    '';
+    navigator.platform;
   return /mac|iphone|ipad|ipod/i.test(platform);
 }
 

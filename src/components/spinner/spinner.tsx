@@ -1,4 +1,3 @@
-import { cx } from '../../lib/cx';
 import type { ClosedProps, Size } from '../../lib/types';
 
 interface SpinnerOwnProps {
@@ -22,7 +21,7 @@ export function Spinner({ size = 'md', label = 'Loading', ...rest }: SpinnerProp
   return (
     <span
       {...rest}
-      className={cx('ns-spinner')}
+      className="ns-spinner"
       data-size={size}
       role={label ? 'status' : undefined}
       aria-label={label || undefined}

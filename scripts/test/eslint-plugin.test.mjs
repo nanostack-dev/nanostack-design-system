@@ -3,6 +3,7 @@
 // points it at the plugin inside the installed tarball; `NS_ESLINT_PLUGIN=src/eslint/index.ts`
 // runs the source on a Node that strips types.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { Linter } from 'eslint';
@@ -46,6 +47,17 @@ test('flags internal classes and deep imports', () => {
     'nanostack/no-deep-imports',
     'nanostack/no-internal-classes',
   ]);
+});
+
+test('allows every file the package exports', () => {
+  const { exports } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url)));
+  const code = Object.keys(exports)
+    .map((path) => `import '@nanostackorg/design-system${path.slice(1).replace('*', 'llms.txt')}';`)
+    .join('\n');
+  assert.deepEqual(
+    lint(code).map((m) => m.message),
+    [],
+  );
 });
 
 const rules = (code) => lint(code).map((m) => m.ruleId);

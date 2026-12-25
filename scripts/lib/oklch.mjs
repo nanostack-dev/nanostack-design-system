@@ -46,16 +46,9 @@ export function toHex([L, C, H]) {
   );
 }
 
-export function luminance([L, C, H], alpha = 1, under = [1, 0, 0]) {
-  const fg = oklchToLinearSrgb(L, C, H).map(clamp);
-  if (alpha >= 1) return 0.2126 * fg[0] + 0.7152 * fg[1] + 0.0722 * fg[2];
-  // Composite in gamma space over `under`, as browsers do.
-  const bg = oklchToLinearSrgb(...under).map(clamp);
-  const mix = fg.map((c, i) => {
-    const e = encode(c) * alpha + encode(bg[i]) * (1 - alpha);
-    return e <= 0.04045 ? e / 12.92 : ((e + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * mix[0] + 0.7152 * mix[1] + 0.0722 * mix[2];
+export function luminance([L, C, H]) {
+  const [r, g, b] = oklchToLinearSrgb(L, C, H).map(clamp);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
 export function contrast(a, b) {

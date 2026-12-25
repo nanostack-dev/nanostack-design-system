@@ -9,11 +9,9 @@ import { Tooltip } from '../tooltip/tooltip';
 
 const ShellContext = createContext<{
   collapsed: boolean;
-  inDrawer: boolean;
   closeDrawer: () => void;
 }>({
   collapsed: false,
-  inDrawer: false,
   closeDrawer: () => {},
 });
 
@@ -77,7 +75,6 @@ export function AppShell({
                 <ShellContext.Provider
                   value={{
                     collapsed: false,
-                    inDrawer: true,
                     closeDrawer: () => setDrawerOpen(false),
                   }}
                 >
@@ -90,7 +87,7 @@ export function AppShell({
         {brand ? <div className="ns-app-shell-brand">{brand}</div> : null}
       </div>
       <div className="ns-app-shell-sidebar">
-        <ShellContext.Provider value={{ collapsed, inDrawer: false, closeDrawer: () => {} }}>
+        <ShellContext.Provider value={{ collapsed, closeDrawer: () => {} }}>
           {sidebar}
         </ShellContext.Provider>
         <div className="ns-app-shell-toggle">

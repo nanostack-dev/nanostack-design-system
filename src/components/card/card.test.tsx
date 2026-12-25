@@ -164,16 +164,9 @@ test('the actions wrap under the title in a narrow card and share its row in a w
 });
 
 test('height fill gives the rest of a fixed-height parent to a filling scroll area', async () => {
-  const rows = Array.from({ length: 40 }, (_, index) => `Run ${index + 1}`);
   const screen = await render(
     <div style={{ height: 300 }}>
-      <Card title="Recent runs" height="fill" padding="none">
-        <ScrollArea label="Runs" height="fill">
-          {rows.map((row) => (
-            <p key={row}>{row}</p>
-          ))}
-        </ScrollArea>
-      </Card>
+      <RunsCard count={40} />
     </div>,
   );
   const region = screen.getByRole('region', { name: 'Runs' }).element() as HTMLElement;
@@ -237,4 +230,15 @@ test('height fill stops at a parent max height and its scroll area scrolls insid
     );
     screen.unmount();
   }
+});
+
+test('actions that render nothing leave no empty header', async () => {
+  const canEdit = false;
+  const screen = await render(
+    <Card actions={canEdit && <Button>Edit</Button>}>
+      <p>Content</p>
+    </Card>,
+  );
+  await expect.element(screen.getByText('Content')).toBeVisible();
+  expect(screen.container.querySelector('.ns-card-header')).toBeNull();
 });

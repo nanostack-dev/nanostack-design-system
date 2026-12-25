@@ -45,7 +45,7 @@ export interface DialogProps extends NoStyleProps {
    * a field submits too. Call `event.preventDefault()` and close the dialog when done.
    */
   onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
-  /** Element to focus on open. Defaults to the first focusable element in the body. */
+  /** Element to focus on open. Defaults to the close button, the first focusable element. Point it at the first field of a form. */
   initialFocus?: RefObject<HTMLElement | null>;
 }
 

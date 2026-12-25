@@ -20,7 +20,6 @@ export function flatten(tree, prefix = [], inherited) {
         type: node.$type ?? type,
         value: node.$value,
         description: node.$description,
-        deprecated: node.$deprecated,
       });
     }
     out.push(...flatten(node, path, node.$type ?? type));

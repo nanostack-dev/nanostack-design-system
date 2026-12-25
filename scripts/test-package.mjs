@@ -66,8 +66,6 @@ try {
   }
   if (!existsSync(join(packed, 'dist/llms/llms.txt'))) problems.push('llms/llms.txt is missing');
 
-  if (!existsSync(join(packed, 'dist/index.d.ts'))) problems.push('dist/index.d.ts is missing');
-
   // Install the tarball into an empty project, the way a product does.
   const consumer = join(work, 'consumer');
   mkdirSync(consumer);

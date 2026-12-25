@@ -58,16 +58,14 @@
     transition: inline-size var(--ns-duration-slow) var(--ns-easing-out);
   }
   /* Unknown total: a short bar travels across the track. Only transform moves. */
-  .ns-progress[data-indeterminate] .ns-progress-indicator,
-  .ns-progress-track[data-indeterminate] .ns-progress-indicator {
+  .ns-progress[data-indeterminate] .ns-progress-indicator {
     inline-size: 40%;
     animation: ns-progress-travel var(--ns-duration-shimmer) var(--ns-easing-in-out) infinite;
   }
 
   /* Reduced motion keeps an unknown total visible without movement: a full, faded bar. */
   @media (prefers-reduced-motion: reduce) {
-    .ns-progress[data-indeterminate] .ns-progress-indicator,
-    .ns-progress-track[data-indeterminate] .ns-progress-indicator {
+    .ns-progress[data-indeterminate] .ns-progress-indicator {
       inline-size: 100%;
       animation: none;
       opacity: 0.4;

@@ -2,7 +2,7 @@
 // tokens only (no raw or named colours, lengths, durations, easings or weights), every rule in
 // the ns layer, ns class names, no !important, no `transition: all`. The rules live in
 // scripts/checks/css.mjs.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 import { checkStylesheet } from './checks/css.mjs';
@@ -15,9 +15,7 @@ const breakpoints = new Set(
 
 const STYLES = ['base', 'control', 'popup', 'forced-colors', 'layers'];
 const files = [
-  ...STYLES.filter((name) => existsSync(join(root, `src/styles/${name}.css`))).map((name) =>
-    join(root, `src/styles/${name}.css`),
-  ),
+  ...STYLES.map((name) => join(root, `src/styles/${name}.css`)),
   ...readdirSync(join(root, 'src/components'), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .flatMap((entry) => {

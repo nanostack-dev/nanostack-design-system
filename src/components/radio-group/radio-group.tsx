@@ -87,8 +87,8 @@ export function Radio({ value, label, description, disabled }: RadioProps) {
   const textId = useId();
   const descriptionId = useId();
   return (
-    <div className="ns-radio" data-disabled={disabled || undefined}>
-      <label className="ns-radio-label" data-disabled={disabled || undefined}>
+    <div className="ns-radio">
+      <label className="ns-radio-label">
         <BaseRadio.Root
           className="ns-radio-button ns-focus-ring"
           value={value}

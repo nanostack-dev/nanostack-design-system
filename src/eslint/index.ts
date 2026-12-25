@@ -191,7 +191,15 @@ const noDeepImports: Rule.RuleModule = {
     schema: [],
   },
   create(context) {
-    const allowed = new Set(['styles.css', 'fonts.css', 'tailwind.css', 'tokens.json', 'eslint']);
+    const allowed = new Set([
+      'styles.css',
+      'layers.css',
+      'fonts.css',
+      'tailwind.css',
+      'tokens.json',
+      'eslint',
+      'package.json',
+    ]);
     return {
       ImportDeclaration(node) {
         const path = String(node.source.value);

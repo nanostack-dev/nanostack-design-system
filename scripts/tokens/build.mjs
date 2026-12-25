@@ -6,7 +6,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { cssVar, flatten, index, read, resolve, root, toCss } from './lib.mjs';
+import { cssVar, flatten, index, read, root, toCss } from './lib.mjs';
 
 const prim = {
   color: read('tokens/primitives/color.tokens.json'),
@@ -161,4 +161,3 @@ if (!process.argv.includes('--check'))
   console.log(
     `tokens: ${all.length} semantic and dimension tokens, ${primitives.length} primitive colours`,
   );
-void resolve;

@@ -32,13 +32,6 @@
     text-wrap: pretty;
     overflow-wrap: anywhere;
   }
-  .ns-form-section-body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--ns-space-5);
-    min-inline-size: 0;
-    max-inline-size: var(--ns-layout-form-width);
-  }
   .ns-form-section-fields {
     display: flex;
     flex-direction: column;

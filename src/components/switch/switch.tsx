@@ -55,7 +55,7 @@ export function Switch({
     undefined;
   const Wrapper = hasLabel ? 'label' : 'span';
   return (
-    <Wrapper className="ns-switch" data-size={size} data-disabled={disabled || undefined}>
+    <Wrapper className="ns-switch" data-size={size}>
       {hasLabel || description ? (
         <span className="ns-switch-body">
           {hasLabel ? (

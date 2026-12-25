@@ -1,6 +1,5 @@
 // Opens every overlay in each of the four themes, waits for it to settle and runs axe on the
 // portal content. The example suite covers the closed state of the trigger; this covers the popup.
-import axe from 'axe-core';
 import type { ReactNode } from 'react';
 import { describe, expect, test } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
@@ -23,7 +22,7 @@ import {
   useToast,
 } from '@nanostackorg/design-system';
 
-import { renderInTheme, THEMES } from './render';
+import { renderInTheme, THEMES, violations } from './render';
 
 type Screen = Awaited<ReturnType<typeof renderInTheme>>;
 
@@ -198,25 +197,6 @@ async function settle() {
     document.getAnimations().map((animation) => animation.finished.catch(() => {})),
   );
   await new Promise((resolve) => setTimeout(resolve, 50));
-}
-
-async function violations(node: Element) {
-  const result = await axe.run(node, {
-    resultTypes: ['violations'],
-    rules: {
-      region: { enabled: false },
-      'landmark-one-main': { enabled: false },
-      'page-has-heading-one': { enabled: false },
-      'heading-order': { enabled: false },
-    },
-  });
-  return result.violations.map(
-    (violation) =>
-      `${violation.id}: ${violation.help}\n` +
-      violation.nodes
-        .map((node) => `  ${node.target.join(' ')} ${node.failureSummary ?? ''}`)
-        .join('\n'),
-  );
 }
 
 for (const theme of THEMES) {
