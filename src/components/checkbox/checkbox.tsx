@@ -103,34 +103,23 @@ export function Checkbox({
       </BaseCheckbox.Indicator>
     </BaseCheckbox.Root>
   );
+  const Wrapper = hasLabel ? 'label' : 'span';
   return (
-    <div className="ns-checkbox" data-disabled={disabled || undefined}>
-      {hasLabel ? (
-        <label
-          className="ns-checkbox-label"
-          data-disabled={disabled || undefined}
-          data-readonly={readOnly || undefined}
-        >
-          {box}
+    <div className="ns-checkbox">
+      <Wrapper
+        className="ns-checkbox-label"
+        data-disabled={disabled || undefined}
+        data-readonly={readOnly || undefined}
+      >
+        {box}
+        {hasLabel ? (
           <span className={labelHidden ? 'ns-visually-hidden' : 'ns-checkbox-text'} id={textId}>
             {label}
           </span>
-        </label>
-      ) : (
-        <span
-          className="ns-checkbox-label"
-          data-disabled={disabled || undefined}
-          data-readonly={readOnly || undefined}
-        >
-          {box}
-        </span>
-      )}
+        ) : null}
+      </Wrapper>
       {description ? (
-        <p
-          className="ns-checkbox-description"
-          id={descriptionId}
-          data-disabled={disabled || undefined}
-        >
+        <p className="ns-checkbox-description" id={descriptionId}>
           {description}
         </p>
       ) : null}

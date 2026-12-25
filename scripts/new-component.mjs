@@ -12,22 +12,14 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 
+import { CATEGORIES } from '../src/lib/meta.ts';
+
 const root = new URL('../', import.meta.url).pathname;
-const CATEGORIES = [
-  'actions',
-  'forms',
-  'feedback',
-  'overlays',
-  'navigation',
-  'data-display',
-  'layout',
-  'typography',
-  'app-structure',
-];
+const categories = Object.keys(CATEGORIES);
 const [slug, category] = process.argv.slice(2);
 
-if (!slug || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug) || !CATEGORIES.includes(category)) {
-  console.error(`Usage: pnpm new:component <kebab-slug> <${CATEGORIES.join('|')}>`);
+if (!slug || !/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(slug) || !categories.includes(category)) {
+  console.error(`Usage: pnpm new:component <kebab-slug> <${categories.join('|')}>`);
   process.exit(1);
 }
 const target = join(root, 'src/components', slug);

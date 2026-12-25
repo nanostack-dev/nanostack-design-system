@@ -68,9 +68,6 @@
         --_d: var(--ns-size-control-lg);
       }
     }
-    &[data-last] {
-      --_w: 60%;
-    }
   }
 
   .ns-skeleton-lines {

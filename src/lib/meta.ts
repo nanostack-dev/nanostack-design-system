@@ -40,15 +40,16 @@ export interface ComponentMeta {
   deprecated?: { since: string; use?: string; reason: string };
 }
 
+/** Every category with its title, in page order. */
 export const CATEGORIES: Record<ComponentCategory, string> = {
+  layout: 'Layout',
+  typography: 'Typography',
   actions: 'Actions',
   forms: 'Forms',
   feedback: 'Feedback',
   overlays: 'Overlays',
   navigation: 'Navigation',
   'data-display': 'Data display',
-  layout: 'Layout',
-  typography: 'Typography',
   'app-structure': 'App structure',
 };
 

@@ -245,9 +245,8 @@ export function DataTable<Row>({
   };
 
   const ids = rows.map(getRowId);
-  const selectedHere = ids.filter((id) => selected.has(id));
-  const allSelected = ids.length > 0 && selectedHere.length === ids.length;
-  const someSelected = selectedHere.length > 0 && !allSelected;
+  const allSelected = ids.length > 0 && selected.size === ids.length;
+  const someSelected = selected.size > 0 && !allSelected;
 
   const openFromRow = (event: MouseEvent<HTMLTableRowElement>, row: Row) => {
     // React events bubble through portals: a menu or dialog opened from a cell is not part of the row.
@@ -327,13 +326,7 @@ export function DataTable<Row>({
                     checked={allSelected}
                     indeterminate={someSelected}
                     disabled={ids.length === 0}
-                    onCheckedChange={(checked) =>
-                      setSelection(
-                        checked
-                          ? [...new Set([...selection, ...ids])]
-                          : selection.filter((id) => !ids.includes(id)),
-                      )
-                    }
+                    onCheckedChange={(checked) => setSelection(checked ? ids : [])}
                   />
                 </th>
               ) : null}

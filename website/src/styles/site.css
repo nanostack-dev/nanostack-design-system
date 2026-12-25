@@ -625,6 +625,7 @@ pre.shiki {
   margin-block: var(--ns-space-4) var(--ns-space-10);
 }
 .gallery-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--ns-color-border-default);
@@ -636,9 +637,6 @@ pre.shiki {
   transition:
     border-color var(--ns-duration-fast) var(--ns-easing-out),
     box-shadow var(--ns-duration-fast) var(--ns-easing-out);
-}
-.gallery-card {
-  position: relative;
 }
 /* The name is the link; its ::after covers the card, so the whole card is clickable
    without wrapping example markup (which may hold links) in another link. */

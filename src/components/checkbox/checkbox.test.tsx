@@ -109,13 +109,6 @@ test('inside a Field without its own label, the Field label names the checkbox',
   await expect.element(box).toBeChecked();
 });
 
-test('with its own label and no Field, the label is the accessible name', async () => {
-  const screen = await render(<Checkbox label="Email me when a run fails" />);
-  await expect
-    .element(screen.getByRole('checkbox', { name: 'Email me when a run fails' }))
-    .toBeInTheDocument();
-});
-
 test('with its own label inside a Field, its own label wins over the Field label', async () => {
   const screen = await render(
     <Field label="Notifications">

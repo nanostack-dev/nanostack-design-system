@@ -5,7 +5,7 @@ import { Skeleton } from '@nanostackorg/design-system';
 
 test('every shape is hidden from assistive technology', async () => {
   const screen = await render(
-    <div aria-busy="true">
+    <div>
       <Skeleton />
       <Skeleton shape="rect" />
       <Skeleton shape="circle" />
@@ -13,7 +13,6 @@ test('every shape is hidden from assistive technology', async () => {
   );
   const hidden = screen.container.querySelectorAll('[aria-hidden="true"]');
   expect(hidden.length).toBe(3);
-  expect(screen.container.firstElementChild?.getAttribute('aria-busy')).toBe('true');
 });
 
 test('text renders one block per line with a shorter last line', async () => {

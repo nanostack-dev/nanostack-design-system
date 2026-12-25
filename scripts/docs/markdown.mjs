@@ -4,28 +4,17 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
+import { CATEGORIES } from '../../src/lib/meta.ts';
+
 export const root = new URL('../../', import.meta.url).pathname;
 const componentsDir = join(root, 'src/components');
 export const docsDir = join(root, 'website/src/content/docs');
-export const SITE = 'https://design.nanostack.dev';
 
 export const SECTIONS = [
   { id: 'get-started', title: 'Get started' },
   { id: 'foundations', title: 'Foundations' },
   { id: 'patterns', title: 'Patterns' },
 ];
-
-export const CATEGORY_TITLES = {
-  layout: 'Layout',
-  typography: 'Typography',
-  actions: 'Actions',
-  forms: 'Forms',
-  feedback: 'Feedback',
-  overlays: 'Overlays',
-  navigation: 'Navigation',
-  'data-display': 'Data display',
-  'app-structure': 'App structure',
-};
 
 export function componentSlugs() {
   return readdirSync(componentsDir, { withFileTypes: true })
@@ -266,7 +255,7 @@ export async function llmsIndex() {
     lines.push('');
   }
   const metas = await Promise.all(componentSlugs().map(loadMeta));
-  for (const [category, title] of Object.entries(CATEGORY_TITLES)) {
+  for (const [category, title] of Object.entries(CATEGORIES)) {
     const inCategory = metas.filter((meta) => meta.category === category);
     if (!inCategory.length) continue;
     lines.push(`## Components: ${title}`, '');

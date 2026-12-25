@@ -29,10 +29,8 @@ export function FormSection({ title, description, children, footer }: FormSectio
           </Heading>
           {description ? <p className="ns-form-section-description">{description}</p> : null}
         </div>
-        <div className="ns-form-section-body">
-          <div className="ns-form-section-fields">{children}</div>
-          {footer ? <div className="ns-form-section-footer">{footer}</div> : null}
-        </div>
+        <div className="ns-form-section-fields">{children}</div>
+        {footer ? <div className="ns-form-section-footer">{footer}</div> : null}
       </div>
     </div>
   );

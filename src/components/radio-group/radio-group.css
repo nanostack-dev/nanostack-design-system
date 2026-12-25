@@ -127,7 +127,4 @@
       box-shadow: none;
     }
   }
-  .ns-radio-group[data-variant='card'] .ns-radio-description {
-    color: var(--ns-color-fg-muted);
-  }
 }

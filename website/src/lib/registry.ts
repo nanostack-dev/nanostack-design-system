@@ -1,5 +1,5 @@
 // Everything the site knows about components comes from the package source.
-import type { ComponentCategory, ComponentMeta } from '@repo/src/lib/meta.ts';
+import { CATEGORIES, type ComponentMeta } from '@repo/src/lib/meta.ts';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
 const metaModules = import.meta.glob<{ default: ComponentMeta }>(
@@ -50,28 +50,18 @@ export interface ComponentApi {
   }>;
 }
 
-export const CATEGORY_ORDER: Array<[ComponentCategory, string]> = [
-  ['layout', 'Layout'],
-  ['typography', 'Typography'],
-  ['actions', 'Actions'],
-  ['forms', 'Forms'],
-  ['feedback', 'Feedback'],
-  ['overlays', 'Overlays'],
-  ['navigation', 'Navigation'],
-  ['data-display', 'Data display'],
-  ['app-structure', 'App structure'],
-];
-
 export const components: ComponentMeta[] = Object.values(metaModules)
   .map((module) => module.default)
   .sort((a, b) => a.name.localeCompare(b.name));
 
 export function componentsByCategory() {
-  return CATEGORY_ORDER.map(([id, title]) => ({
-    id,
-    title,
-    items: components.filter((meta) => meta.category === id),
-  })).filter((group) => group.items.length > 0);
+  return Object.entries(CATEGORIES)
+    .map(([id, title]) => ({
+      id,
+      title,
+      items: components.filter((meta) => meta.category === id),
+    }))
+    .filter((group) => group.items.length > 0);
 }
 
 export function getComponent(slug: string): ComponentMeta | undefined {
