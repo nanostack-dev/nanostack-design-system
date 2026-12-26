@@ -7,6 +7,7 @@
 - A `Card` whose `actions` are `false` or `null`, with no title or description, no longer renders an empty header.
 - The ESLint rule `no-deep-imports` allows `layers.css` and `package.json`, which the package exports.
 - Links in `llms/llms-full.txt` reach the files beside it.
+- The labels of `Button`, `ButtonLink` and `Badge` no longer cut off the bottom of g, p and y. Heights do not change.
 
 Upgrade: no API change.
 
