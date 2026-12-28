@@ -161,6 +161,8 @@
   }
   .ns-button-label {
     overflow: hidden;
+    /* It clips what leaves its line, so the line holds the tails of g, p and y. */
+    line-height: 1.5;
     text-overflow: ellipsis;
   }
   .ns-button-icon {
