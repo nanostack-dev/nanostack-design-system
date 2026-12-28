@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
 - A `Radio` disabled by its `RadioGroup` or `Field`, and a `Switch` disabled by its `Field`, look disabled like one disabled by its own prop: label colour, cursor and card tile.
 - A `Table` or `DataTable` with `stickyHeader` that scrolls only down is a focusable, named region, as one that scrolls sideways already was.
@@ -9,7 +9,7 @@
 - Links in `llms/llms-full.txt` reach the files beside it.
 - The labels of `Button`, `ButtonLink` and `Badge` no longer cut off the bottom of g, p and y. Heights do not change.
 
-Upgrade: no API change.
+Upgrade: no API change. Pin `1.0.1`.
 
 ## 1.0.0
 
